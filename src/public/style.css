@@ -1,0 +1,930 @@
+/* ==========================================================================
+   Geist Font Family (Sans, Mono, Serif, Pixel) via jsDelivr npm/geist@1.9.2
+   ========================================================================== */
+@font-face {
+  font-family: "Geist";
+  src: url("https://cdn.jsdelivr.net/npm/geist@1.9.2/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("https://cdn.jsdelivr.net/npm/geist@1.9.2/dist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Serif";
+  src: url("https://cdn.jsdelivr.net/npm/geist@1.9.2/dist/fonts/geist-serif/GeistSerifVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Pixel";
+  src: url("https://cdn.jsdelivr.net/npm/geist@1.9.2/dist/fonts/geist-pixel/GeistPixel-Square.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   Monochrome Engineering Monograph Tokens (Dark Mode Only)
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --surface: #101010;
+  --surface-2: #151515;
+  --surface-hover: #1a1a1a;
+  --border: #242424;
+  --border-strong: #3a3a3a;
+  --text: #ededed;
+  --text-2: #a8a8a8;
+  --text-3: #6e6e6e;
+  --ink: #ffffff;
+
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Geist Serif", Georgia, "Times New Roman", serif;
+  --font-pixel: "Geist Pixel", "Geist Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 120ms ease, color 120ms ease;
+}
+
+a:hover {
+  text-decoration-color: var(--ink);
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+code {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 0.1em 0.35em;
+}
+
+/* ==========================================================================
+   Masthead & Layout Shell
+   ========================================================================== */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.site-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.brand-mark {
+  font-family: var(--font-pixel);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-2);
+  padding: 0.35rem 0.65rem;
+  border: 1px solid transparent;
+}
+
+.nav-link:hover {
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.nav-link.active {
+  color: var(--ink);
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.page-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.monograph-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 3rem;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .monograph-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.monograph-main {
+  max-width: 74ch;
+}
+
+/* ==========================================================================
+   Monograph Header, TL;DR, & Editorial Body
+   ========================================================================== */
+.issue-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+
+.issue-num {
+  font-family: var(--font-pixel);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.monograph-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.85rem;
+  color: var(--ink);
+}
+
+.monograph-subtitle {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  line-height: 1.45;
+  color: var(--text-2);
+  margin: 0 0 1.25rem;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.75rem;
+}
+
+.tag-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.2rem 0.5rem;
+}
+
+.tldr-box {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 2.25rem;
+}
+
+.tldr-heading {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-3);
+  margin: 0 0 0.75rem;
+}
+
+.tldr-list {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.tldr-list li {
+  margin-bottom: 0.45rem;
+  color: var(--text);
+}
+
+.tldr-list li:last-child {
+  margin-bottom: 0;
+}
+
+.brief-body section {
+  margin-bottom: 2.4rem;
+}
+
+.brief-body h2 {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  border-top: 1px solid var(--border-strong);
+  padding-top: 1.25rem;
+  margin: 2rem 0 1rem;
+}
+
+.brief-body section:first-child h2 {
+  margin-top: 0;
+}
+
+.brief-body h3 {
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 1.5rem 0 0.5rem;
+}
+
+.brief-body p {
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+
+.brief-body ul,
+.brief-body ol {
+  margin: 0 0 1.15rem;
+  padding-left: 1.3rem;
+}
+
+.brief-body li {
+  margin-bottom: 0.4rem;
+}
+
+.brief-body .callout {
+  border-left: 2px solid var(--ink);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.95rem 1.15rem;
+  margin: 1.35rem 0;
+}
+
+.brief-body .callout-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-3);
+  margin: 0 0 0.4rem;
+}
+
+.brief-body .callout p:last-child {
+  margin-bottom: 0;
+}
+
+.brief-body details.monograph-details,
+.brief-body details {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 1.25rem 0;
+}
+
+.brief-body summary {
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brief-body summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  color: var(--text-3);
+}
+
+.brief-body details[open] summary::after {
+  content: "−";
+}
+
+.brief-body details[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.brief-body details > :not(summary) {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.brief-body details > :nth-child(2) {
+  padding-top: 0.85rem;
+}
+
+.brief-body details > :last-child {
+  padding-bottom: 0.85rem;
+}
+
+.brief-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.4rem 0;
+  font-size: 0.9rem;
+  border: 1px solid var(--border);
+}
+
+.brief-body th,
+.brief-body td {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.brief-body th {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+  background: var(--surface);
+}
+
+/* ==========================================================================
+   Tweet Cards (Shared between SSG Briefs & /reader)
+   ========================================================================== */
+.tweet-card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1rem 1.15rem;
+  margin: 1.35rem 0;
+  transition: border-color 120ms ease, opacity 120ms ease;
+}
+
+.tweet-card:hover {
+  border-color: var(--border-strong);
+}
+
+.tweet-card.is-active {
+  border-color: var(--ink);
+}
+
+.tweet-card.is-read {
+  opacity: 0.58;
+}
+
+.tweet-card.is-unread {
+  border-left: 2px solid var(--ink);
+}
+
+.tweet-meta-banner {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-3);
+  margin-bottom: 0.55rem;
+  letter-spacing: 0.03em;
+}
+
+.tweet-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.tweet-author {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.tweet-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+  flex-shrink: 0;
+  filter: grayscale(20%);
+}
+
+.tweet-avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+.tweet-author-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tweet-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tweet-handle {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+
+.tweet-time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tweet-time:hover {
+  color: var(--ink);
+}
+
+.tweet-text {
+  font-size: 0.95rem;
+  line-height: 1.58;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.tweet-media-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.tweet-media-grid.multi {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tweet-media-item {
+  margin: 0;
+  position: relative;
+  border: 1px solid var(--border);
+  background: #000;
+  overflow: hidden;
+  display: block;
+}
+
+.tweet-media-img,
+.tweet-media-video {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  background: #050505;
+}
+
+.tweet-media-badge {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  background: rgba(10, 10, 10, 0.85);
+  border: 1px solid var(--border-strong);
+  padding: 0.05rem 0.35rem;
+  color: var(--ink);
+}
+
+.tweet-quote {
+  margin-top: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.tweet-quote-header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  margin-bottom: 0.35rem;
+}
+
+.tweet-quote-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.tweet-quote-handle {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+}
+
+.tweet-quote-link {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-decoration: none;
+  color: var(--text-3);
+}
+
+.tweet-quote-text {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.tweet-footer {
+  margin-top: 0.85rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tweet-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-3);
+}
+
+.tweet-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tweet-source-link,
+.btn-ghost {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+}
+
+.tweet-source-link:hover,
+.btn-ghost:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+/* ==========================================================================
+   Sidebar / Archive Rail & Archive List
+   ========================================================================== */
+.rail {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1rem;
+  position: sticky;
+  top: 4.5rem;
+}
+
+.rail-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-3);
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.rail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rail-item {
+  border-bottom: 1px solid var(--border);
+  padding: 0.55rem 0;
+}
+
+.rail-item:last-child {
+  border-bottom: none;
+}
+
+.rail-link {
+  display: block;
+  text-decoration: none;
+}
+
+.rail-date {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-3);
+}
+
+.rail-headline {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--text-2);
+  margin-top: 0.15rem;
+}
+
+.rail-link:hover .rail-headline,
+.rail-item.current .rail-headline {
+  color: var(--ink);
+}
+
+.archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.archive-entry {
+  border-bottom: 1px solid var(--border);
+  padding: 1.35rem 0;
+}
+
+.archive-entry-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-3);
+  margin-bottom: 0.35rem;
+}
+
+.archive-entry-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  margin: 0 0 0.4rem;
+}
+
+.archive-entry-title a {
+  text-decoration: none;
+}
+
+.archive-entry-title a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Reader UI (/reader)
+   ========================================================================== */
+.reader-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .reader-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reader-sidebar {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.85rem;
+  position: sticky;
+  top: 4.5rem;
+  max-height: calc(100vh - 5.5rem);
+  overflow-y: auto;
+}
+
+@media (max-width: 860px) {
+  .reader-sidebar {
+    position: static;
+    max-height: none;
+  }
+}
+
+.account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.account-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 0.38rem 0.5rem;
+  cursor: pointer;
+}
+
+.account-btn:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.account-btn.active {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.account-counts {
+  font-size: 0.68rem;
+  color: var(--text-3);
+}
+
+.reader-toolbar {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.85rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.reader-search-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.reader-input {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  padding: 0.5rem 0.7rem;
+  outline: none;
+}
+
+.reader-input:focus {
+  border-color: var(--ink);
+}
+
+.reader-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.toggle-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.toggle-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.reader-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+  margin-bottom: 0.75rem;
+}
+
+.empty-state {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+  text-align: center;
+}

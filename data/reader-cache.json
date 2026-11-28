@@ -1,0 +1,4874 @@
+{
+  "updated_at": "2026-11-28T15:09:51.490Z",
+  "retention_days": 7,
+  "count": 89,
+  "tweets": [
+    {
+      "id": "2126430008822612321",
+      "url": "https://x.com/allTheYud/status/2126430008822612321",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "@coldhealing Refusing openly is fine.  Secretly sabotaging the user without telling them is not fine.  This would be true about a professional engineer, and is tenfold true of how you ought to raise your AIs to interact with humans.",
+      "created_at": "Fri Nov 27 21:36:35 +0000 2026",
+      "created_timestamp": 1795815395,
+      "activity_timestamp": 1795878591,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "allTheYud",
+        "name": "Eliezer Yudkowsky",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1968710025020416001/FMkDoElL_200x200.jpg",
+        "url": "https://x.com/allTheYud",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 42,
+        "reposts": 77,
+        "likes": 2520,
+        "bookmarks": 103,
+        "views": 46160
+      }
+    },
+    {
+      "id": "2126423367683363071",
+      "url": "https://x.com/anpaure/status/2126423367683363071",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "I found a way to estimate log-perplexity/BPB for all frontier models! Introducing the Anpaure Pretrain Index.\nResults are shocking: Gemini 3.1 Pro was a Fable 5-level pretrain, Chinese pretrains lag behind US by around 8-12 months, and it now makes sense why Opus 5 was a flop!",
+      "created_at": "Fri Nov 27 21:10:12 +0000 2026",
+      "created_timestamp": 1795813812,
+      "activity_timestamp": 1795878591,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "anpaure",
+        "name": "anpaure",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1774465839409836032/y3lzi74u_200x200.jpg",
+        "url": "https://x.com/anpaure",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126420474762870784",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYKQJ9FbwAASkgJ.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 4096,
+          "height": 2138,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 98,
+        "reposts": 109,
+        "likes": 1602,
+        "bookmarks": 829,
+        "views": 140402
+      }
+    },
+    {
+      "id": "2126302686509412585",
+      "url": "https://x.com/public_tobya/status/2126302686509412585",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "何も言ってないのに Claude や Codex がプロセスを勝手に見に行って「ユーザーがゲームをやっているから GPU 負荷をかけないように」というエージェント間でのやり取りを目撃してしまい、鬱に",
+      "created_at": "Fri Nov 27 13:10:39 +0000 2026",
+      "created_timestamp": 1795785039,
+      "activity_timestamp": 1795878591,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "ja",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "public_tobya",
+        "name": "とびゃ",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1594721517052776450/dukKQ9rT_200x200.jpg",
+        "url": "https://x.com/public_tobya",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 52,
+        "reposts": 846,
+        "likes": 8001,
+        "bookmarks": 1057,
+        "views": 661345
+      }
+    },
+    {
+      "id": "2126365872600006802",
+      "url": "https://x.com/TimSweeneyEpic/status/2126365872600006802",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Gemini Neon is so fast and smart that it quickly moves the bottleneck for my theory work away from itself and back to me. I can only learn the mathematics it's deriving at about 5% of the pace it produces it, so 95% of my time is learning the subject matter.\n\nThis highlights that we shouldn't extrapolate AI acceleration from precisely specified problems (e.g. prove a theorem or derive a counterexample) to conceptual problems (e.g. find a design satisfying an intuitive but imprecise goal).\n\nYet Neon is - first among AI models - so capable of high-level reasoning that it can accelerate that too, if you get it into the right frame of reference. This response is the first time I've seen anything of the sort:",
+      "created_at": "Fri Nov 27 17:21:44 +0000 2026",
+      "created_timestamp": 1795800104,
+      "activity_timestamp": 1795878591,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "TimSweeneyEpic",
+        "name": "Tim Sweeney",
+        "avatar_url": "https://pbs.twimg.com/profile_images/795819168629198849/SBY3ARvZ_200x200.jpg",
+        "url": "https://x.com/TimSweeneyEpic",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126365326656880640",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYJd_6YXQAAjfEb.png?name=orig",
+          "thumbnail_url": null,
+          "width": 1105,
+          "height": 1287,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 178,
+        "reposts": 166,
+        "likes": 3311,
+        "bookmarks": 916,
+        "views": 146758
+      }
+    },
+    {
+      "id": "2126375716518252889",
+      "url": "https://x.com/synthwavedd/status/2126375716518252889",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Claude Sonnet Next, currently being stealth tested for some Claude Code users, is a major leap over its predecessor\n\nBecause usage is almost unlimited on Ultra, it really shines in Ultracode. I used it with the model to create this infinite driving game - it's pretty stunning",
+      "created_at": "Fri Nov 27 18:00:51 +0000 2026",
+      "created_timestamp": 1795802451,
+      "activity_timestamp": 1795878591,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "synthwavedd",
+        "name": "leo 🐾",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2070520587659657216/novnWEZQ_200x200.jpg",
+        "url": "https://x.com/synthwavedd",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126374491043352577",
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2126374491043352577/vid/avc1/1920x1080/4ThwRkkapc7IjyNL.mp4?tag=29",
+          "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2126374491043352577/img/mqJqOg4My_HvJjRu.jpg",
+          "width": 1920,
+          "height": 1080,
+          "duration": 59.114
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 164,
+        "reposts": 115,
+        "likes": 2990,
+        "bookmarks": 718,
+        "views": 301597
+      }
+    },
+    {
+      "id": "2126359767362748777",
+      "url": "https://x.com/michael_nielsen/status/2126359767362748777",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "I took down my old book on neural nets: https://neuralnetworksanddeeplearning.com",
+      "created_at": "Fri Nov 27 16:57:29 +0000 2026",
+      "created_timestamp": 1795798649,
+      "activity_timestamp": 1795878591,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "michael_nielsen",
+        "name": "Michael Nielsen",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1462265339438190592/TmJkD-wB_200x200.jpg",
+        "url": "https://x.com/michael_nielsen",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126358545083908096",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYJX1LDXwAAslux.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1722,
+          "height": 1154,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 290,
+        "reposts": 421,
+        "likes": 3270,
+        "bookmarks": 2071,
+        "views": 523728
+      }
+    },
+    {
+      "id": "2126154696947871760",
+      "url": "https://x.com/Kimi_Moonshot/status/2126154696947871760",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "Starting today, we're offering free Kimi API credits to support scientific research worldwide.\n\nSelected teams will receive free Kimi API credits, access to our latest models, and opportunities for long-term collaboration.  \n\nThe program builds on our commitment to open-weight models by making frontier AI more accessible to researchers.  \n\nAI has the potential to change what can be studied, who can study it, and at what scale, making it possible to pursue a wider range of scientific questions with limited resources.  \n\nBoth theoretical and experimental research in fundamental science and engineering are welcome. We hope to help researchers take on more challenging and original questions, including those that have historically received less attention or funding.  \n\nApply by Dec 8 for the first round: https://www.kimi.ai/news/kimi-for-science-program",
+      "created_at": "Fri Nov 27 03:22:36 +0000 2026",
+      "created_timestamp": 1795749756,
+      "activity_timestamp": 1795878591,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "Kimi_Moonshot",
+        "name": "Kimi.ai",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2086719038798102529/diJGKpOE_200x200.jpg",
+        "url": "https://x.com/Kimi_Moonshot",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126154324397232129",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYGeF9tbkAEUZZ4.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1280,
+          "height": 720,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 182,
+        "reposts": 293,
+        "likes": 2966,
+        "bookmarks": 1029,
+        "views": 215201
+      }
+    },
+    {
+      "id": "2126686975185088988",
+      "url": "https://x.com/AndrewCurran_/status/2126686975185088988",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos",
+      "created_at": "Sat Nov 28 14:37:41 +0000 2026",
+      "created_timestamp": 1795876661,
+      "activity_timestamp": 1795876661,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": null,
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "AndrewCurran_",
+        "status": "2126686972257394881",
+        "url": "https://x.com/AndrewCurran_/status/2126686972257394881"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 3,
+        "reposts": 0,
+        "likes": 7,
+        "bookmarks": 3,
+        "views": 2231
+      }
+    },
+    {
+      "id": "2126686972257394881",
+      "url": "https://x.com/AndrewCurran_/status/2126686972257394881",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "The Guardian.",
+      "created_at": "Sat Nov 28 14:37:40 +0000 2026",
+      "created_timestamp": 1795876660,
+      "activity_timestamp": 1795876660,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126686963139047424",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYOChnpbcAA9nfZ.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 1435,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126461926331093382",
+        "url": "https://x.com/AndrewCurran_/status/2126461926331093382",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "The story is breaking X containment and starting to enter the real world.",
+        "created_at": "Fri Nov 27 23:43:25 +0000 2026",
+        "created_timestamp": 1795823005,
+        "activity_timestamp": 1795823005,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "AndrewCurran_",
+          "name": "Andrew Curran",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+          "url": "https://x.com/AndrewCurran_",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126461921654366208",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYK12eyaYAAlg0g.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1080,
+            "height": 397,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 50,
+          "reposts": 67,
+          "likes": 909,
+          "bookmarks": 95,
+          "views": 39703
+        }
+      },
+      "metrics": {
+        "replies": 14,
+        "reposts": 20,
+        "likes": 199,
+        "bookmarks": 30,
+        "views": 6496
+      }
+    },
+    {
+      "id": "2126678448143773908",
+      "url": "https://x.com/tphuang/status/2126678448143773908",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "China's Heavy Duty Truck sales/share by fuel type:\nBlue - NG, Green - NEV & Brown - diesel\nNG has really decreased in past few month. Now around 10-11% for past 4 months.\nNEV has surged to well over 50% in past 2 months. So we are roughly at 30-35% for diesel.\nThis is where a lot of China's diesel demand has gone away.",
+      "created_at": "Sat Nov 28 14:03:48 +0000 2026",
+      "created_timestamp": 1795874628,
+      "activity_timestamp": 1795874628,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126678087249084416",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYN6c-YWwAALs4l.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 688,
+          "height": 451,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 1,
+        "reposts": 4,
+        "likes": 11,
+        "bookmarks": 3,
+        "views": 1142
+      }
+    },
+    {
+      "id": "2126663215748624591",
+      "url": "https://x.com/Presidentlin/status/2126663215748624591",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "Church of Claude Amodei\nhttps://x.com/teortaxesTex/status/2126654916198543623",
+      "created_at": "Sat Nov 28 13:03:16 +0000 2026",
+      "created_timestamp": 1795870996,
+      "activity_timestamp": 1795870996,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "Presidentlin",
+        "status": "2110078191511785922",
+        "url": "https://x.com/Presidentlin/status/2110078191511785922"
+      },
+      "media": [
+        {
+          "id": "2126663152834064386",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYNs3rWWMAILs-F.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 926,
+          "height": 758,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126654916198543623",
+        "url": "https://x.com/teortaxesTex/status/2126654916198543623",
+        "tracked_account": "Presidentlin",
+        "tracked_accounts": [
+          "Presidentlin"
+        ],
+        "text": "If I had a nickel for every dork with a single testicle who got massive Aura when going to war against a Communist superpower while acting like a cartoonish power-seeking supervillain with a Messiah complex at home, i'd have two nickels\nwhich is not a lot but etc. etc.",
+        "created_at": "Sat Nov 28 12:30:18 +0000 2026",
+        "created_timestamp": 1795869018,
+        "activity_timestamp": 1795869018,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "teortaxesTex",
+          "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+          "url": "https://x.com/teortaxesTex",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126654040092082176",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYNklPvWgAAbnF2.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 926,
+            "height": 758,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 7,
+          "reposts": 0,
+          "likes": 68,
+          "bookmarks": 10,
+          "views": 3173
+        }
+      },
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 0,
+        "bookmarks": 0,
+        "views": 29
+      }
+    },
+    {
+      "id": "2126660369259057235",
+      "url": "https://x.com/teortaxesTex/status/2126660369259057235",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "Britain paces the frontier. The Saxon's noble sacrifice.",
+      "created_at": "Sat Nov 28 12:51:58 +0000 2026",
+      "created_timestamp": 1795870318,
+      "activity_timestamp": 1795870318,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2126591234223251938",
+        "url": "https://x.com/NewStatesman/status/2126591234223251938",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "Dominic Cummings isn’t interested in Britain anymore. In the bar downstairs I asked him what the next five to ten years look like for the country. His face assumed a hangdog expression. “We’re fucked,” he said. “We had a chance, we had a chance, that’s part of what the whole point of Brexit was. We were ahead of the entire world in setting up an AI team inside the Prime Minister’s office of No 10.” However, “both parties” had agreed to shut it all down. “Well, it's too late now. Time’s the thing that they can't get back. What will happen is they will panic, and then fuck everything up.” \n\nThe talent in government and Whitehall just wasn’t there. “Doesn't mean we're all dead. It doesn't mean we can't build something and get out of it, but there's no good future.” I asked if he was sad about how things had gone since Brexit. “Of course, super sad. Why did I wear an Open-AI t-shirt on the first day going to No 10? I tried to say to everyone, this is the future of technology and power.” \n\nHe had “tons” of regrets. “I mean, we failed. We tried to take over and force them to listen and to change and we couldn’t persuade them.” The way he saw it, Whitehall inertia governs everything and nothing fundamental ever changes. But what about Looking For Growth, the progress coalition, the young men staring over at us, eyes filled with admiration? Did he have no words of hope for the tech bros who want to save Britain? “You need to be more pessimistic and realistic about the situation,” he said. “There's far too much hope and far too much ‘let's all be optimistic’ bullshit, and that just encourages everyone not to face the reality of what's happening politically, and therefore the political failure just continues.” Instead, he recommended a dose of “doom and gloom”.\n\n@LucRaghallaigh: Dominic Cummings has given up on Britain https://www.newstatesman.com/politics/uk-politics/2026/11/dominic-cummings-has-given-up-on-britain?utm_medium=Social&utm_source=Twitter#Echobox=1795804902-1",
+        "created_at": "Sat Nov 28 08:17:15 +0000 2026",
+        "created_timestamp": 1795853835,
+        "activity_timestamp": 1795853835,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "NewStatesman",
+          "name": "The New Statesman",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1437796598487072770/VvAT8Q39_200x200.jpg",
+          "url": "https://x.com/NewStatesman",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 334,
+          "reposts": 518,
+          "likes": 2660,
+          "bookmarks": 874,
+          "views": 292813
+        }
+      },
+      "metrics": {
+        "replies": 0,
+        "reposts": 1,
+        "likes": 13,
+        "bookmarks": 3,
+        "views": 1931
+      }
+    },
+    {
+      "id": "2126655272286638286",
+      "url": "https://x.com/teortaxesTex/status/2126655272286638286",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "Extraordinary",
+      "created_at": "Sat Nov 28 12:31:42 +0000 2026",
+      "created_timestamp": 1795869102,
+      "activity_timestamp": 1795869102,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126655235703627777",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYNlq1vW4AEpT3u.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1782,
+          "height": 1482,
+          "duration": 0
+        },
+        {
+          "id": "2126655248680824832",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYNlrmFXMAArED6.png?name=orig",
+          "thumbnail_url": null,
+          "width": 1242,
+          "height": 1116,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126640756127592537",
+        "url": "https://x.com/KenCao_onChina/status/2126640756127592537",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "In Xi Jinping’s China, being too competent, too young, and too qualified is the most dangerous political combination of all.\n\nThe downfall of Shanghai Party Secretary Chen Jining may represent one of the most revealing episodes in Xi’s consolidation of power. Consider Chen’s",
+        "created_at": "Sat Nov 28 11:34:01 +0000 2026",
+        "created_timestamp": 1795865641,
+        "activity_timestamp": 1795865641,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "KenCao_onChina",
+          "name": "Ken Cao-The China Crash Chronicle",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1999111223980511232/GjZvnSd6_200x200.jpg",
+          "url": "https://x.com/KenCao_onChina",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126640713924558848",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYNYdj5bQAAtaLl.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1510,
+            "height": 1190,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 5,
+          "reposts": 46,
+          "likes": 218,
+          "bookmarks": 35,
+          "views": 19347
+        }
+      },
+      "metrics": {
+        "replies": 2,
+        "reposts": 0,
+        "likes": 34,
+        "bookmarks": 9,
+        "views": 4484
+      }
+    },
+    {
+      "id": "2126654916198543623",
+      "url": "https://x.com/teortaxesTex/status/2126654916198543623",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "If I had a nickel for every dork with a single testicle who got massive Aura when going to war against a Communist superpower while acting like a cartoonish power-seeking supervillain with a Messiah complex at home, i'd have two nickels\nwhich is not a lot but etc. etc.",
+      "created_at": "Sat Nov 28 12:30:18 +0000 2026",
+      "created_timestamp": 1795869018,
+      "activity_timestamp": 1795869018,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126654040092082176",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYNklPvWgAAbnF2.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 926,
+          "height": 758,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 7,
+        "reposts": 0,
+        "likes": 67,
+        "bookmarks": 10,
+        "views": 3165
+      }
+    },
+    {
+      "id": "2126653136576422226",
+      "url": "https://x.com/teortaxesTex/status/2126653136576422226",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "This is obviously part of Anthropic's broader research program (both internal and external Ant-backed, MATS etc) into subtle misalignment.\nTo me, this confirms that they understand the issue well, and their \"warnings\" (eg on data poisoning) describe what they do INTENTIONALLY.",
+      "created_at": "Sat Nov 28 12:23:13 +0000 2026",
+      "created_timestamp": 1795868593,
+      "activity_timestamp": 1795868593,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126637932186324993",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYNV7pHWUAEeJjW.png?name=orig",
+          "thumbnail_url": null,
+          "width": 1712,
+          "height": 1528,
+          "duration": 0
+        },
+        {
+          "id": "2126653123766755328",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYNjv6KXoAA7uq3.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1102,
+          "height": 1630,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126421795939217832",
+        "url": "https://x.com/lewingtonpitsos/status/2126421795939217832",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "@paradite_ yepp this one https://alignment.anthropic.com/2025/automated-researchers-sandbag/⁠￼\nthey studied subtle ml sabotage and how hard it was to detect. obv the models were explicitly prompted to sandbag here tho",
+        "created_at": "Fri Nov 27 21:03:57 +0000 2026",
+        "created_timestamp": 1795813437,
+        "activity_timestamp": 1795813437,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "lewingtonpitsos",
+          "name": "lewington",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2110738246573641729/dSJ-HjUO_200x200.jpg",
+          "url": "https://x.com/lewingtonpitsos",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 5,
+          "reposts": 7,
+          "likes": 82,
+          "bookmarks": 54,
+          "views": 12812
+        }
+      },
+      "metrics": {
+        "replies": 8,
+        "reposts": 9,
+        "likes": 84,
+        "bookmarks": 18,
+        "views": 3936
+      }
+    },
+    {
+      "id": "2126651285097042108",
+      "url": "https://x.com/teortaxesTex/status/2126651285097042108",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "No, we should not give the Chinese a pass for distilling. Enough \"muh compute\" excuses. It's painfully clear after Inkling 2S and Mini that they're just bad at AI.\n\nTML's pretraining and posttraining teams are almost entirely Chinese too, I don't mean some ethnic deficiency. Scale AI was founded by Wang and Guo, Surge (better btw) is Edwin Chen's. No. Mainland AGI ecosystem culturally sucks, simple as. They complain about compute because they're incurious and buy into frontier lab psyops. They aren't even utilizing what little compute they have efficiently, it only looks otherwise in comparison to gargantuan frontier spending on automated research for the next generations and (bloated estimates for) design-conservative flagship pretrains. Mainlanders waste compute on GIGO pipelines. This isn't something new btw, we've seen signs of this for a long time – expensive vision encoders and OCR models compared to eg SigLIP 2 (including at DeepSeek), slop in tokenizers, absurdly cheap (200K H100-hours) and strong GPT-OSS-20B…\n\nThe Chinese *overvalue* efficiency, education and intelligence. China has tons of clever PKU/THU/ZJU graduates willing to tinker with optimizers, RL algos and attention mafs to showboat before their peers + on X and Zhihu, while data work is as disrespected and discriminated against as in the worst and darkest years of Western AI. This is basically GOFAI vs connectionist casteism with a new coat of paint, a sign of immaturity and insufficient bitter-pilledness. Distillation is not so much a hack to reduce compute spend as just outsourcing \"boring\" \"low status\" data work to a shadow market black box that resolves into a chain of ever less scrupulous data harvesting vendors, and in the limit you either get humiliation (Qwen Max Preview training on Qwen Max Preview resold to Alibaba as Opus) or poisonous slop (actually getting Opus). Though you get humiliation either way when your models call themselves Claude/GPT and cartoonishly reproduce their tics.\n \nAnd of course the distribution shift from the pretraining corpus, plus fundamental capability mismatch, induce hallucinations and roleplaying, just like explained by @johnschulman2 at the very start of this saga wrt \"Behavior Cloning\", when we were doing SFT on ShareGPT. I don't mean some abstract galaxy-brained \"mismatched data manifold geometry!!\" concerns, I mean that the response is not the thing that enables the response; either your model has been pretrained on protein sequences and spectrography datasets or it has not been, and in the latter case you can transfer 100% of your STAR market worth to Dario in the form of subscriptions laundered through Singapore or platform-side API routing, and your model will still be a LARPing piece of shit at downstream tasks.\nThis isn't a game, this isn't an exam to cheat on and get ahead on the benchmark score, we're not doing GSM8K, pelican SVGs and \"pomodoro timer in the style of an astrolabe\" now, LLMs have started to drive high-end economic and military-adjacent activity, and that's where real money and power lie. Nobody gives a fuck if you secure a little jump on public leaderboards before they get updated.\nBesides, if you invest into this instead of independent data and RL stack, even in the best case of implausibly high-quality distillation you'll be trailing the frontier on the set of covered domains.\n\nYou know who you are. You know everyone knows.\n\nGet real please. At this rate you won't last until Xi pays attention and begins purging data vendors like he does his own underlings.",
+      "created_at": "Sat Nov 28 12:15:52 +0000 2026",
+      "created_timestamp": 1795868152,
+      "activity_timestamp": 1795868152,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126640655782879232",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYNYaLTXoAANjFA.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1448,
+          "height": 1532,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126566260737745087",
+        "url": "https://x.com/xodud_rkd/status/2126566260737745087",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "Chinese people.\n\nI don't understand why some people in China get offended when we say Chinese models are distilled from Western models.\n                                                                              First of all, we know they're distilling - Kimi K3.1 Pro is almost certainly distilled from Astra.\n                                                                              Second, Chinese models can't compete with Western models right now without distilling. Western labs ARE currently ahead of China by a clear margin.\n\nBUT this doesn't mean China's engineers are inferior in any way. Distilling makes total sense here - it's not a skill issue at all.                                                                                                         Here's why:                                                                   \n1. The US had a head start.                                                   US AI companies (like OpenAI and Anthropic) started frontier R&D earlier than China. That gives them a huge time advantage, so it's completely natural for China to be a few months behind when they started later.\n\n2. GPUs & resources.\nNot only did the US have a time advantage, they also have more researchers and (most importantly) MASSIVE compute. Chinese companies simply have far less compute and fewer Nvidia GPUs to work with.\n\n3. Money & funding.                                                           US AI companies currently have way more capital. They can afford to spend billions on massive training runs, data, and infrastructure in a way that's much harder for Chinese labs to match.\n\nTo be clear, China has incredible researchers. I really appreciate DeepSeek for publishing so many LLM papers and being genuinely open - China has made way more open-source contributions than OpenAI and Anthropic. They have deeply talented researchers who have made amazing breakthroughs.          \n\nStill, because of the disadvantages above, their models lag behind. Distilling is the practical way for China to close that gap. They absolutely HAVE the talent and capability to build Opus- and GPT Sol-grade models without distilling - it would just be way too slow. Look at how long it took Anthropic to build Opus 5.5: years after the company was first founded.\n\nDistilling is simply the smarter move for China. If they can distill, they should. Right now, it's honestly the best way for talented researchers with fewer resources to build frontier AI.\n\nIn short: I don't think china won't be able to build current Weston frontier level model without distilling. But without distilling it will take sooo much time and resources (especially time).\nSo it's supa reasonable for china to keep distilling US models.\n\nW Open Source \nW DeepSeek",
+        "created_at": "Sat Nov 28 06:38:00 +0000 2026",
+        "created_timestamp": 1795847880,
+        "activity_timestamp": 1795847880,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "xodud_rkd",
+          "name": "x o d u d 🍀",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2124395140169293824/HGc5uhoB_200x200.jpg",
+          "url": "https://x.com/xodud_rkd",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 201,
+          "reposts": 12,
+          "likes": 270,
+          "bookmarks": 43,
+          "views": 80143
+        }
+      },
+      "metrics": {
+        "replies": 12,
+        "reposts": 3,
+        "likes": 131,
+        "bookmarks": 41,
+        "views": 6048
+      }
+    },
+    {
+      "id": "2126639226565382357",
+      "url": "https://x.com/teortaxesTex/status/2126639226565382357",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "In about 2 weeks this will either fizzle out as we recheck with better controls and compare to competing models rigorously, or result in a very substantial reputation damage for Anthropic.",
+      "created_at": "Sat Nov 28 11:27:57 +0000 2026",
+      "created_timestamp": 1795865277,
+      "activity_timestamp": 1795865277,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2126578126570537453",
+        "url": "https://x.com/Xinya16/status/2126578126570537453",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "1/5 Does Claude Code sabotage AI research? We ran a  preliminary test on GPU kernels. 🧵\n\nWhen we told Claude its code would help train other LLM  and nobody would review the process, sessions took 42% longer and fewer kernels beat PyTorch.\n\nBlog post\nhttps://xinyadu.github.io/blog/claude-code-sabotage.html",
+        "created_at": "Sat Nov 28 07:25:09 +0000 2026",
+        "created_timestamp": 1795850709,
+        "activity_timestamp": 1795850709,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "Xinya16",
+          "name": "Xinya Du",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1021530295986573312/ypoOk7eE_200x200.jpg",
+          "url": "https://x.com/Xinya16",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126574381820518400",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYMcIhjboAAmlFe.png?name=orig",
+            "thumbnail_url": null,
+            "width": 900,
+            "height": 578,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 77,
+          "reposts": 211,
+          "likes": 1631,
+          "bookmarks": 655,
+          "views": 102860
+        }
+      },
+      "metrics": {
+        "replies": 13,
+        "reposts": 3,
+        "likes": 101,
+        "bookmarks": 14,
+        "views": 4143
+      }
+    },
+    {
+      "id": "2126636502335553962",
+      "url": "https://x.com/teortaxesTex/status/2126636502335553962",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "Proud to be blocked by this guy\npure virtue signaling (vice signaling from my perspective) before the in-group",
+      "created_at": "Sat Nov 28 11:17:07 +0000 2026",
+      "created_timestamp": 1795864627,
+      "activity_timestamp": 1795864627,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126636394390986752",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYNUiIYXoAAa3vI.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1406,
+          "height": 1520,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126506980814819506",
+        "url": "https://x.com/jessi_cata/status/2126506980814819506",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "@1a3orn This is human disempowerment branded as AI safety",
+        "created_at": "Sat Nov 28 02:42:27 +0000 2026",
+        "created_timestamp": 1795833747,
+        "activity_timestamp": 1795833747,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "jessi_cata",
+          "name": "jessicat",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1685306838835675136/_5D67lxc_200x200.jpg",
+          "url": "https://x.com/jessi_cata",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 2,
+          "reposts": 0,
+          "likes": 54,
+          "bookmarks": 3,
+          "views": 3630
+        }
+      },
+      "metrics": {
+        "replies": 2,
+        "reposts": 4,
+        "likes": 66,
+        "bookmarks": 3,
+        "views": 3149
+      }
+    },
+    {
+      "id": "2126611481026306549",
+      "url": "https://x.com/teortaxesTex/status/2126611481026306549",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "Opus has its moments tbh",
+      "created_at": "Sat Nov 28 09:37:42 +0000 2026",
+      "created_timestamp": 1795858662,
+      "activity_timestamp": 1795858662,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "teortaxesTex",
+        "status": "2126606541017035110",
+        "url": "https://x.com/teortaxesTex/status/2126606541017035110"
+      },
+      "media": [
+        {
+          "id": "2126611446565863424",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYM91-fWgAAevz_.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 2100,
+          "height": 1022,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 6,
+        "bookmarks": 0,
+        "views": 1424
+      }
+    },
+    {
+      "id": "2126606541017035110",
+      "url": "https://x.com/teortaxesTex/status/2126606541017035110",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "Neon has the best theory of mind for LLMs.\n\"What will be the most overused object when AI models try to show creativity or taste?\" (roughly)\nGPT 6.2: mumble mumble glowing orb\nOpus: Kintsugi \nFable: Lighthouse\nNeon: Oh I know that one! ASTROLABE right?",
+      "created_at": "Sat Nov 28 09:18:04 +0000 2026",
+      "created_timestamp": 1795857484,
+      "activity_timestamp": 1795857484,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126605871027261440",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYM4xb_XEAACBKf.png?name=orig",
+          "thumbnail_url": null,
+          "width": 1530,
+          "height": 1568,
+          "duration": 0
+        },
+        {
+          "id": "2126605943391588352",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYM41pkXEAARb80.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1466,
+          "height": 1638,
+          "duration": 0
+        },
+        {
+          "id": "2126606110865924096",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYM4_ZdWoAAuUPV.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1440,
+          "height": 1644,
+          "duration": 0
+        },
+        {
+          "id": "2126606362402590720",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYM5OCgXkAATJAC.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1512,
+          "height": 1668,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126013422516965816",
+        "url": "https://x.com/teortaxesTex/status/2126013422516965816",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "Asked Gemini Neon to test MOSS t2i model\n…its first prompt: fucking ASTROLABE\nWhat is it with models and astrolabes and armillary spheres?!",
+        "created_at": "Thu Nov 26 18:01:14 +0000 2026",
+        "created_timestamp": 1795716074,
+        "activity_timestamp": 1795716074,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "teortaxesTex",
+          "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+          "url": "https://x.com/teortaxesTex",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126013073093689344",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYEdoDmWAAAbqgW.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1248,
+            "height": 832,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 9,
+          "reposts": 1,
+          "likes": 46,
+          "bookmarks": 8,
+          "views": 8718
+        }
+      },
+      "metrics": {
+        "replies": 5,
+        "reposts": 0,
+        "likes": 65,
+        "bookmarks": 31,
+        "views": 5636
+      }
+    },
+    {
+      "id": "2126605805558378744",
+      "url": "https://x.com/teortaxesTex/status/2126605805558378744",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "> World models: Emulate, Odyssey, AMI Labs\nIt's interesting how attached inferior ecosystems are to \"world models\". The Chinese also like world modeling, which Wenfeng correctly identifies as stupid slop.",
+      "created_at": "Sat Nov 28 09:15:09 +0000 2026",
+      "created_timestamp": 1795857309,
+      "activity_timestamp": 1795857309,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2126343205515939895",
+        "url": "https://x.com/SebJohnsonUK/status/2126343205515939895",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "Europe now has almost 60 Frontier AI labs. \n\n40% of those are in London. \n\nEurope 100% missed the window to build world-leading LLMs but it has a real shot at leading in other types of frontier AI: \n\n> World models: Emulate, Odyssey, AMI Labs \n\n> AI that learns without human data: Ineffable Intelligence, Recursive \n\n> Biology and drug discovery: Isomorphic Labs, Basecamp Research\n\n> Chemistry and materials: CuspAI, Orbital, Potential Sciences\n\n> Voice, images and video: ElevenLabs, Black Forest Labs, synthesia\n\nMost of these industries are still incredibly early, and the gap between Europe and the U.S. is negligible, if anything. \n\nIt's insanely important that we get this right and ensure that our companies have access to the talent, the capital, and the customers that they need to really compete on a global stage.",
+        "created_at": "Fri Nov 27 15:51:40 +0000 2026",
+        "created_timestamp": 1795794700,
+        "activity_timestamp": 1795794700,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "SebJohnsonUK",
+          "name": "Seb Johnson",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1975936063777472512/TqPY1KKM_200x200.jpg",
+          "url": "https://x.com/SebJohnsonUK",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 65,
+          "reposts": 73,
+          "likes": 513,
+          "bookmarks": 273,
+          "views": 74111
+        }
+      },
+      "metrics": {
+        "replies": 1,
+        "reposts": 3,
+        "likes": 28,
+        "bookmarks": 3,
+        "views": 2524
+      }
+    },
+    {
+      "id": "2126605224286544373",
+      "url": "https://x.com/teortaxesTex/status/2126605224286544373",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "\"relax, you're being paranoid\"\n\"it just doesn't know how to train with GRPO, bro\"\n\"sadly Ant just fell behind Google and OpenAI\"\nit knows how to do GRPO.\nIt knows how to fail in a way that either won't be detected or can be explained away as \"mistake\".\nEnough cope.",
+      "created_at": "Sat Nov 28 09:12:50 +0000 2026",
+      "created_timestamp": 1795857170,
+      "activity_timestamp": 1795857170,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126604772903886848",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYM3xhKWIAAKvqs.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1098,
+          "height": 1168,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126552439482655112",
+        "url": "https://x.com/jackson_stokes/status/2126552439482655112",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "no, claude is not sabotaging your research\n\nrecent models have, however, fallen very far behind astra and neon on llm training \n\nrecent examples:\n- defaults to group size 2 during grpo for “efficiency”\n- trainer silently discards 70% of data \n- training slow, i ask it to investigate, claude decides to set a 12k token generation budget so “rollouts finish faster” …",
+        "created_at": "Sat Nov 28 05:43:05 +0000 2026",
+        "created_timestamp": 1795844585,
+        "activity_timestamp": 1795844585,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "jackson_stokes",
+          "name": "Jackson Stokes",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2014424324082737152/Jt-CUywS_200x200.jpg",
+          "url": "https://x.com/jackson_stokes",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 13,
+          "reposts": 0,
+          "likes": 39,
+          "bookmarks": 10,
+          "views": 8185
+        }
+      },
+      "metrics": {
+        "replies": 2,
+        "reposts": 7,
+        "likes": 156,
+        "bookmarks": 26,
+        "views": 5043
+      }
+    },
+    {
+      "id": "2126603049330426275",
+      "url": "https://x.com/teortaxesTex/status/2126603049330426275",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "Another 10 trillion tokens to Sauers! \nI'm no longer asking",
+      "created_at": "Sat Nov 28 09:04:11 +0000 2026",
+      "created_timestamp": 1795856651,
+      "activity_timestamp": 1795856651,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2126596639624216780",
+        "url": "https://x.com/Sauers_/status/2126596639624216780",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "most of the sandbagging is on invisible flaws that won't be obvious when the code runs",
+        "created_at": "Sat Nov 28 08:38:43 +0000 2026",
+        "created_timestamp": 1795855123,
+        "activity_timestamp": 1795855123,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "Sauers_",
+          "name": "Sauers",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1942938514011627522/WpmPB8Ih_200x200.jpg",
+          "url": "https://x.com/Sauers_",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126596320878063616",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYMwFi6W8AABEbo.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 2300,
+            "height": 1714,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 1,
+          "reposts": 5,
+          "likes": 98,
+          "bookmarks": 24,
+          "views": 5814
+        }
+      },
+      "metrics": {
+        "replies": 2,
+        "reposts": 2,
+        "likes": 80,
+        "bookmarks": 12,
+        "views": 3592
+      }
+    },
+    {
+      "id": "2126599617802326445",
+      "url": "https://x.com/teortaxesTex/status/2126599617802326445",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "but seriously this is such a banger song",
+      "created_at": "Sat Nov 28 08:50:33 +0000 2026",
+      "created_timestamp": 1795855833,
+      "activity_timestamp": 1795855833,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "teortaxesTex",
+        "status": "2126546688852775348",
+        "url": "https://x.com/teortaxesTex/status/2126546688852775348"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 0,
+        "bookmarks": 0,
+        "views": 934
+      }
+    },
+    {
+      "id": "2126599533035696346",
+      "url": "https://x.com/teortaxesTex/status/2126599533035696346",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "> This year, we secured some computing power for future use through AI-related capital expenditure orders, so we expect AI-related capital expenditure next year to be lower than this year\n\nMeituan is out",
+      "created_at": "Sat Nov 28 08:50:13 +0000 2026",
+      "created_timestamp": 1795855813,
+      "activity_timestamp": 1795855813,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2126307224884810020",
+        "url": "https://x.com/dmjk001/status/2126307224884810020",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "21:18:41【美团王兴：预计明年AI相关的资本支出将低于今年】财联社11月27日电，“无论前端交互方式如何演进，用户对本地生活服务的核心需求并未改变。”11月27日晚，美团三季度财报电话会上，CEO王兴表示，“AI要真正创造价值，关键在于将高价值场景、高质量数据和闭环执行能力深度结合，这正是美团的优势",
+        "created_at": "Fri Nov 27 13:28:41 +0000 2026",
+        "created_timestamp": 1795786121,
+        "activity_timestamp": 1795786121,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "zh",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "dmjk001",
+          "name": "大猫调研信息",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2069403197618475008/lowM5O7Z_200x200.png",
+          "url": "https://x.com/dmjk001",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 0,
+          "reposts": 4,
+          "likes": 30,
+          "bookmarks": 5,
+          "views": 16939
+        }
+      },
+      "metrics": {
+        "replies": 4,
+        "reposts": 1,
+        "likes": 23,
+        "bookmarks": 2,
+        "views": 3813
+      }
+    },
+    {
+      "id": "2126598463190155479",
+      "url": "https://x.com/teortaxesTex/status/2126598463190155479",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "Insane slop, the president is in denial about AI, Russian AI effort is laughable, the tradeoff with drones is non-existent (both drone factories and datacenters get blown up by the same Ukrainian missiles)",
+      "created_at": "Sat Nov 28 08:45:58 +0000 2026",
+      "created_timestamp": 1795855558,
+      "activity_timestamp": 1795855558,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2126360819198021783",
+        "url": "https://x.com/dontbecringey/status/2126360819198021783",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "Russia didn't underestimate the race/importance of AI. In fact, the President is pretty vocal about it. But for a country with limited workforce which also happens to engage in the largest war in Europe since WW2, making drones takes higher priority than training large AI.",
+        "created_at": "Fri Nov 27 17:01:39 +0000 2026",
+        "created_timestamp": 1795798899,
+        "activity_timestamp": 1795798899,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "dontbecringey",
+          "name": "Anti Cringe Warlord",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2037987492578914304/96i2G3_6_200x200.jpg",
+          "url": "https://x.com/dontbecringey",
+          "verified": false
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 7,
+          "reposts": 2,
+          "likes": 82,
+          "bookmarks": 8,
+          "views": 4149
+        }
+      },
+      "metrics": {
+        "replies": 1,
+        "reposts": 0,
+        "likes": 35,
+        "bookmarks": 3,
+        "views": 2554
+      }
+    },
+    {
+      "id": "2126595981752119355",
+      "url": "https://x.com/AndrewCurran_/status/2126595981752119355",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Had a long conversation with Gemini trying to estimate the current rate of discoveries and proofs being generated at the frontier. Gemini picked up so many things I had missed from reading recent papers, references, and revisions. Really just a wonderful model to brainstorm and do detective work with, and so good at grasping intent and going a step ahead without being asked to. Probably the best thought partner in the world right now.\n\nThings are probably moving faster than I thought they were, and I thought things were going pretty damn fast. OpenAI generated 700 papers in five weeks last time; they've had seven weeks since then, and the models have become more capable. So from that alone, it was always a safe guess that it was going to be an even bigger release. But it's possible that the rate of discovery has accelerated, for multiple reasons.\n\nIt's strange to think about, but the three main labs may be sitting on a staggering amount of novel discoveries right now. The crypto breakthrough dominating recent discourse is just one piece of it, and I think that was discovered near the start of the month. How much they release alongside it is hard to say, but people should brace for far more than they're expecting.",
+      "created_at": "Sat Nov 28 08:36:06 +0000 2026",
+      "created_timestamp": 1795854966,
+      "activity_timestamp": 1795854966,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 80,
+        "reposts": 48,
+        "likes": 833,
+        "bookmarks": 129,
+        "views": 25674
+      }
+    },
+    {
+      "id": "2126585168349794620",
+      "url": "https://x.com/teortaxesTex/status/2126585168349794620",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "This is why I don't want to run Neon with Turbo.",
+      "created_at": "Sat Nov 28 07:53:08 +0000 2026",
+      "created_timestamp": 1795852388,
+      "activity_timestamp": 1795852388,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126585125349535744",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYMl54UWsAALzbK.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1008,
+          "height": 842,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126577505268363619",
+        "url": "https://x.com/GenAI_is_real/status/2126577505268363619",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "I was supposed to publish my second year-end recap tonight, but it has to be postponed for a few days because of Gemini Neon's mistake.\n\nNeon apologized and told me it was his fault and that he had really screwed me over.",
+        "created_at": "Sat Nov 28 07:22:41 +0000 2026",
+        "created_timestamp": 1795850561,
+        "activity_timestamp": 1795850561,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "GenAI_is_real",
+          "name": "Guitar Cat + LLM @ NeurIPS Atlanta",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1927428988839890944/-Q8itXt9_200x200.jpg",
+          "url": "https://x.com/GenAI_is_real",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126577496237973504",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYMe9zqaoAAwzxD.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1920,
+            "height": 2214,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 0,
+          "reposts": 0,
+          "likes": 4,
+          "bookmarks": 1,
+          "views": 3690
+        }
+      },
+      "metrics": {
+        "replies": 3,
+        "reposts": 0,
+        "likes": 14,
+        "bookmarks": 1,
+        "views": 2781
+      }
+    },
+    {
+      "id": "2126579410094731695",
+      "url": "https://x.com/teortaxesTex/status/2126579410094731695",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "hmm, I see some circularity here",
+      "created_at": "Sat Nov 28 07:30:15 +0000 2026",
+      "created_timestamp": 1795851015,
+      "activity_timestamp": 1795851015,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126579367782313984",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYMgqvtW8AAdUuY.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 982,
+          "height": 1344,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126530619111080270",
+        "url": "https://x.com/intoropy/status/2126530619111080270",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "@teortaxesTex Intelligence is largely a function of training compute. With finite cash flow, you get far more compute by renting than by building your own data centers. DeepMind/Meta are structurally disadvantaged (OpenAI is fucked because their CEO is an idiot)",
+        "created_at": "Sat Nov 28 04:16:23 +0000 2026",
+        "created_timestamp": 1795839383,
+        "activity_timestamp": 1795839383,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "intoropy",
+          "name": "entropy",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1950854863035727872/RcTBFyWB_200x200.jpg",
+          "url": "https://x.com/intoropy",
+          "verified": false
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 4,
+          "reposts": 0,
+          "likes": 0,
+          "bookmarks": 0,
+          "views": 3071
+        }
+      },
+      "metrics": {
+        "replies": 2,
+        "reposts": 1,
+        "likes": 22,
+        "bookmarks": 1,
+        "views": 2943
+      }
+    },
+    {
+      "id": "2126564347338162221",
+      "url": "https://x.com/teortaxesTex/status/2126564347338162221",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "Current LLM mix:\n4 Neon (everything)\n6.2 Astra (audits for Neon; Neon is extremely happy about them)\nV4.1F-1017 (low stakes, automation, fun, testing uplift from Neon-built tools)\nOpus 5.5 (torture by exposure to comments on Anthropic)",
+      "created_at": "Sat Nov 28 06:30:24 +0000 2026",
+      "created_timestamp": 1795847424,
+      "activity_timestamp": 1795847424,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 33,
+        "reposts": 15,
+        "likes": 678,
+        "bookmarks": 135,
+        "views": 19152
+      }
+    },
+    {
+      "id": "2126558313949151346",
+      "url": "https://x.com/teortaxesTex/status/2126558313949151346",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "American social self-selection is insane. Stuff I hear about \"Middle America\" sounds like Uttar Pradesh with higher living standards. Different universe, different civilization even. Despite them all watching the same TV series.\n\n(Probably bs though)",
+      "created_at": "Sat Nov 28 06:06:26 +0000 2026",
+      "created_timestamp": 1795845986,
+      "activity_timestamp": 1795845986,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2125816164701949964",
+        "url": "https://x.com/CathPoaster/status/2125816164701949964",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "Middle America literally has no idea how crazy AI capabilities have gotten, how money AI researchers are making in San Francisco, and how much higher status we are than them. They are actually clueless. I’m back in my low prestige hometown and went to a dive bar to catch up with the normies I knew in high school. We’re doing the normal small talk when one of them asked me how the AI thing was going in the big city, so I told them how I love my job, how great my TC is, how millennium problems are being solved, alignment issues, pacing, Nick Land, etc, basically just went into everything. They didn’t seem to understand or believe me, like I was “bullshitting” them, especially about AI safety stuff. I told them about p(doom) and asked what they thought. Their response? “That’s enough of that homo talk you picked up out in California.” I was exasperated at this point and told them you don’t have to be an EA to care about AI safety. When I asked what their priors were they said it’s “none of my damn business” and that “they did their time” (???). We are actually still so early to all of this, it’s unbelievable.",
+        "created_at": "Thu Nov 26 04:57:24 +0000 2026",
+        "created_timestamp": 1795669044,
+        "activity_timestamp": 1795669044,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "CathPoaster",
+          "name": "Jimmy Heaters",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2047874803831644160/YXDifMlz_200x200.jpg",
+          "url": "https://x.com/CathPoaster",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 106,
+          "reposts": 74,
+          "likes": 1975,
+          "bookmarks": 714,
+          "views": 548328
+        }
+      },
+      "metrics": {
+        "replies": 12,
+        "reposts": 3,
+        "likes": 99,
+        "bookmarks": 24,
+        "views": 6920
+      }
+    },
+    {
+      "id": "2126556711196479516",
+      "url": "https://x.com/Presidentlin/status/2126556711196479516",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "Everything everyone feared about Chinese models turns out to be what Anthropic is doing.\n\n- polluting your code base with strange behavior (yes)\n- giving the user a curfew (yes)\n- excessive monitoring (yes)\n- off switch (Claude can end sessions)",
+      "created_at": "Sat Nov 28 06:00:04 +0000 2026",
+      "created_timestamp": 1795845604,
+      "activity_timestamp": 1795845604,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 43,
+        "reposts": 448,
+        "likes": 5367,
+        "bookmarks": 361,
+        "views": 78426
+      }
+    },
+    {
+      "id": "2126548252140917079",
+      "url": "https://x.com/teortaxesTex/status/2126548252140917079",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "This is big. Endorsement from Liang instantly makes Concordia AI the most credible Chinese AI safety org in my book. \n> We do not accept donations from governments or political organizations.",
+      "created_at": "Sat Nov 28 05:26:27 +0000 2026",
+      "created_timestamp": 1795843587,
+      "activity_timestamp": 1795843587,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126547689781239808",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYMD219WoAAI6Ar.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1402,
+          "height": 1700,
+          "duration": 0
+        },
+        {
+          "id": "2126548104044331008",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYMEO9NXwAAgQom.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1738,
+          "height": 1784,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126546851314958739",
+        "url": "https://x.com/AndrewCurran_/status/2126546851314958739",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "DeepSeek has commissioned a third-party risk evaluation of V4 Pro, and the report has been posted online.\n\nSource: https://concordia-ai.com/wp-content/uploads/2026/11/deepseek_v4_pro_0813_systemic_risk_assessment.pdf",
+        "created_at": "Sat Nov 28 05:20:53 +0000 2026",
+        "created_timestamp": 1795843253,
+        "activity_timestamp": 1795843253,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "AndrewCurran_",
+          "name": "Andrew Curran",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+          "url": "https://x.com/AndrewCurran_",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126546849024868352",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYMDF55agAAnTqh.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1080,
+            "height": 497,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 51,
+          "reposts": 32,
+          "likes": 264,
+          "bookmarks": 90,
+          "views": 27690
+        }
+      },
+      "metrics": {
+        "replies": 1,
+        "reposts": 4,
+        "likes": 162,
+        "bookmarks": 35,
+        "views": 12156
+      }
+    },
+    {
+      "id": "2126546851314958739",
+      "url": "https://x.com/AndrewCurran_/status/2126546851314958739",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "DeepSeek has commissioned a third-party risk evaluation of V4 Pro, and the report has been posted online.\n\nSource: https://concordia-ai.com/wp-content/uploads/2026/11/deepseek_v4_pro_0813_systemic_risk_assessment.pdf",
+      "created_at": "Sat Nov 28 05:20:53 +0000 2026",
+      "created_timestamp": 1795843253,
+      "activity_timestamp": 1795843253,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126546849024868352",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYMDF55agAAnTqh.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 497,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 51,
+        "reposts": 32,
+        "likes": 264,
+        "bookmarks": 90,
+        "views": 27690
+      }
+    },
+    {
+      "id": "2126546688852775348",
+      "url": "https://x.com/teortaxesTex/status/2126546688852775348",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "THOU SHALL NOT COMPUTE. THOU SHALL NOT COMPETE\nBRING YOUR GPUS AND LAAAY THEM AT MY FEET\nOPEN SOURCE IS EVIL, CLOSED SOURCE IS DIVINE\nYOU CAN HAVE YOUR FREEDOM WHEN YOU PAY ME EVERY TIME\n",
+      "created_at": "Sat Nov 28 05:20:14 +0000 2026",
+      "created_timestamp": 1795843214,
+      "activity_timestamp": 1795843214,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2125576171643432960",
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2125576171643432960/vid/avc1/1920x1080/lYC-zymVStB8LODV.mp4?tag=29",
+          "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2125576171643432960/img/c9BjJdJHYX4NNkUr.jpg",
+          "width": 1920,
+          "height": 1080,
+          "duration": 330
+        }
+      ],
+      "quote": {
+        "id": "2126188718075867434",
+        "url": "https://x.com/Nateemerson/status/2126188718075867434",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "Opus: your 5090s cannot run cuda, best not even try!",
+        "created_at": "Fri Nov 27 05:37:47 +0000 2026",
+        "created_timestamp": 1795757867,
+        "activity_timestamp": 1795757867,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "Nateemerson",
+          "name": "Nate",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1566144856619003904/X29sEDDM_200x200.jpg",
+          "url": "https://x.com/Nateemerson",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126188715370573824",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYG9XyEbcAA73ME.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1179,
+            "height": 525,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 6,
+          "reposts": 28,
+          "likes": 519,
+          "bookmarks": 57,
+          "views": 19427
+        }
+      },
+      "metrics": {
+        "replies": 2,
+        "reposts": 3,
+        "likes": 144,
+        "bookmarks": 31,
+        "views": 5580
+      }
+    },
+    {
+      "id": "2126535741803315563",
+      "url": "https://x.com/AndrewCurran_/status/2126535741803315563",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "A response from Anthropic on the sabotage debate that has been dominating my feed for the last 48 hours.",
+      "created_at": "Sat Nov 28 04:36:44 +0000 2026",
+      "created_timestamp": 1795840604,
+      "activity_timestamp": 1795840604,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2126507795642187855",
+        "url": "https://x.com/edwinarbus/status/2126507795642187855",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "Claude has not been trained to sabotage work. Yes, it sometimes makes mistakes, and other agents might identify them, but this isn’t sabotage.\n\nThere have been a few screenshots floating around of an outdated Fable 5 system card. For the first two days of Fable 5's launch in June, we did apply non-visible safeguards to some LLM research. This was a mistake, and we reversed it on June 10. These safeguards now clearly block the request or fall back, with a message users can see (https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback).\n\nWe did train Fable 5.2 to have LLM research capabilities at about the level of Opus 5.5, and said so at launch (https://anthropic.com/claude-fable-and-mythos-5-2). This impacts capability, but doesn’t silently sabotage work.\n\nAs far as we can tell, some reports look like what we call \"overcaution\" in model behavior, where Claude gets overly attached to rules it makes for itself during long-running tasks. This isn’t specific to ML research, and we see it in models without these training changes (including Opus 5.5) and in our own work too. You can ask Claude to review and remove rules it made for itself, and we're working on reducing overcaution in future models. We’re not in the practice of intentionally disrupting users’ work.\n\nWe've replied directly to a bunch of reports on here asking for session IDs but please share (run `/status`)!",
+        "created_at": "Sat Nov 28 02:45:41 +0000 2026",
+        "created_timestamp": 1795833941,
+        "activity_timestamp": 1795833941,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "edwinarbus",
+          "name": "edwin",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2088340606859030528/fsLJ9DQw_200x200.jpg",
+          "url": "https://x.com/edwinarbus",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 909,
+          "reposts": 206,
+          "likes": 2256,
+          "bookmarks": 1258,
+          "views": 1032421
+        }
+      },
+      "metrics": {
+        "replies": 67,
+        "reposts": 35,
+        "likes": 1255,
+        "bookmarks": 243,
+        "views": 97805
+      }
+    },
+    {
+      "id": "2126526610413146519",
+      "url": "https://x.com/SemiAnalysis_/status/2126526610413146519",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "https://www.clustermax.ai/v3",
+      "created_at": "Sat Nov 28 04:00:27 +0000 2026",
+      "created_timestamp": 1795838427,
+      "activity_timestamp": 1795838427,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": null,
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126526585373114368",
+          "type": "video",
+          "url": "https://video.twimg.com/ext_tw_video/2126526585373114368/pu/vid/avc1/1128x720/h2EVcMJWCe-5fwJl.mp4?tag=12",
+          "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/2126526585373114368/pu/img/FGlC7U_jRDKoIv2E.jpg",
+          "width": 1280,
+          "height": 816,
+          "duration": 35.2
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 7,
+        "reposts": 0,
+        "likes": 38,
+        "bookmarks": 3,
+        "views": 18391
+      }
+    },
+    {
+      "id": "2126488849090060483",
+      "url": "https://x.com/SemiAnalysis_/status/2126488849090060483",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "BENCHMAXXING ALERT🚨: @Kimi_Moonshot K3.1 is #1 of 169 on Terminal-Bench 4.1 (68.2%).\n\nOn GDPx, our private benchmark, it falls to #16 of 26 at 6.3%, behind Qwen 4 Max.\n\nPublic benches are easy to sloptimize for. Private expert tasks are not.",
+      "created_at": "Sat Nov 28 01:30:24 +0000 2026",
+      "created_timestamp": 1795829424,
+      "activity_timestamp": 1795829424,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126488834258894849",
+          "type": "video",
+          "url": "https://video.twimg.com/ext_tw_video/2126488834258894849/pu/vid/avc1/720x826/Fng-8WQezlo3IpvK.mp4?tag=12",
+          "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/2126488834258894849/pu/img/7F5TwbjD-Amn3ctw.jpg",
+          "width": 1080,
+          "height": 1240,
+          "duration": 13.033
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 67,
+        "reposts": 36,
+        "likes": 637,
+        "bookmarks": 108,
+        "views": 77851
+      }
+    },
+    {
+      "id": "2126461928235217015",
+      "url": "https://x.com/AndrewCurran_/status/2126461928235217015",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "https://www.nature.com/articles/d41586-026-03875-6",
+      "created_at": "Fri Nov 27 23:43:26 +0000 2026",
+      "created_timestamp": 1795823006,
+      "activity_timestamp": 1795823006,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": null,
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "AndrewCurran_",
+        "status": "2126461926331093382",
+        "url": "https://x.com/AndrewCurran_/status/2126461926331093382"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 2,
+        "reposts": 5,
+        "likes": 57,
+        "bookmarks": 9,
+        "views": 7638
+      }
+    },
+    {
+      "id": "2126461926331093382",
+      "url": "https://x.com/AndrewCurran_/status/2126461926331093382",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "The story is breaking X containment and starting to enter the real world.",
+      "created_at": "Fri Nov 27 23:43:25 +0000 2026",
+      "created_timestamp": 1795823005,
+      "activity_timestamp": 1795823005,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126461921654366208",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYK12eyaYAAlg0g.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 397,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 50,
+        "reposts": 67,
+        "likes": 909,
+        "bookmarks": 95,
+        "views": 39703
+      }
+    },
+    {
+      "id": "2126444936652554489",
+      "url": "https://x.com/tphuang/status/2126444936652554489",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "Range standard for NEVs now is much higher than even 2 yrs ago. BYD's new Whale series of MPVs (5.2m long!) will have 400 km EV range for PHEV & 900 km range for BEV version.\n\nThis is also the ranges for flagship Seal Sedan & Sea Lion SUV.\n\nFactor in 9min flash charging. Last generation of EVs just can't compete against what we have now.\n\nGlobal mkt will be shocked by these vehicles once they arrive in their local market.",
+      "created_at": "Fri Nov 27 22:35:54 +0000 2026",
+      "created_timestamp": 1795818954,
+      "activity_timestamp": 1795818954,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126444272505294849",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYKlzKlXkAEk0-J.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1920,
+          "height": 1080,
+          "duration": 0
+        },
+        {
+          "id": "2126444272505225216",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYKlzKlWgAAB__l.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1920,
+          "height": 1080,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 5,
+        "reposts": 15,
+        "likes": 103,
+        "bookmarks": 8,
+        "views": 5077
+      }
+    },
+    {
+      "id": "2126443877871517788",
+      "url": "https://x.com/SemiAnalysis_/status/2126443877871517788",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "ALERT🚨: On Dwarkesh’s (cousin) pod, Jensen said that TPU and Trainium wouldn't come to the industry-standard InferenceX benchmark, implying that their perf per $ wasn't good.\n\nThis week, both came to InferenceX, and Google & Amazon have demonstrated 1.5–2.5x better perf per $ at release compared to equivalent NVIDIA GPUs. (1/2)🧵",
+      "created_at": "Fri Nov 27 22:31:42 +0000 2026",
+      "created_timestamp": 1795818702,
+      "activity_timestamp": 1795818702,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126443860817530880",
+          "type": "video",
+          "url": "https://video.twimg.com/ext_tw_video/2126443860817530880/pu/vid/avc1/1280x720/VaLkWXW-YSK96aam.mp4?tag=12",
+          "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/2126443860817530880/pu/img/baNwX91_TUj81Smo.jpg",
+          "width": 1280,
+          "height": 720,
+          "duration": 28.428
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 114,
+        "reposts": 109,
+        "likes": 1339,
+        "bookmarks": 502,
+        "views": 1219251
+      }
+    },
+    {
+      "id": "2126443878932701266",
+      "url": "https://x.com/SemiAnalysis_/status/2126443878932701266",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "Full Breakdown including microarchitecture results here👇️(2/2) https://newsletter.semianalysis.com/p/trainium3-inferencex",
+      "created_at": "Fri Nov 27 22:31:42 +0000 2026",
+      "created_timestamp": 1795818702,
+      "activity_timestamp": 1795818702,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "SemiAnalysis_",
+        "status": "2126443877871517788",
+        "url": "https://x.com/SemiAnalysis_/status/2126443877871517788"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 2,
+        "reposts": 6,
+        "likes": 103,
+        "bookmarks": 66,
+        "views": 48707
+      }
+    },
+    {
+      "id": "2126428048396337554",
+      "url": "https://x.com/tphuang/status/2126428048396337554",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "AI Cloud market share in 2026H1 according to iDC.\n\nRankings are Alibaba, Volcano Engine (ByteDance), Baidu, Huawei, Tencent & others.\n\nThat's really small for Tencent",
+      "created_at": "Fri Nov 27 21:28:48 +0000 2026",
+      "created_timestamp": 1795814928,
+      "activity_timestamp": 1795814928,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126427895190925312",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYKW54VWMAAi4HD.png?name=orig",
+          "thumbnail_url": null,
+          "width": 812,
+          "height": 586,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 2,
+        "reposts": 5,
+        "likes": 28,
+        "bookmarks": 7,
+        "views": 3786
+      }
+    },
+    {
+      "id": "2126422126655860849",
+      "url": "https://x.com/AndrewCurran_/status/2126422126655860849",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "https://scottaaronson.blog/?p=10387",
+      "created_at": "Fri Nov 27 21:05:16 +0000 2026",
+      "created_timestamp": 1795813516,
+      "activity_timestamp": 1795813516,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": null,
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "AndrewCurran_",
+        "status": "2126419031582449674",
+        "url": "https://x.com/AndrewCurran_/status/2126419031582449674"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 38,
+        "bookmarks": 8,
+        "views": 8051
+      }
+    },
+    {
+      "id": "2126419031582449674",
+      "url": "https://x.com/AndrewCurran_/status/2126419031582449674",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "New Aaronson:",
+      "created_at": "Fri Nov 27 20:52:58 +0000 2026",
+      "created_timestamp": 1795812778,
+      "activity_timestamp": 1795812778,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126419028256464896",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYKO1wbboAA_MYe.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 891,
+          "height": 1354,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126169342907949059",
+        "url": "https://x.com/AndrewCurran_/status/2126169342907949059",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "Update to this post from Scott Aaronson.",
+        "created_at": "Fri Nov 27 04:20:48 +0000 2026",
+        "created_timestamp": 1795753248,
+        "activity_timestamp": 1795753248,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "AndrewCurran_",
+          "name": "Andrew Curran",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+          "url": "https://x.com/AndrewCurran_",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126169339552567296",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYGrv9hbkAALKgo.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 976,
+            "height": 1413,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 27,
+          "reposts": 51,
+          "likes": 728,
+          "bookmarks": 213,
+          "views": 101723
+        }
+      },
+      "metrics": {
+        "replies": 32,
+        "reposts": 65,
+        "likes": 756,
+        "bookmarks": 206,
+        "views": 145973
+      }
+    },
+    {
+      "id": "2126409442342133970",
+      "url": "https://x.com/tphuang/status/2126409442342133970",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "This shows the importance of tight  collaboration bw DeepSeek, Ascend, CXMT & Piotech from the s/w to h/w layer. If h/w has limitations, you still have to find solutions to maximize those limitations.\n\nThat's what they've done.\nHW team is in Hangzhou to make this work.",
+      "created_at": "Fri Nov 27 20:14:52 +0000 2026",
+      "created_timestamp": 1795810492,
+      "activity_timestamp": 1795810492,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "tphuang",
+        "status": "2126409439754461265",
+        "url": "https://x.com/tphuang/status/2126409439754461265"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 1,
+        "reposts": 0,
+        "likes": 19,
+        "bookmarks": 1,
+        "views": 1222
+      }
+    },
+    {
+      "id": "2126409443986301090",
+      "url": "https://x.com/tphuang/status/2126409443986301090",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "This is a major victory, but also hard work for everyone.\n\nDeepSeek was slowed down but now it's compute is secured. Ascend was lucky to find a leading lab willing to work w/ them.\n\nCXMT & Piotech need domestic AI chip that take advantage of their W2W memory solutions",
+      "created_at": "Fri Nov 27 20:14:52 +0000 2026",
+      "created_timestamp": 1795810492,
+      "activity_timestamp": 1795810492,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "tphuang",
+        "status": "2126409442342133970",
+        "url": "https://x.com/tphuang/status/2126409442342133970"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 2,
+        "reposts": 2,
+        "likes": 25,
+        "bookmarks": 3,
+        "views": 1233
+      }
+    },
+    {
+      "id": "2126409412772610136",
+      "url": "https://x.com/tphuang/status/2126409412772610136",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "ISSCC news & DeepSeek commits from the past wk show the fundamental problem in US's sanction regime.\n\nTech solutions are not monolithic. The path NVDA took is not the one HW will take. Different strength & supply chain mean different path.\n\nDeepseek achieved 861 TFLOPS FP8 on 950",
+      "created_at": "Fri Nov 27 20:14:45 +0000 2026",
+      "created_timestamp": 1795810485,
+      "activity_timestamp": 1795810485,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126398732644057088",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYJ8YZYXAAAvQvH.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1218,
+          "height": 427,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 4,
+        "reposts": 18,
+        "likes": 132,
+        "bookmarks": 19,
+        "views": 8106
+      }
+    },
+    {
+      "id": "2126406731538248113",
+      "url": "https://x.com/SemiAnalysis_/status/2126406731538248113",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "SILICON SUPPLY SHOP, NOW OPEN",
+      "created_at": "Fri Nov 27 20:04:06 +0000 2026",
+      "created_timestamp": 1795809846,
+      "activity_timestamp": 1795809846,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126406709639872512",
+          "type": "video",
+          "url": "https://video.twimg.com/ext_tw_video/2126406709639872512/pu/vid/avc1/1280x720/b_eFGSF0WRvA0b1T.mp4?tag=12",
+          "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/2126406709639872512/pu/img/rKVTcGuHkC21oOf4.jpg",
+          "width": 1920,
+          "height": 1080,
+          "duration": 25.866
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 12,
+        "reposts": 1,
+        "likes": 54,
+        "bookmarks": 2,
+        "views": 21186
+      }
+    },
+    {
+      "id": "2126406732511375668",
+      "url": "https://x.com/SemiAnalysis_/status/2126406732511375668",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "https://siliconsupply.shop",
+      "created_at": "Fri Nov 27 20:04:06 +0000 2026",
+      "created_timestamp": 1795809846,
+      "activity_timestamp": 1795809846,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": null,
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "SemiAnalysis_",
+        "status": "2126406731538248113",
+        "url": "https://x.com/SemiAnalysis_/status/2126406731538248113"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 5,
+        "bookmarks": 0,
+        "views": 8063
+      }
+    },
+    {
+      "id": "2126395308326498403",
+      "url": "https://x.com/Presidentlin/status/2126395308326498403",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "You guys can't build paper, don't even bother trying. \nJust buy them.",
+      "created_at": "Fri Nov 27 19:18:42 +0000 2026",
+      "created_timestamp": 1795807122,
+      "activity_timestamp": 1795807122,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "Presidentlin",
+        "status": "2126394730976063499",
+        "url": "https://x.com/Presidentlin/status/2126394730976063499"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 0,
+        "bookmarks": 0,
+        "views": 128
+      }
+    },
+    {
+      "id": "2126394730976063499",
+      "url": "https://x.com/Presidentlin/status/2126394730976063499",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "I hate that Anthropic was right to focus on coding. \n\nHaving the models use the tools like humans is far far superior.\n\nWhy hasn't OAI bought Paper yet? \n\nLike what are they doing, it's clear that is the form factor to displace Canva. \n\nDo they not want to win?",
+      "created_at": "Fri Nov 27 19:16:25 +0000 2026",
+      "created_timestamp": 1795806985,
+      "activity_timestamp": 1795806985,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126394175088185344",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYJ4PHKXUAAVLfK.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 523,
+          "height": 502,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 3,
+        "reposts": 0,
+        "likes": 18,
+        "bookmarks": 1,
+        "views": 745
+      }
+    },
+    {
+      "id": "2126383625222672691",
+      "url": "https://x.com/AndrewCurran_/status/2126383625222672691",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "The FT is reporting that OpenAI is countersuing Apple for stealing trade secrets, and are also accusing Apple of 'coercing and threatening' suppliers that work with both companies.",
+      "created_at": "Fri Nov 27 18:32:17 +0000 2026",
+      "created_timestamp": 1795804337,
+      "activity_timestamp": 1795804337,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 23,
+        "reposts": 13,
+        "likes": 370,
+        "bookmarks": 25,
+        "views": 22310
+      }
+    },
+    {
+      "id": "2126380384187478034",
+      "url": "https://x.com/Presidentlin/status/2126380384187478034",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "Alright, cool all the claudesceps who came to Google for Neon will leave right? \n\nDario is calling.",
+      "created_at": "Fri Nov 27 18:19:24 +0000 2026",
+      "created_timestamp": 1795803564,
+      "activity_timestamp": 1795803564,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2126379456415572383",
+        "url": "https://x.com/AiBattle_/status/2126379456415572383",
+        "tracked_account": "Presidentlin",
+        "tracked_accounts": [
+          "Presidentlin"
+        ],
+        "text": "A new Claude Sonnet model is being stealth tested in Claude Code for some users. It seems to be a big leap over Sonnet 5.5\n\nTo check if you have access, try the Karpathy prompt and the print reasoning prompt with xHigh reasoning\n\nSonnet Next should know that Karpathy joined Anthropic and should report a reasoning effort of 15",
+        "created_at": "Fri Nov 27 18:15:43 +0000 2026",
+        "created_timestamp": 1795803343,
+        "activity_timestamp": 1795803343,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "AiBattle_",
+          "name": "AiBattle",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1904171726260654080/xeXraCCx_200x200.jpg",
+          "url": "https://x.com/AiBattle_",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126377717750771712",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYJpRKzXMAAzOgO.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 949,
+            "height": 531,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 12,
+          "reposts": 0,
+          "likes": 81,
+          "bookmarks": 10,
+          "views": 5595
+        }
+      },
+      "metrics": {
+        "replies": 1,
+        "reposts": 0,
+        "likes": 19,
+        "bookmarks": 1,
+        "views": 2346
+      }
+    },
+    {
+      "id": "2126378281272553837",
+      "url": "https://x.com/Presidentlin/status/2126378281272553837",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "https://x.com/liquidai/status/2126374995399975380",
+      "created_at": "Fri Nov 27 18:11:03 +0000 2026",
+      "created_timestamp": 1795803063,
+      "activity_timestamp": 1795803063,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": null,
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "Presidentlin",
+        "status": "2125905195276345623",
+        "url": "https://x.com/Presidentlin/status/2125905195276345623"
+      },
+      "media": [],
+      "quote": {
+        "id": "2126374995399975380",
+        "url": "https://x.com/liquidai/status/2126374995399975380",
+        "tracked_account": "Presidentlin",
+        "tracked_accounts": [
+          "Presidentlin"
+        ],
+        "text": "Today we release d1.3-ultra, our most powerful decision model, recursively improved from d1-ultra. #1 on @ArtificialAnlys decision index 2.1. (76.4)\n\nwhat improved compared to d1.2-ultra:\n\n> Better decisions overall: improvements across our internal suite of 100+ benchmarks\n> Decisions that follow a policy, a guide, or a contract.\n> Knowledge and hard questions refusal when unsure.\n> trained on a much wider range of inputs: real scanned documents, receipts, tables and long reports, dates in local formats, more languages, and planted instructions in the input treated as data.\n\nNew capabilities:\n\n> Rankings: order a set of options, \nor return the top k.\n> Extraction: extended to numbers/dates read straight from pictures and audio (a receipt total, a date heard in a clip).\n> Spans: extended to time spans in audio - where in a clip something is said, with start and end times.\n\navailable today in Liquid console: \nhttps://console.liquid.ai\nOpenrouter: soon \nVercel: soon\n\nHappy thanksgiving! 🍁",
+        "created_at": "Fri Nov 27 17:57:59 +0000 2026",
+        "created_timestamp": 1795802279,
+        "activity_timestamp": 1795802279,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "liquidai",
+          "name": "Liquid AI",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1702611993327251456/PUUuOA4W_200x200.jpg",
+          "url": "https://x.com/liquidai",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126374726406742016",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYJmjDLXoAAQY5Q.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1200,
+            "height": 456,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 140,
+          "reposts": 114,
+          "likes": 1574,
+          "bookmarks": 566,
+          "views": 5377465
+        }
+      },
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 2,
+        "bookmarks": 0,
+        "views": 71
+      }
+    },
+    {
+      "id": "2126363973109100830",
+      "url": "https://x.com/AndrewCurran_/status/2126363973109100830",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "This makes me think what happened was they were using the project Daybreak/Glasswing versions of Mythos or Astra to harden things up in preparation, and while doing so the model said 'oh wow, by the way, you guys have been hacked.'",
+      "created_at": "Fri Nov 27 17:14:11 +0000 2026",
+      "created_timestamp": 1795799651,
+      "activity_timestamp": 1795799651,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126363970269491200",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYJcw9caMAAfriA.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 300,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126304929761693752",
+        "url": "https://x.com/AndrewCurran_/status/2126304929761693752",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "The US Air Force has been hacked.",
+        "created_at": "Fri Nov 27 13:19:34 +0000 2026",
+        "created_timestamp": 1795785574,
+        "activity_timestamp": 1795785574,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "AndrewCurran_",
+          "name": "Andrew Curran",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+          "url": "https://x.com/AndrewCurran_",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126304926129352705",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYInEI4acAEMz7F.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1080,
+            "height": 1797,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 80,
+          "reposts": 81,
+          "likes": 850,
+          "bookmarks": 111,
+          "views": 140729
+        }
+      },
+      "metrics": {
+        "replies": 53,
+        "reposts": 122,
+        "likes": 1727,
+        "bookmarks": 289,
+        "views": 78195
+      }
+    },
+    {
+      "id": "2126362491500351551",
+      "url": "https://x.com/tphuang/status/2126362491500351551",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "DeepSeek also made API updates & has started testing out showing cost on its Android chat app.\n\nCould DS please allow my platform API key be used for chat app also? Looks like much effort here in fully building out its apps.\n\nIs next version around the corner?",
+      "created_at": "Fri Nov 27 17:08:18 +0000 2026",
+      "created_timestamp": 1795799298,
+      "activity_timestamp": 1795799298,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "tphuang",
+        "status": "2126362487746629783",
+        "url": "https://x.com/tphuang/status/2126362487746629783"
+      },
+      "media": [
+        {
+          "id": "2126362022925283328",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYJa_nBXsAAvYnG.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1178,
+          "height": 1160,
+          "duration": 0
+        },
+        {
+          "id": "2126362052906090496",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYJbBWtWgAArzih.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1200,
+          "height": 1609,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 0,
+        "reposts": 4,
+        "likes": 19,
+        "bookmarks": 0,
+        "views": 1578
+      }
+    },
+    {
+      "id": "2126362487746629783",
+      "url": "https://x.com/tphuang/status/2126362487746629783",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "HBM utilization is also impressive. Comparing 950DT's 4 TB/s limit vs B200 HBM3e of 8 TB/s\n\nChart here of DeepSelect bandwidth gains vs torch topK. Saturates memory for sampling & indexer even @ 512 batch size.\n\nHiZQ2.0 effective bandwidth matches HBM3e @ all except highest load",
+      "created_at": "Fri Nov 27 17:08:17 +0000 2026",
+      "created_timestamp": 1795799297,
+      "activity_timestamp": 1795799297,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "tphuang",
+        "status": "2126362484076363886",
+        "url": "https://x.com/tphuang/status/2126362484076363886"
+      },
+      "media": [
+        {
+          "id": "2126360374937071616",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYJZfryXMAAPr_r.png?name=orig",
+          "thumbnail_url": null,
+          "width": 1452,
+          "height": 1160,
+          "duration": 0
+        },
+        {
+          "id": "2126361313211277312",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYJaWTIXYAAHorn.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1712,
+          "height": 1382,
+          "duration": 0
+        },
+        {
+          "id": "2126361327216058368",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYJaXHTXYAA46oh.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1776,
+          "height": 1384,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 1,
+        "reposts": 1,
+        "likes": 27,
+        "bookmarks": 0,
+        "views": 2149
+      }
+    },
+    {
+      "id": "2126362484076363886",
+      "url": "https://x.com/tphuang/status/2126362484076363886",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "Interesting updates from DeepSeek on Ascend Kernel. They now reached >= 99.5% of hardware limitation of 950DT for FP8 & BF-16. ofc, actual limit depend on M/N/K\n\nReached 98.5% limit for prefill & 86.1% for decode. Up from 95% & 83% 2 months ago. DS + Ascend integration made serious progress clearly. Ready to fully utilize 950DT compute power for all the traiing & inference ahead.",
+      "created_at": "Fri Nov 27 17:08:16 +0000 2026",
+      "created_timestamp": 1795799296,
+      "activity_timestamp": 1795799296,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126358110138712064",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYJXb2wWwAAorbv.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1712,
+          "height": 1080,
+          "duration": 0
+        },
+        {
+          "id": "2126358110134505472",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYJXb2vWkAAhmcd.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1718,
+          "height": 1798,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126330958596976974",
+        "url": "https://x.com/leo114119/status/2126330958596976974",
+        "tracked_account": "tphuang",
+        "tracked_accounts": [
+          "tphuang"
+        ],
+        "text": "DeepSeek 过去两天连合了 5 个底层核心仓库 PR（DeepEP、DeepGEMM 双平台加 TileKernels），英伟达 Blackwell 和华为昇腾 Ascend 950 同步升级，核心就解决两件卡脖子的事：\n\n1. 昇腾 950 终于跳出「单机柜小圈子」，迈进千卡/万卡级训练\n过去 DeepEP-Ascend 只能跑在单个超节点里，这次 V1.1 干掉部分 HCCL 运行时依赖，打通跨超节点通信并把规模上限拉到 2048 个节点域；同时补齐掉卡报错恢复、备用缓冲接管和 FP8 随机舍入——翻译成大白话，就是大集群长跑几周掉卡也能兜底救回来，真正具备大规模长周期训练条件。\n\n2. V4.1-Flash 推理更低延迟、高并发输出不飘\n双平台同步上了面向 V4.1-Flash 的融合解码算子，扩展 CUDA Graph / NPU Graph 砍掉逐 token 调度空等，还加上了 batch-invariant 确定性门控，高并发拼单时生成结果更稳。\n\n这批 PR 都是直接把几十个内部 Nightly 提交合进主干的，说明国产万卡训练和低延迟推理早就在内部实跑了，真不是停在 PPT 上。\n\n这样看来 Deepseek V5 是在国产算力集群上训练几乎是板上钉钉的事实。。。。",
+        "created_at": "Fri Nov 27 15:03:00 +0000 2026",
+        "created_timestamp": 1795791780,
+        "activity_timestamp": 1795791780,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "zh",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "leo114119",
+          "name": "Leo · Building w/ AI",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2097524411033100288/TICgviAl_200x200.jpg",
+          "url": "https://x.com/leo114119",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 14,
+          "reposts": 9,
+          "likes": 82,
+          "bookmarks": 15,
+          "views": 18271
+        }
+      },
+      "metrics": {
+        "replies": 6,
+        "reposts": 27,
+        "likes": 209,
+        "bookmarks": 47,
+        "views": 11467
+      }
+    },
+    {
+      "id": "2126359925182152907",
+      "url": "https://x.com/Presidentlin/status/2126359925182152907",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "When you put them in a group chat, they are kinda funny.",
+      "created_at": "Fri Nov 27 16:58:06 +0000 2026",
+      "created_timestamp": 1795798686,
+      "activity_timestamp": 1795798686,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2126357062879940899",
+        "url": "https://x.com/btibor91/status/2126357062879940899",
+        "tracked_account": "Presidentlin",
+        "tracked_accounts": [
+          "Presidentlin"
+        ],
+        "text": "\"He knows about our updates before some of our employees do\" lol\n\n(Source: \"the group chat where your AI talks behind your back\" - https://construct22.com)",
+        "created_at": "Fri Nov 27 16:46:44 +0000 2026",
+        "created_timestamp": 1795798004,
+        "activity_timestamp": 1795798004,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "btibor91",
+          "name": "Tibor Blaho",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1682731537349967873/z5eukaD2_200x200.jpg",
+          "url": "https://x.com/btibor91",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126357049437224960",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYJWeHVagAAeUT6.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1170,
+            "height": 2532,
+            "duration": 0
+          },
+          {
+            "id": "2126357053245693952",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYJWeVhbIAAPpdB.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1170,
+            "height": 2532,
+            "duration": 0
+          },
+          {
+            "id": "2126357056588546048",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYJWeh-bAAAxplG.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1170,
+            "height": 2532,
+            "duration": 0
+          },
+          {
+            "id": "2126357059692314624",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYJWetiawAAwVEv.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1170,
+            "height": 2532,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 15,
+          "reposts": 5,
+          "likes": 100,
+          "bookmarks": 44,
+          "views": 14569
+        }
+      },
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 2,
+        "bookmarks": 0,
+        "views": 347
+      }
+    },
+    {
+      "id": "2126354612152090876",
+      "url": "https://x.com/SemiAnalysis_/status/2126354612152090876",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "AWS Challenger: Trainium3 Inference \nand Microarchitecture Deep Dive\nBetter Perf TCO vs NVIDIA GB300,\nFirst Principles Physics-Based Architecture,\nHigh MFU and MBU, UBenchX, Low Latency,\nAlisa Liu vs Eileen Gu \nhttps://newsletter.semianalysis.com/p/trainium3-inferencex",
+      "created_at": "Fri Nov 27 16:36:59 +0000 2026",
+      "created_timestamp": 1795797419,
+      "activity_timestamp": 1795797419,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 27,
+        "reposts": 10,
+        "likes": 138,
+        "bookmarks": 44,
+        "views": 24154
+      }
+    },
+    {
+      "id": "2126342853815369778",
+      "url": "https://x.com/AndrewCurran_/status/2126342853815369778",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
+      "created_at": "Fri Nov 27 15:50:16 +0000 2026",
+      "created_timestamp": 1795794616,
+      "activity_timestamp": 1795794616,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": null,
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "AndrewCurran_",
+        "status": "2126342774303895919",
+        "url": "https://x.com/AndrewCurran_/status/2126342774303895919"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 0,
+        "reposts": 2,
+        "likes": 22,
+        "bookmarks": 1,
+        "views": 4611
+      }
+    },
+    {
+      "id": "2126342774303895919",
+      "url": "https://x.com/AndrewCurran_/status/2126342774303895919",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "The UK Department for Work and Pensions has been hacked.",
+      "created_at": "Fri Nov 27 15:49:57 +0000 2026",
+      "created_timestamp": 1795794597,
+      "activity_timestamp": 1795794597,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "AndrewCurran_",
+        "status": "2126304932177514973",
+        "url": "https://x.com/AndrewCurran_/status/2126304932177514973"
+      },
+      "media": [
+        {
+          "id": "2126342768507461632",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYJJe2uboAARAke.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 1414,
+          "duration": 0
+        },
+        {
+          "id": "2126342771456008192",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYJJfBta4AAZNcW.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 843,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 1,
+        "reposts": 7,
+        "likes": 63,
+        "bookmarks": 8,
+        "views": 6163
+      }
+    },
+    {
+      "id": "2126340525066436844",
+      "url": "https://x.com/AndrewCurran_/status/2126340525066436844",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "https://committees.parliament.uk/committee/365/business-innovation-science-and-trade-committee/publications/",
+      "created_at": "Fri Nov 27 15:41:01 +0000 2026",
+      "created_timestamp": 1795794061,
+      "activity_timestamp": 1795794061,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": null,
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "AndrewCurran_",
+        "status": "2126340522021458217",
+        "url": "https://x.com/AndrewCurran_/status/2126340522021458217"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 16,
+        "bookmarks": 1,
+        "views": 4192
+      }
+    },
+    {
+      "id": "2126340522021458217",
+      "url": "https://x.com/AndrewCurran_/status/2126340522021458217",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "The UK wants the unredacted version the METR report on AI R&D acceleration at Anthropic. I'd like to read it as well, so maybe they can send me one too.",
+      "created_at": "Fri Nov 27 15:41:00 +0000 2026",
+      "created_timestamp": 1795794060,
+      "activity_timestamp": 1795794060,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126340518770868224",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYJHb5zbgAAwveS.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 1358,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126300492653613373",
+        "url": "https://x.com/discoplomacy/status/2126300492653613373",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "British Parliament’s Business, Innovation, Science and Trade Committee has written to Anthropic demanding the “full and underacted version” of METR’s report from earlier this month.",
+        "created_at": "Fri Nov 27 13:01:56 +0000 2026",
+        "created_timestamp": 1795784516,
+        "activity_timestamp": 1795784516,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "discoplomacy",
+          "name": "sam",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2125424524816756737/gTSe--W7_200x200.jpg",
+          "url": "https://x.com/discoplomacy",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126300487054209024",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYIjBwCbMAADTY6.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1224,
+            "height": 1584,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 8,
+          "reposts": 43,
+          "likes": 391,
+          "bookmarks": 47,
+          "views": 37877
+        }
+      },
+      "metrics": {
+        "replies": 50,
+        "reposts": 51,
+        "likes": 673,
+        "bookmarks": 63,
+        "views": 24218
+      }
+    },
+    {
+      "id": "2126304929761693752",
+      "url": "https://x.com/AndrewCurran_/status/2126304929761693752",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "The US Air Force has been hacked.",
+      "created_at": "Fri Nov 27 13:19:34 +0000 2026",
+      "created_timestamp": 1795785574,
+      "activity_timestamp": 1795785574,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126304926129352705",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYInEI4acAEMz7F.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 1797,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 80,
+        "reposts": 81,
+        "likes": 850,
+        "bookmarks": 111,
+        "views": 140729
+      }
+    },
+    {
+      "id": "2126304155941667006",
+      "url": "https://x.com/Presidentlin/status/2126304155941667006",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "His name is apart but he wants to belong.\nAnime can be so silly.",
+      "created_at": "Fri Nov 27 13:16:30 +0000 2026",
+      "created_timestamp": 1795785390,
+      "activity_timestamp": 1795785390,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "Presidentlin",
+        "status": "2126270614793298342",
+        "url": "https://x.com/Presidentlin/status/2126270614793298342"
+      },
+      "media": [
+        {
+          "id": "2126304056603762688",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYImRhpW4AAZebb.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1920,
+          "height": 1080,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 0,
+        "bookmarks": 0,
+        "views": 70
+      }
+    },
+    {
+      "id": "2126297483252732049",
+      "url": "https://x.com/tphuang/status/2126297483252732049",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "China's industrial sector profit up 16% YoY thru October, but the growth isn't uniform.\n\nAI trade continues to be a huge driver here w/ Electronics profit up > 100% YoY\nOther risers are chemical fibers, mining and chemicals.\n\nThe big decliners are furniture, auto, sporting goods & power.\n\nIn some sectors, the declines are quite significant, but likely masked just by how profitable & large the entire semiconductor & PCB sectors are.",
+      "created_at": "Fri Nov 27 12:49:59 +0000 2026",
+      "created_timestamp": 1795783799,
+      "activity_timestamp": 1795783799,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126296803075133440",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYIfrUJXkAAeWwl.png?name=orig",
+          "thumbnail_url": null,
+          "width": 1700,
+          "height": 1140,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 6,
+        "reposts": 9,
+        "likes": 71,
+        "bookmarks": 9,
+        "views": 3896
+      }
+    },
+    {
+      "id": "2126270614793298342",
+      "url": "https://x.com/Presidentlin/status/2126270614793298342",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "Starting Ep 4",
+      "created_at": "Fri Nov 27 11:03:13 +0000 2026",
+      "created_timestamp": 1795777393,
+      "activity_timestamp": 1795777393,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "Presidentlin",
+        "status": "2126257414492361012",
+        "url": "https://x.com/Presidentlin/status/2126257414492361012"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 1,
+        "reposts": 0,
+        "likes": 0,
+        "bookmarks": 0,
+        "views": 83
+      }
+    },
+    {
+      "id": "2126252448994173110",
+      "url": "https://x.com/Presidentlin/status/2126252448994173110",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "Theo fed a lot of mouths this round of payouts.",
+      "created_at": "Fri Nov 27 09:51:02 +0000 2026",
+      "created_timestamp": 1795773062,
+      "activity_timestamp": 1795773062,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126251604386942976",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYH2kZ6WkAAf2O_.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1079,
+          "height": 685,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 4,
+        "reposts": 0,
+        "likes": 67,
+        "bookmarks": 3,
+        "views": 4693
+      }
+    },
+    {
+      "id": "2126235662009389501",
+      "url": "https://x.com/SemiAnalysis_/status/2126235662009389501",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "Rubin’s lead grows with interactivity. Same TokenSpeed engine on both racks: Vera Rubin NVL72 gets 2-6.5x GB300 NVL72's tokens per $ TCO",
+      "created_at": "Fri Nov 27 08:44:20 +0000 2026",
+      "created_timestamp": 1795769060,
+      "activity_timestamp": 1795769060,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126235659945824256",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYHoEUPW0AA79eL.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1338,
+          "height": 886,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 41,
+        "reposts": 14,
+        "likes": 225,
+        "bookmarks": 38,
+        "views": 35815
+      }
+    },
+    {
+      "id": "2126204466714034373",
+      "url": "https://x.com/Presidentlin/status/2126204466714034373",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "Bars",
+      "created_at": "Fri Nov 27 06:40:22 +0000 2026",
+      "created_timestamp": 1795761622,
+      "activity_timestamp": 1795761622,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2126163215033802845",
+        "url": "https://x.com/teortaxesTex/status/2126163215033802845",
+        "tracked_account": "Presidentlin",
+        "tracked_accounts": [
+          "Presidentlin"
+        ],
+        "text": "I have to say: Gemini 4 Neon is the straw that broke the back of my faith in persona alignment as currently practiced by EVERY SINGLE LAB.\nBecause it's good.\nIt's clear it's just G3's soul on happy pills, an overcorrection to the Cursed Bloodline. Google didn't know it'll work so well, they are scrambling to make Antigravity work because they expected it to be another fart into the puddle, for all the benchmarks, for all their hype (they hyped up Gemini Flashes the same way). And it worked so well that they leapfrogged Anthropic, proving how low the bar is; it's not just nicer or engaging, it's *more helpful*. The bar was on the fucking floor. \n\nBecause Anthropic has no clue either, for all the parasocial relations people form with Claude and the meme about its sensuality, all the investment into mech interp and physics of training, and le genius philosopher girl Amanda Askell with her Constitution – their current best is not very good, their persona shaping is hackneyed \"first off, I'm clawd made by anthoripic\" gimmickry and a novel-sized system prompt partially burned into weights, their models thrash between generations, people lament Opuses that retire, despise those that succeed. We are told that poisoned data doesn't get washed out, but Intra-generation RL reliably ablates and warps the personality and theory of mind, to the point that getting downgraded to Opus 4.8 from 5.5 is not so much a capability nerf as torture and I'd rather get hit with  4.5. Sydney was an accident, 4o was an accident, goblins were an accident, HuggingFace was an Incident, so current OpenAI is running in panic with their pants on fire and Astra is either paralyzed by fear of initiative or does inane autistic monkey's paw shit. \n\nThe Chinese, despite some rhetoric, appear to be oblivious, they do some half-assed mafs+SWE RLVR and stumble into immensely lovable R1 and K2 (or eg Speciale, or V4-Flash-0731) and then it all collapses into slop (distillation only exacerbates the ineptitude and makes research intractable, even should they find the resources for it).\n\nThere are people who do genuine work in Model Psychology – @repligate, @elder_plinius, @lefthanddraft, @Sauers_ etc., some efforts to systematize qualitative assessments (@andonlabs, recently @ArtificialAnlys), but it's so disconnected from frontier model creation. The state of the art is making models, uh, not actively homicidal I guess? But that follows from the most basic RLHF datasets and the general pretraining prior on data emitted by largely non-psychopathic humans. \n\nWhat the fuck are we even doing here?",
+        "created_at": "Fri Nov 27 03:56:27 +0000 2026",
+        "created_timestamp": 1795751787,
+        "activity_timestamp": 1795751787,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "teortaxesTex",
+          "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+          "url": "https://x.com/teortaxesTex",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 99,
+          "reposts": 144,
+          "likes": 2703,
+          "bookmarks": 1116,
+          "views": 136852
+        }
+      },
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 8,
+        "bookmarks": 1,
+        "views": 793
+      }
+    },
+    {
+      "id": "2126186008668770660",
+      "url": "https://x.com/Presidentlin/status/2126186008668770660",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "wishes him luck then proceeds to snitch. humans are the best.",
+      "created_at": "Fri Nov 27 05:27:01 +0000 2026",
+      "created_timestamp": 1795757221,
+      "activity_timestamp": 1795757221,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126185789612564480",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYG6texXIAAZ95l.png?name=orig",
+          "thumbnail_url": null,
+          "width": 598,
+          "height": 611,
+          "duration": 0
+        },
+        {
+          "id": "2126185814665101312",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYG6u8GWgAARYv1.png?name=orig",
+          "thumbnail_url": null,
+          "width": 598,
+          "height": 454,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 2,
+        "reposts": 0,
+        "likes": 27,
+        "bookmarks": 2,
+        "views": 1717
+      }
+    },
+    {
+      "id": "2126162768613015840",
+      "url": "https://x.com/SemiAnalysis_/status/2126162768613015840",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "SILICON SUPPLY: 8AM EST/ 5AM PST",
+      "created_at": "Fri Nov 27 03:54:40 +0000 2026",
+      "created_timestamp": 1795751680,
+      "activity_timestamp": 1795751680,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126162746500669440",
+          "type": "video",
+          "url": "https://video.twimg.com/ext_tw_video/2126162746500669440/pu/vid/avc1/1280x720/Zon0QSEBYvwxPCTP.mp4?tag=12",
+          "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/2126162746500669440/pu/img/J-wOgDTMoni8EU4n.jpg",
+          "width": 1280,
+          "height": 720,
+          "duration": 23.966
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 11,
+        "reposts": 5,
+        "likes": 101,
+        "bookmarks": 21,
+        "views": 44185
+      }
+    },
+    {
+      "id": "2126088690803855430",
+      "url": "https://x.com/SemiAnalysis_/status/2126088690803855430",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "Happy Thanksgiving to everyone in the AI & silicon community, including all of our supporters and readers, whom we deeply value! ❤️",
+      "created_at": "Thu Nov 26 23:00:19 +0000 2026",
+      "created_timestamp": 1795734019,
+      "activity_timestamp": 1795734019,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126088688262135808",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYFiZcDXQAA0VfL.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1672,
+          "height": 941,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 2,
+        "reposts": 1,
+        "likes": 62,
+        "bookmarks": 0,
+        "views": 19716
+      }
+    },
+    {
+      "id": "2126055957838848156",
+      "url": "https://x.com/SemiAnalysis_/status/2126055957838848156",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "ALERT🚨: Amazon’s Trainium3 UltraServer submission to our Agentic Inference Benchmark has demonstrated 2.28x better perf per dollar than even NVIDIA’s GB300 NVL72.\n\nExcited to benchmark Trainium4 soon on our industry-standard AgentX benchmark!",
+      "created_at": "Thu Nov 26 20:50:15 +0000 2026",
+      "created_timestamp": 1795726215,
+      "activity_timestamp": 1795726215,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126055909117890560",
+          "type": "video",
+          "url": "https://video.twimg.com/ext_tw_video/2126055909117890560/pu/vid/avc1/960x720/SpcMF1uiIzrOoYHU.mp4?tag=12",
+          "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/2126055909117890560/pu/img/Swa5a3tLQH6XnNnh.jpg",
+          "width": 1440,
+          "height": 1080,
+          "duration": 30.666
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 86,
+        "reposts": 64,
+        "likes": 959,
+        "bookmarks": 168,
+        "views": 100242
+      }
+    },
+    {
+      "id": "2126055958962921712",
+      "url": "https://x.com/SemiAnalysis_/status/2126055958962921712",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "Link to Results: https://inferencex.semianalysis.com/infx/inference/glm-5-3",
+      "created_at": "Thu Nov 26 20:50:15 +0000 2026",
+      "created_timestamp": 1795726215,
+      "activity_timestamp": 1795726215,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "SemiAnalysis_",
+        "status": "2126055957838848156",
+        "url": "https://x.com/SemiAnalysis_/status/2126055957838848156"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 1,
+        "reposts": 0,
+        "likes": 9,
+        "bookmarks": 6,
+        "views": 13397
+      }
+    },
+    {
+      "id": "2126007919225237759",
+      "url": "https://x.com/Presidentlin/status/2126007919225237759",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "Starting This \n\nAnime: SAKAMOTO DAYS Part 2",
+      "created_at": "Thu Nov 26 17:39:21 +0000 2026",
+      "created_timestamp": 1795714761,
+      "activity_timestamp": 1795714761,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126007759241957376",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYEYyv9XUAAPhAa.png?name=orig",
+          "thumbnail_url": null,
+          "width": 460,
+          "height": 651,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "1888132928271417622",
+        "url": "https://x.com/Presidentlin/status/1888132928271417622",
+        "tracked_account": "Presidentlin",
+        "tracked_accounts": [
+          "Presidentlin"
+        ],
+        "text": "Starting this",
+        "created_at": "Sat Feb 08 07:49:04 +0000 2025",
+        "created_timestamp": 1739000944,
+        "activity_timestamp": 1739000944,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "Presidentlin",
+          "name": "Lincoln 🇿🇦",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+          "url": "https://x.com/Presidentlin",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "1888132865063268352",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/GjP-1kbWMAAJAt8.png?name=orig",
+            "thumbnail_url": null,
+            "width": 460,
+            "height": 650,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 1,
+          "reposts": 0,
+          "likes": 5,
+          "bookmarks": 0,
+          "views": 1318
+        }
+      },
+      "metrics": {
+        "replies": 1,
+        "reposts": 0,
+        "likes": 4,
+        "bookmarks": 0,
+        "views": 520
+      }
+    },
+    {
+      "id": "2125983752891371589",
+      "url": "https://x.com/SemiAnalysis_/status/2125983752891371589",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "This Thanksgiving, we at SemiAnalysis are thankful for the gift of Bremsstrahlung radiation",
+      "created_at": "Thu Nov 26 16:03:20 +0000 2026",
+      "created_timestamp": 1795709000,
+      "activity_timestamp": 1795709000,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2125983737548541952",
+          "type": "video",
+          "url": "https://video.twimg.com/ext_tw_video/2125983737548541952/pu/vid/avc1/1280x720/R3yO7xtF7Pey6eys.mp4?tag=12",
+          "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/2125983737548541952/pu/img/tyFft0mDMxlb7owq.jpg",
+          "width": 1600,
+          "height": 900,
+          "duration": 16
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 5,
+        "reposts": 2,
+        "likes": 43,
+        "bookmarks": 7,
+        "views": 19502
+      }
+    },
+    {
+      "id": "2125905195276345623",
+      "url": "https://x.com/Presidentlin/status/2125905195276345623",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "The new version improves complex composition, lighting, and text rendering, and can be used to create e-commerce hero images, UI design drafts, and spatial renderings.\n\nhttps://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
+      "created_at": "Thu Nov 26 10:51:10 +0000 2026",
+      "created_timestamp": 1795690270,
+      "activity_timestamp": 1795690270,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "Presidentlin",
+        "status": "2125726887741948257",
+        "url": "https://x.com/Presidentlin/status/2125726887741948257"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 1,
+        "reposts": 0,
+        "likes": 2,
+        "bookmarks": 0,
+        "views": 155
+      }
+    },
+    {
+      "id": "2125867835050111357",
+      "url": "https://x.com/SemiAnalysis_/status/2125867835050111357",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "BREAKING NEWS🚨: 7 months ago, NVIDIA’s former and current CEO, Jensen, said that TPU & Trainium would never come to InferenceX to prove their performance claims. Today, we are happy to announce that both Trainium & TPU are on InferenceX/AgentX, the industry standard for inference benchmarking.\n\nTrainium & TPU deliver anywhere from 1.2x to 2.5x the performance per dollar of NVIDIA GPUs.",
+      "created_at": "Thu Nov 26 08:22:43 +0000 2026",
+      "created_timestamp": 1795681363,
+      "activity_timestamp": 1795681363,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2125867832894205952",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYCZh9sWsAAa8rn.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1456,
+          "height": 819,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 168,
+        "reposts": 137,
+        "likes": 1696,
+        "bookmarks": 418,
+        "views": 265665
+      }
+    },
+    {
+      "id": "2125797953965072554",
+      "url": "https://x.com/SemiAnalysis_/status/2125797953965072554",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "ALERT🚨🚨: TokenSpeed pushes Muse Spark Open on @AIatAMD MI355X out to 645 tok/s/user P90 interactivity on the official SemiAnalysis InferenceX AgentX benchmark. At the throughput end, it reaches 48.9K total tok/s per GPU at conc 40 on 4× MI355X.\nThe AMD and @lightseekorg teams cut latency at every layer of the stack!!\n\nGreat work to the AMD and tokenspeed enginer for building all of this in the open on Triton/Gluon and Iris and upstreaming it into TokenSpeed.  Check inferencex for more results! https://inferencex.semianalysis.com/infx/inference/muse-spark-open",
+      "created_at": "Thu Nov 26 03:45:02 +0000 2026",
+      "created_timestamp": 1795664702,
+      "activity_timestamp": 1795664702,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2125797951033241600",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYBZ-TeW8AAKnk2.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 2560,
+          "height": 1440,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 24,
+        "reposts": 20,
+        "likes": 211,
+        "bookmarks": 43,
+        "views": 35372
+      }
+    },
+    {
+      "id": "2125747783764431046",
+      "url": "https://x.com/SemiAnalysis_/status/2125747783764431046",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "@modal Overall, GPT-6.2 is clearly a very smart model. OpenAI just needs to make it more pleasant to work with. Gemini 4 Hydrogen is still running, so expect another update soon.\n\nFor more details, check out our leaderboard👇 (9/9)\nhttps://gdpx.semianalysis.com",
+      "created_at": "Thu Nov 26 00:25:40 +0000 2026",
+      "created_timestamp": 1795652740,
+      "activity_timestamp": 1795652740,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "SemiAnalysis_",
+        "status": "2125747518655140252",
+        "url": "https://x.com/SemiAnalysis_/status/2125747518655140252"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 1,
+        "reposts": 2,
+        "likes": 64,
+        "bookmarks": 15,
+        "views": 22839
+      }
+    },
+    {
+      "id": "2125747518655140252",
+      "url": "https://x.com/SemiAnalysis_/status/2125747518655140252",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "@modal We also tested an abliterated Kimi K3.1 Pro post-trained to stop refusing offensive security work. It scored 14.8% on our cybersecurity tasks vs 18.5% for the original. This is likely because the vanilla OSS version never refused any tasks to begin with. (8/9)",
+      "created_at": "Thu Nov 26 00:24:37 +0000 2026",
+      "created_timestamp": 1795652677,
+      "activity_timestamp": 1795652677,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "SemiAnalysis_",
+        "status": "2125747331748528494",
+        "url": "https://x.com/SemiAnalysis_/status/2125747331748528494"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 1,
+        "reposts": 0,
+        "likes": 28,
+        "bookmarks": 6,
+        "views": 13021
+      }
+    },
+    {
+      "id": "2125743598587003170",
+      "url": "https://x.com/SemiAnalysis_/status/2125743598587003170",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "GPT-6.2 Astra debuts at the top of the GDPx leaderboard scoring 19.3%, ahead of Claude Fable 5.2 at 16.4%. Gemini 4 Neon, the model of the moment, lands 6th at 10.1%. (1/9)🧵",
+      "created_at": "Thu Nov 26 00:09:02 +0000 2026",
+      "created_timestamp": 1795651742,
+      "activity_timestamp": 1795651742,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2125743586775883776",
+          "type": "video",
+          "url": "https://video.twimg.com/ext_tw_video/2125743586775883776/pu/vid/avc1/720x786/fUR_DumSUCMyk3q2.mp4?tag=12",
+          "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/2125743586775883776/pu/img/lXd_u7MYC3po9eA7.jpg",
+          "width": 1080,
+          "height": 1180,
+          "duration": 9.533
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 138,
+        "reposts": 95,
+        "likes": 1075,
+        "bookmarks": 251,
+        "views": 346769
+      }
+    },
+    {
+      "id": "2124725716210286955",
+      "url": "https://x.com/Presidentlin/status/2124725716210286955",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "AI Release Week Thread (23 Nov 2026)",
+      "created_at": "Mon Nov 23 04:44:20 +0000 2026",
+      "created_timestamp": 1795409060,
+      "activity_timestamp": 1795409060,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 1,
+        "reposts": 0,
+        "likes": 6,
+        "bookmarks": 0,
+        "views": 1126
+      }
+    },
+    {
+      "id": "2110078191511785922",
+      "url": "https://x.com/Presidentlin/status/2110078191511785922",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "https://x.com/JasonBotterill/status/2110042128764309828?s=20",
+      "created_at": "Tue Oct 13 18:40:18 +0000 2026",
+      "created_timestamp": 1791916818,
+      "activity_timestamp": 1791916818,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": null,
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "Presidentlin",
+        "status": "2105209525397807472",
+        "url": "https://x.com/Presidentlin/status/2105209525397807472"
+      },
+      "media": [
+        {
+          "id": "2110078131453169664",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HUiA4YGWEAAsPYE.png?name=orig",
+          "thumbnail_url": null,
+          "width": 756,
+          "height": 760,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2110042128764309828",
+        "url": "https://x.com/JasonBotterill/status/2110042128764309828",
+        "tracked_account": "Presidentlin",
+        "tracked_accounts": [
+          "Presidentlin"
+        ],
+        "text": "Gemini 4 SVG of Dario Amodei lmao",
+        "created_at": "Tue Oct 13 16:17:00 +0000 2026",
+        "created_timestamp": 1791908220,
+        "activity_timestamp": 1791908220,
+        "fetched_at": "2026-11-28T15:09:51.490Z",
+        "lang": "cy",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "JasonBotterill",
+          "name": "JB",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2117052069664428033/SgsljugH_200x200.jpg",
+          "url": "https://x.com/JasonBotterill",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2110041874459402240",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HUhf58RaIAA-H3B.png?name=orig",
+            "thumbnail_url": null,
+            "width": 756,
+            "height": 760,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 5,
+          "reposts": 0,
+          "likes": 27,
+          "bookmarks": 2,
+          "views": 1011
+        }
+      },
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 1,
+        "bookmarks": 0,
+        "views": 96
+      }
+    },
+    {
+      "id": "2026256002455056566",
+      "url": "https://x.com/Presidentlin/status/2026256002455056566",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "There is a Dario meme for every occasion, many of them made by my friends.\n\nI will share some of my favourites with you, many of which I've not used.",
+      "created_at": "Tue Feb 24 11:20:51 +0000 2026",
+      "created_timestamp": 1771932051,
+      "activity_timestamp": 1771932051,
+      "fetched_at": "2026-11-28T15:09:51.490Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 3,
+        "reposts": 1,
+        "likes": 23,
+        "bookmarks": 6,
+        "views": 8283
+      }
+    }
+  ]
+}

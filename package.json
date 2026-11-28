@@ -1,0 +1,17 @@
+{
+  "name": "x-monograph-brief",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-cost serverless X/Twitter aggregator, Gemini daily monograph brief, RSS feed, and client-side reader",
+  "scripts": {
+    "fetch": "node src/cli.mjs fetch",
+    "brief": "node src/cli.mjs brief",
+    "build": "node src/cli.mjs build",
+    "run": "node src/cli.mjs all",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1"
+  }
+}
