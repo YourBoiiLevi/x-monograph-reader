@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { GoogleGenAI, Type } from '@google/genai';
 import { PATHS, createDefaultState } from './fetch.mjs';
-import { readJson, sanitizeBriefHtml, writeJson } from './utils.mjs';
+import { readJson, sanitizeBriefHtml, sleep, writeJson } from './utils.mjs';
 
 export const GEMINI_MODEL = 'gemini-4-hydrogen';
 
@@ -163,16 +163,39 @@ export async function generateBriefFromTweets(tweets, { apiKey = process.env.GEM
 
   const userPrompt = `Synthesize the following ${boundedPayload.length} new posts from our tracked X accounts into today's engineering & research monograph brief.\n\nINPUT_TWEETS_JSON:\n${JSON.stringify(boundedPayload, null, 2)}`;
 
-  const response = await ai.models.generateContent({
-    model,
-    contents: userPrompt,
-    config: {
-      systemInstruction: SYSTEM_INSTRUCTION,
-      responseMimeType: 'application/json',
-      responseSchema: BRIEF_SCHEMA,
-      temperature: 0.35,
-    },
-  });
+  const maxAttempts = 4;
+  let response = null;
+  let lastError = null;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      response = await ai.models.generateContent({
+        model,
+        contents: userPrompt,
+        config: {
+          systemInstruction: SYSTEM_INSTRUCTION,
+          responseMimeType: 'application/json',
+          responseSchema: BRIEF_SCHEMA,
+          temperature: 0.35,
+        },
+      });
+      break;
+    } catch (err) {
+      lastError = err;
+      const status = err?.status || err?.code;
+      const isRetryable = [429, 500, 502, 503, 504].includes(Number(status)) || /503|UNAVAILABLE|429|fetch failed/i.test(err?.message || '');
+      if (!isRetryable || attempt === maxAttempts) {
+        throw err;
+      }
+      const waitMs = attempt * 10000;
+      console.warn(`[brief] Gemini transient error (status=${status}, attempt ${attempt}/${maxAttempts}), retrying in ${waitMs / 1000}s...`);
+      await sleep(waitMs);
+    }
+  }
+
+  if (!response) {
+    throw lastError || new Error('Gemini request failed.');
+  }
 
   const text = response.text;
   if (!text) {
