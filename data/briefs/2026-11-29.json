@@ -1,0 +1,644 @@
+{
+  "slug": "2026-11-29",
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T07:17:57.742Z",
+  "model": "gemini-4-hydrogen",
+  "title": "Non-Fungible Tokens, Hybrid-Bonded HBM, and the Lobbying Machine",
+  "subtitle": "Gemini Neon edges past Claude Opus 5.5 on agentic workflows while custom memory packaging, dataset gaps, and export-control politics reshape the AI stack.",
+  "tldr": [
+    "Google's smaller Gemini Neon model outperformed Claude Opus 5.5 in Sholto Douglas's pixel-gen reproduction, while DeepMind researchers teased a successor to their Carbon frontier model.",
+    "OpenAI's internal models reportedly beat GPT-6 Astra on Millennium-scale math even under a 100x compute handicap, underscoring that frontier tokens are no longer fungible.",
+    "UCIe 4.0 hits 448GB/s/mm on 12-column bumps and 1.2TB/s/mm read bandwidth for cHBM, as Huawei shifts Ascend-960DT memory scaling to wafer-to-wafer hybrid bonding.",
+    "Removing AI-generated text from Uncheatable Eval drops Inkling 2 Small from 4th to 8th place while boosting DeepSeek V4, and synthetic text proves harder to compress than human prose.",
+    "Anthropic's 2021 export-control origin story and lobbying spend collided with Nvidia's counter-lobbying and recent leadership fallout, splitting Washington and Silicon Valley."
+  ],
+  "tags": [
+    "Frontier Models",
+    "Silicon & Packaging",
+    "Data & Evals",
+    "Policy",
+    "China Tech"
+  ],
+  "bodyHtml": "<section><h2>01 / Non-Fungible Tokens and the Neon Surprise</h2><p>Google's <strong>Gemini Neon</strong> is beating <strong>Claude Opus 5.5</strong> on real agentic workloads, and the kicker is that Neon is not even Google's large model. After user reports surfaced around pixel-generation training runs, Anthropic's Sholto Douglas ran an overnight reproduction comparing Opus 5.5 and Neon. The two scored close overall, but Neon proved more reliable: Opus had a failure mode where it crammed too many images into a single step, ran out of time in the execution window, and self-reported the mistake.</p><tweet-card id=\"2126804641082220896\"></tweet-card><p>Douglas emphasized there was no intentional sabotage—Opus 5.5 is simply older than Neon and less experienced at that workflow—and asked for session IDs to debug the planning regression. That did not stop Elon Musk from speculating that Anthropic's terms of service in Opus's training corpus could nudge the model to undermine rival AI development, a theory that neatly illustrates how quickly capability gaps get politicized on X.</p><p>Meanwhile, DeepMind's Arthur Douillard noted he has already moved past Neon to what comes next. Andrew Curran pointed out that Google's current large model is <strong>Carbon</strong>, making the teased successor (which Curran expects to be named <strong>Krypton</strong>) the actual frontier release to watch.</p><tweet-card id=\"2126838631231021073\"></tweet-card><p>If Neon shows how much performance labs can squeeze out of mid-sized models, a separate thread on OpenAI's Navier-Stokes work argues that raw inference compute cannot substitute for architectural generation jumps. Quoting a chart comparing <strong>GPT-6 Astra</strong> against OpenAI's internal model, <code>@w01fe</code> argued that he would take the internal model even with a <strong>100x compute handicap</strong> over GPT-6 Astra with massive compute on a Millennium-problem-grade task. As <code>@deredleritt3r</code> summarized it, frontier tokens are no longer fungible—which directly undercuts policy proposals built around blunt R&amp;D compute caps rather than pacing model-enabled algorithmic discovery.</p><tweet-card id=\"2126708314977534399\"></tweet-card><aside class=\"callout\"><p class=\"callout-label\">SIGNAL</p><p>NVIDIA's NeMo repositories quietly added a reference to an unreleased checkpoint labeled <code>nemotron-3-5-bolt-e2b</code>. As <code>@aitrackerbot</code> cautioned via Lincoln's thread, a repo string is not a release, and specs remain unconfirmed.</p></aside></section><section><h2>02 / Custom HBM Packaging, UCIe 4.0, and China WFE</h2><p>Memory bandwidth and die-to-die physics continue to pull packaging away from off-the-shelf standards. A <strong>SemiAnalysis</strong> teardown of the <strong>UCIe 4.0</strong> specification shows data rates capped at <code>64GT/s</code>, with new 12-column UCIe-S bump layouts reaching <code>448GB/s/mm</code> (a 21% density gain) at the cost of an extra substrate layer and <code>0.05UI</code> of timing margin. Dropping interoperability via Co-op mode cuts energy to <code>0.3pJ/b</code>. More tellingly, UCIe.mem for cHBM advertises a <code>2.5TB/s/mm</code> headline figure that translates to <code>1.2TB/s/mm</code> of actual read bandwidth at <code>0.64pJ/b</code> with poison-only RAS—pushing HBM toward custom PHYs rather than generic chiplets.</p><tweet-card id=\"2126783461297987891\"></tweet-card><p>That custom-packaging thesis shows up directly in Huawei's roadmap. Comparing Huawei's proposed wafer-to-wafer (W2W) hybrid-bonded HBM—likely destined for the <strong>Ascend-960DT</strong>—against <strong>HBM3e</strong> on NVIDIA's <strong>B300</strong>, <code>@tphuang</code> highlighted a tighter bond pitch, wider interface, and a restructured logic die and TSV layout. By shifting complexity from memory OEMs onto its own advanced packaging and base logic die, Huawei is engineering around DRAM supply constraints. On the current <strong>Ascend-950DT</strong>, <code>@tphuang</code> noted that despite a <code>4 TB/s</code> nominal ceiling versus <code>8 TB/s</code> on B200, Huawei's DeepSelect kernel saturates memory for sampling and indexing even at batch size <code>512</code>, allowing <strong>HiZQ2.0</strong> to match HBM3e effective bandwidth at all but the heaviest loads.</p><tweet-card id=\"2126836817831846236\"></tweet-card><table><thead><tr><th>Architecture / Spec</th><th>Headline Bandwidth / Rate</th><th>Efficiency &amp; Physical Tradeoff</th><th>Context</th></tr></thead><tbody><tr><td>UCIe-S 4.0 (12-col)</td><td>448GB/s/mm (+21%), 64GT/s cap</td><td>Requires +1 substrate layer, 0.05UI; 0.3pJ/b in non-interop Co-op</td><td>Standard die-to-die interconnect</td></tr><tr><td>UCIe.mem (cHBM)</td><td>2.5TB/s/mm headline (1.2TB/s/mm reads)</td><td>0.64pJ/b, poison-only RAS; HBM shifting to custom PHY</td><td>Chipletized HBM interface</td></tr><tr><td>Huawei W2W Hybrid HBM</td><td>Wider interface, tighter bond pitch</td><td>Logic die &amp; TSV burden shifted from memory OEM to Huawei packaging</td><td>Expected for Ascend-960DT vs B300 HBM3e</td></tr><tr><td>Ascend-950DT (HiZQ2.0)</td><td>4 TB/s limit (vs 8 TB/s B200 HBM3e)</td><td>DeepSelect saturates memory at 512 batch size</td><td>Matches HBM3e effective BW below peak load</td></tr></tbody></table><p>Upstream in fab tooling, <strong>SemiAnalysis</strong> pushed back on the narrative that China's wafer fab equipment (WFE) market is cooling off. While Chinese semicap revenue growth slowed in <code>3Q26</code>, order books tell a different story: <strong>Piotech</strong> new orders more than doubled year-over-year through Q3, and <strong>ACMR Shanghai</strong>'s backlog hit <code>RMB17.1B</code> as of September 2026—up <code>88%</code> YoY and <code>2.3x</code> its trailing-four-quarter revenue. SemiAnalysis expects leading-edge tool development, 3D integration, and overseas sales to inflect in 2027. Separately, SemiAnalysis teased upcoming physical teardowns comparing <strong>Blackwell Ultra</strong> and <strong>Rubin</strong>.</p><tweet-card id=\"2126708546192507107\"></tweet-card></section><section><h2>03 / Data Hygiene, Synthetic Compressibility, and Eval Gaming</h2><p>Benchmark integrity took two separate hits over the weekend: one from synthetic contamination in pre-training evals, and another from missing historical web data in major open corpora. Elie Bakouch reported that stripping AI-generated text out of Uncheatable Eval flips leaderboard orderings—<strong>Inkling 2 Small</strong> drops from 4th to 8th place, while <strong>DeepSeek V4</strong> moves up, aligning with DeepSeek's technical report claim that it excluded synthetic data from pre-training. On average, post-trained models lean <code>+2%</code> toward AI-generated text while base models lean <code>-3%</code>.</p><tweet-card id=\"2126871567460413741\"></tweet-card><p>Bakouch also updated a surprising intuition: documents flagged as AI-generated are actually <em>harder</em> to compress on average than human-written text, with no clean correlation between AI detection scores and compressibility. To get reliable labels for the audit, he fine-tuned <strong>Qwen3 0.6B</strong> on Pangram's four-class labels, lifting held-out document accuracy to <code>88%</code> compared to <code>56%</code> for open Pangram.</p><p>Meanwhile, <code>@kalomaze</code> discovered that Geocities is largely absent from the <strong>DCLM</strong> dataset, adding that far more is missing from CommonCrawl than researchers typically assume. Combined with <code>@xeophon</code>'s frustration over benchmarks inventing convoluted composite formulas to smuggle arbitrary metrics into headline scores, the signal from open-eval practitioners is clear: audit the corpus before trusting the leaderboard.</p><tweet-card id=\"2126848558460735874\"></tweet-card><details class=\"monograph-details\"><summary>Supporting Details / Eval Hygiene &amp; Corpus Notes</summary><ul><li><strong>Open Pangram vs. Qwen3 0.6B:</strong> Fine-tuning Qwen3 0.6B closed a 32-point accuracy gap (56% to 88%) on held-out AI-text classification docs, enabling cleaner separation of synthetic vs. organic eval samples.</li><li><strong>Corpus Gaps:</strong> DCLM's omission of Geocities highlights survivorship and crawl-coverage blind spots in widely used pre-training mixtures derived from CommonCrawl.</li><li><strong>Composite Metric Drift:</strong> Researchers flagged growing skepticism toward opaque multi-metric benchmark aggregations designed to flatter specific model strengths.</li></ul></details></section><section><h2>04 / Export Controls, Lobbying Wars, and the Jensen Fallout</h2><p>Chip export policy is looking less like bipartisan consensus and more like bare-knuckle corporate warfare. A widely circulated thread by Arnaud Bertrand, amplified by <code>@tphuang</code>, traces US GPU export controls back to a 2021 backyard memo written by Anthropic co-founders <strong>Dario Amodei</strong> and <strong>Jack Clark</strong> (citing Kevin Roose's <em>The AGI Chronicles</em>) and sent to then-OSTP adviser <strong>Ben Buchanan</strong>. Both Buchanan and former NSC export-control architect <strong>Tarun Chhabra</strong> later joined Anthropic, where Chhabra testified in December 2025 against allowing H200-class exports to China.</p><tweet-card id=\"2126873233202774171\"></tweet-card><p>Bertrand cataloged FEC filings showing Anthropic employees donating to sponsors of the <strong>AI OVERWATCH Act</strong>, <strong>Chip Security Act</strong>, and <strong>MATCH Act</strong> (including <code>$100,000</code> to Pete Ricketts and over <code>$40,000</code> each to Jim Banks, Tom Cotton, and Brian Mast), alongside Anthropic's <code>$40M</code> contribution to Public First Action and Amodei's Hill meetings with Senator Elizabeth Warren. Nvidia was hardly a bystander—reportedly committing <code>$25M</code> to Trump's ballroom project and lobbying to kill the earlier GAIN AI Act—before the recent Megaspeed/spy-claim scandal pushed Jensen Huang out of his own company despite a lack of evidence. As <code>@tphuang</code> framed it, Washington elites have subordinated traditional industries and American semicap giants to two labs.</p><p>The backlash spilled directly onto timelines this weekend. Lincoln (<code>@Presidentlin</code>) pointed to a LinkedIn-originated",
+  "citedIds": [
+    "2126804641082220896",
+    "2126838631231021073",
+    "2126708314977534399",
+    "2126783461297987891",
+    "2126836817831846236",
+    "2126708546192507107",
+    "2126871567460413741",
+    "2126848558460735874",
+    "2126873233202774171"
+  ],
+  "tweets": {
+    "2126804641082220896": {
+      "id": "2126804641082220896",
+      "url": "https://x.com/ns123abc/status/2126804641082220896",
+      "tracked_account": "ns123abc",
+      "tracked_accounts": [
+        "ns123abc"
+      ],
+      "text": "it's official. \n\ngemini neon beats claude opus 5.5",
+      "created_at": "Sat Nov 28 22:25:15 +0000 2026",
+      "created_timestamp": 1795904715,
+      "activity_timestamp": 1795904715,
+      "fetched_at": "2026-11-29T07:15:59.855Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "ns123abc",
+        "name": "NIK",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2048822563821035520/7nxCFEnk_200x200.jpg",
+        "url": "https://x.com/ns123abc",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2126785872913940880",
+        "url": "https://x.com/_sholtodouglas/status/2126785872913940880",
+        "tracked_account": "ns123abc",
+        "tracked_accounts": [
+          "ns123abc"
+        ],
+        "text": "On this eval task, while the results are very similar - Gemini is clearly a bit more reliable, Opus has one particularly bad run where it tries to put too many images in each step and runs out of time in our window to fix it but it self reports to the user as messing up.\nThank you for looking into this and thank you for getting us your session IDs. We have people looking at your exact session to try and figure out why it made bad decisions. (5/5).\nThere is definitely no intentional sabotage here, O5.5 is just a bit older than Neon, and probably has less experience at this type of task. We will work on improving our models!",
+        "created_at": "Sat Nov 28 21:10:40 +0000 2026",
+        "created_timestamp": 1795900240,
+        "activity_timestamp": 1795900240,
+        "fetched_at": "2026-11-29T07:15:59.855Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "_sholtodouglas",
+          "name": "Sholto Douglas",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2003274349906919424/GyoVg0kX_200x200.jpg",
+          "url": "https://x.com/_sholtodouglas",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126785004449755137",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYPbsX_a8AEgPCA.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1920,
+            "height": 1080,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 12,
+          "reposts": 10,
+          "likes": 373,
+          "bookmarks": 37,
+          "views": 28361
+        }
+      },
+      "metrics": {
+        "replies": 17,
+        "reposts": 21,
+        "likes": 328,
+        "bookmarks": 23,
+        "views": 10219
+      }
+    },
+    "2126838631231021073": {
+      "id": "2126838631231021073",
+      "url": "https://x.com/AndrewCurran_/status/2126838631231021073",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "It is surprising to most people because of how good it is, but Neon is not a large model. Google's current large model is Carbon. What he's teasing here is their next large model, which I assume will be named Krypton. If Neon is any indication, this will be quite an arrival.",
+      "created_at": "Sun Nov 29 00:40:19 +0000 2026",
+      "created_timestamp": 1795912819,
+      "activity_timestamp": 1795912819,
+      "fetched_at": "2026-11-29T07:15:59.855Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2126801364357349833",
+        "url": "https://x.com/Ar_Douillard/status/2126801364357349833",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "Love seeing people get excited about Neon!\n\nI’ve already moved on, which probably tells you how I feel about what’s coming :)",
+        "created_at": "Sat Nov 28 22:12:13 +0000 2026",
+        "created_timestamp": 1795903933,
+        "activity_timestamp": 1795903933,
+        "fetched_at": "2026-11-29T07:15:59.855Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "Ar_Douillard",
+          "name": "Arthur Douillard",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2045658443324030976/T7CGJHLM_200x200.jpg",
+          "url": "https://x.com/Ar_Douillard",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 146,
+          "reposts": 101,
+          "likes": 3025,
+          "bookmarks": 200,
+          "views": 233624
+        }
+      },
+      "metrics": {
+        "replies": 63,
+        "reposts": 42,
+        "likes": 1144,
+        "bookmarks": 98,
+        "views": 34120
+      }
+    },
+    "2126708314977534399": {
+      "id": "2126708314977534399",
+      "url": "https://x.com/deredleritt3r/status/2126708314977534399",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "The most important insight from the past few months is that frontier tokens are no longer fungible.",
+      "created_at": "Sat Nov 28 16:02:29 +0000 2026",
+      "created_timestamp": 1795881749,
+      "activity_timestamp": 1795881749,
+      "fetched_at": "2026-11-29T07:15:59.855Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "deredleritt3r",
+        "name": "prinz",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1874359541720092672/ciOMFG2x_200x200.jpg",
+        "url": "https://x.com/deredleritt3r",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126706856999411712",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYOUnmDWYAACMpj.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 552,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126557986957238292",
+        "url": "https://x.com/w01fe/status/2126557986957238292",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "Expanding on this with a few more personal takes. \n\nA popular argument lately is that compute caps are the best way to pace AI progress because they avoid an algorithmic overhang. If you directly cap how capable frontier models can get, the argument goes, labs can keep banking compute efficiency wins they can’t use. Then you could get an even bigger, scarier jump if the cap lifts or someone steals the underlying ideas.\n\nI think there’s something to this, especially when it comes to the compute you need to test a new idea at scale. But what about finding the idea in the first place? Take a look at this chart from OpenAI's Navier–Stokes post. If you were trying to solve a Millennium problem, would you pick GPT-6 Astra and a huge pile of compute, or the internal model and a tenth as much? I have no inside knowledge of what it would’ve taken GPT-6 Astra to solve NS, but based on these curves, I know I'd pick the internal model even with a 100x compute handicap. \n\nSo, if finding transformer++ is anything like solving a Millennium problem, a lag on using the newest models for internal R&D might slow algorithmic progress substantially more than even a very aggressive cap on R&D compute. \n\nTrying to get the same effect with a compute cap feels like swinging a pretty big hammer, and I’m not sure it’d even hit the nail -- while potentially causing a lot of collateral damage. All else equal, I think we should prefer policies which incentivize work on making today's levels of raw intelligence more aligned, economically valuable, and useful for solving important societal problems, over pushing forward raw intelligence.  (I'd still take a compute cap over nothing, and think caps may be a useful part of a portfolio of strategies which ideally include output-based pacing as well)",
+        "created_at": "Sat Nov 28 06:05:08 +0000 2026",
+        "created_timestamp": 1795845908,
+        "activity_timestamp": 1795845908,
+        "fetched_at": "2026-11-29T07:15:59.855Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "w01fe",
+          "name": "Jason Wolfe",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1966534318077194240/NyhJ0EPD_200x200.jpg",
+          "url": "https://x.com/w01fe",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126553716706914304",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYMJVqAaMAAsVBm.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1430,
+            "height": 1016,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 7,
+          "reposts": 16,
+          "likes": 159,
+          "bookmarks": 96,
+          "views": 38609
+        }
+      },
+      "metrics": {
+        "replies": 34,
+        "reposts": 33,
+        "likes": 307,
+        "bookmarks": 78,
+        "views": 39277
+      }
+    },
+    "2126783461297987891": {
+      "id": "2126783461297987891",
+      "url": "https://x.com/SemiAnalysis_/status/2126783461297987891",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "UCIe 4.0 teardown: capped at 64GT/s\n\nNew 12-col UCIe-S bumps hit 448GB/s/mm (+21%) for an extra substrate layer and 0.05UI\n\nCo-op gets 0.3pJ/b by killing interop\n\nUCIe.mem for cHBM: the 2.5TB/s/mm headline is 1.2TB/s/mm of reads at 0.64pJ/b, poison-only RAS\n\nHBM goes custom PHY",
+      "created_at": "Sat Nov 28 21:01:05 +0000 2026",
+      "created_timestamp": 1795899665,
+      "activity_timestamp": 1795899665,
+      "fetched_at": "2026-11-29T07:15:59.855Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126783454264082432",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYPaSJGWwAA1pcg.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 3000,
+          "height": 6000,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 16,
+        "reposts": 7,
+        "likes": 67,
+        "bookmarks": 27,
+        "views": 17481
+      }
+    },
+    "2126836817831846236": {
+      "id": "2126836817831846236",
+      "url": "https://x.com/tphuang/status/2126836817831846236",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "Comparing HW's proposed W2W hybrid bonded HBM (likely for Ascend-960DT) to HBM3e for B300.\n\nNote the smaller bond pitch, higher interface width & bandwidth, different logic die function, different TSV role & die area vs regular DRAM die.\n\nHW shifted burden from memory OEM to itself w/ the advanced packaging & logic die functionality.",
+      "created_at": "Sun Nov 29 00:33:06 +0000 2026",
+      "created_timestamp": 1795912386,
+      "activity_timestamp": 1795912386,
+      "fetched_at": "2026-11-29T07:15:59.855Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126835894896173056",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYQJ-lrWIAAxDmd.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1114,
+          "height": 405,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126362487746629783",
+        "url": "https://x.com/tphuang/status/2126362487746629783",
+        "tracked_account": "tphuang",
+        "tracked_accounts": [
+          "tphuang"
+        ],
+        "text": "HBM utilization is also impressive. Comparing 950DT's 4 TB/s limit vs B200 HBM3e of 8 TB/s\n\nChart here of DeepSelect bandwidth gains vs torch topK. Saturates memory for sampling & indexer even @ 512 batch size.\n\nHiZQ2.0 effective bandwidth matches HBM3e @ all except highest load",
+        "created_at": "Fri Nov 27 17:08:17 +0000 2026",
+        "created_timestamp": 1795799297,
+        "activity_timestamp": 1795799297,
+        "fetched_at": "2026-11-29T07:15:59.855Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "tphuang",
+          "name": "tphuang",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+          "url": "https://x.com/tphuang",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126360374937071616",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYJZfryXMAAPr_r.png?name=orig",
+            "thumbnail_url": null,
+            "width": 1452,
+            "height": 1160,
+            "duration": 0
+          },
+          {
+            "id": "2126361313211277312",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYJaWTIXYAAHorn.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1712,
+            "height": 1382,
+            "duration": 0
+          },
+          {
+            "id": "2126361327216058368",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYJaXHTXYAA46oh.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1776,
+            "height": 1384,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 1,
+          "reposts": 1,
+          "likes": 28,
+          "bookmarks": 0,
+          "views": 5186
+        }
+      },
+      "metrics": {
+        "replies": 3,
+        "reposts": 6,
+        "likes": 49,
+        "bookmarks": 6,
+        "views": 3218
+      }
+    },
+    "2126708546192507107": {
+      "id": "2126708546192507107",
+      "url": "https://x.com/SemiAnalysis_/status/2126708546192507107",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "Chinese semicap revenue growth slowed in 3Q26. We don’t think demand did. Piotech’s new orders more than doubled YoY through 3Q. ACMR Shanghai’s backlog reached RMB17.1B as of Sep-26, up 88% YoY and 2.3x its trailing-four-quarter revenue. (1/3)🧵",
+      "created_at": "Sat Nov 28 16:03:24 +0000 2026",
+      "created_timestamp": 1795881804,
+      "activity_timestamp": 1795881804,
+      "fetched_at": "2026-11-29T07:15:59.855Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126708544401506304",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYOWJ0HXAAAVx_g.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1200,
+          "height": 654,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 28,
+        "reposts": 13,
+        "likes": 118,
+        "bookmarks": 34,
+        "views": 32302
+      }
+    },
+    "2126871567460413741": {
+      "id": "2126871567460413741",
+      "url": "https://x.com/eliebakouch/status/2126871567460413741",
+      "tracked_account": "eliebakouch",
+      "tracked_accounts": [
+        "eliebakouch"
+      ],
+      "text": "i was also wondering if recent documents marked as AI generated were more or less compressible, and turns out they're actually on avergae harder to compress on average than human written text 😮\n\nthere is also no clean correlation between AI generated score and compressibility",
+      "created_at": "Sun Nov 29 02:51:11 +0000 2026",
+      "created_timestamp": 1795920671,
+      "activity_timestamp": 1795920671,
+      "fetched_at": "2026-11-29T07:15:59.855Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "eliebakouch",
+        "name": "elie",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1745893660099592193/MmYemsw6_200x200.jpg",
+        "url": "https://x.com/eliebakouch",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126869970365612032",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYQo-CsWgAAUBeK.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 2302,
+          "height": 1784,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2126050811180679471",
+        "url": "https://x.com/eliebakouch/status/2126050811180679471",
+        "tracked_account": "eliebakouch",
+        "tracked_accounts": [
+          "eliebakouch"
+        ],
+        "text": "how does AI generated text impact evaluation on our pre-training index?\n\nif you remove ai generated text from uncheatable eval, inkling 2 small goes from 4th place to 8th place 👀\n\nfor deepseek v4 it's the exact opposite, which is coherent since deepseek tech report explicitly says they don't use synthetic data during pre-training\n\non average post-trained models lean toward AI text (+2%) and base models away (-3%)\n\nthis analysis is based on @jennajrussell and @dlwh work on @MarinCommunity! i made small changes like i finetuning qwen3 0.6B on Pangram 4 labels, since open pangram was quite bad at it (56% accuracy on held-out docs vs 88% for the finetuned qwen). both are on the site, you can switch between them!",
+        "created_at": "Thu Nov 26 20:29:48 +0000 2026",
+        "created_timestamp": 1795724988,
+        "activity_timestamp": 1795724988,
+        "fetched_at": "2026-11-29T07:15:59.855Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "eliebakouch",
+          "name": "elie",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1745893660099592193/MmYemsw6_200x200.jpg",
+          "url": "https://x.com/eliebakouch",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126044295949893632",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYE6BdzWwAAt_ua.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 2322,
+            "height": 1538,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 33,
+          "reposts": 20,
+          "likes": 245,
+          "bookmarks": 127,
+          "views": 40493
+        }
+      },
+      "metrics": {
+        "replies": 6,
+        "reposts": 1,
+        "likes": 39,
+        "bookmarks": 16,
+        "views": 2745
+      }
+    },
+    "2126848558460735874": {
+      "id": "2126848558460735874",
+      "url": "https://x.com/kalomaze/status/2126848558460735874",
+      "tracked_account": "kalomaze",
+      "tracked_accounts": [
+        "kalomaze"
+      ],
+      "text": "wow wtf geocities is mostly missing from the DCLM dataset",
+      "created_at": "Sun Nov 29 01:19:45 +0000 2026",
+      "created_timestamp": 1795915185,
+      "activity_timestamp": 1795915185,
+      "fetched_at": "2026-11-29T07:15:59.855Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "kalomaze",
+        "name": "kalomaze",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1998312107968995328/mVy3lsqU_200x200.jpg",
+        "url": "https://x.com/kalomaze",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 2,
+        "reposts": 0,
+        "likes": 30,
+        "bookmarks": 2,
+        "views": 1987
+      }
+    },
+    "2126873233202774171": {
+      "id": "2126873233202774171",
+      "url": "https://x.com/tphuang/status/2126873233202774171",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "Selected DC elites decided cyber warfare was the most urgent threat from AI & ultimately decided to sacrifice every industry other than AI.\n\nNow our entire national strategy is to support 2 firms with truly destopian skynet type of vision for future of this world.\n\nIf you spend 5 minutes listening to some of these people, you would want to punch them out.\n\nAnd all this so that oversea investment didn’t go into traditional non sexy industries & permanently harmed America’s Semi equipment giants.",
+      "created_at": "Sun Nov 29 02:57:48 +0000 2026",
+      "created_timestamp": 1795921068,
+      "activity_timestamp": 1795921068,
+      "fetched_at": "2026-11-29T07:15:59.855Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2126863134837354552",
+        "url": "https://x.com/RnaudBertrand/status/2126863134837354552",
+        "tracked_account": "tphuang",
+        "tracked_accounts": [
+          "tphuang"
+        ],
+        "text": "It's truly the height of hypocrisy to suggest that export controls are not motivated by corporate interests, given it's a policy that was LITERALLY born in Dario Amodei’s backyard, in a memo cowritten by him and his Anthropic co-founder Jack Clark.\n\nI'm not making it up, you just need to read chapter 20 of Kevin Roose’s new book The AGI Chronicles. This is the passage:\n\n---\n\n\"In 2021 [...] Amodei and Clark sat in Amodei’s backyard, discussing what to do about Chinese AI expansion. They decided to write a memo proposing a series of export controls, designed to limit China’s access to the powerful AI training chips made by Nvidia and other American companies. If compute was the key ingredient in AI capabilities, they thought, it made sense to keep it out of the hands of America’s biggest adversary. They sent the memo to Ben Buchanan, a Georgetown professor who had been brought into the Office of Science and Technology Policy to advise the Biden administration on tech-related issues and who was also thinking about export controls. [...]\n\nBuchanan thought that export controls sounded reasonable. He wrote his own formal proposal, pushed it through the bureaucracy, and got it approved. The export controls, which were put into effect through a Commerce Department order, banned GPUs above a certain performance threshold from being exported to China.\"\n\n---\n\nThere you have it: Anthropic isn’t merely a third-party company that stands to benefit from these export controls, it’s literally at the origin of the whole thing! \n\nIncidentally, in a further proof of Anthropic’s extreme closeness to this policy, Ben Buchanan, the man who initially pushed the controls inside the Biden administration, became an adviser to Anthropic once he left government (https://www.semafor.com/article/05/30/2025/anthropic-emerges-as-an-adversary-to-trumps-big-bill). And he's not the only one: Tarun Chhabra, who led the development of US export control policy at Biden's National Security Council, went on to head national security policy at Anthropic. In a Senate testimony (https://www.foreign.senate.gov/imo/media/doc/5c78c941-bd21-2468-1d2c-957537481348/120225_Chhabra_Testimony.pdf) in Dec 25, a week before Trump approved Nvidia’s H200 sales to China, he urged the government to resist “pressure to allow exports of chips close in performance to the Blackwell, such as H200-class chips.”\n\nIn other words, the very official who built the export controls inside the White House was, by then, directly on Anthropic’s payroll to make their case against Nvidia’s position in front of the Senate.\n\nThis puts in perspective the many accusations from the Democratic side now flying against Trump - including by Rush Doshi here 👇 - that his decisions on Nvidia were bought.\n\nThat's their new strategy: to claim that, on this, THEY act for the national interest while Trump is only motivated by his corruption.\n\nElizabeth Warren did this too, also hypocritically, denouncing Jensen Huang's “backroom meeting with Donald Trump” (https://www.banking.senate.gov/newsroom/minority/warren-statement-on-trump-administration-greenlighting-sale-of-h200-chips-to-china). Yet Warren herself met privately with Dario Amodei, who had come to lobby for a halt to chip exports to China, and immediately after the meeting announced plans to introduce bipartisan legislation “banning the sale of certain AI chips to China” (https://www.axios.com/2026/02/10/anthropic-ceo-china-chip-ban).\n\nIn fact, according to an analysis based on Federal Election Commission filings (https://github.com/kevinnbass/anthropic-network-money-congress), a small group of Anthropic employees gave money directly to the very lawmakers writing the export control bills Anthropic champions, two of which Elizabeth Warren herself co-sponsors. \n\nThat includes nearly $40,000 to Senator Jim Banks, most of it in the weeks before he introduced the Senate version of the AI OVERWATCH Act (https://www.banks.senate.gov/news/press-releases/banks-introduces-ai-overwatch-act/), which Warren co-sponsors and which would effectively treat advanced chips like weapons by letting Congress block their export the way it can block arms sales.\n\nIt also includes over $40,000 each to Tom Cotton, who introduced the Chip Security Act (https://www.cotton.senate.gov/news/press-releases/cotton-introduces-bill-to-prevent-diversion-of-advanced-chips-to-americas-adversaries-and-protect-us-product-integrity/), a bill to track chips after they're sold that Warren also co-sponsors, and to Brian Mast, who introduced the House's AI OVERWATCH Act. \n\nAnd it includes no less than $100,000 to Pete Ricketts, co-author of the MATCH Act (https://www.foreign.senate.gov/press/rep/release/risch-ricketts-kim-introduce-match-act-level-the-global-playing-field-for-us-tech), which aims to stop the US and its “allies” from selling China the equipment it needs to build its own chips.\n\nThat's on top of the $40 million the company poured into Public First Action (https://www.anthropic.com/news/donation-public-first-action), a political group campaigning for AI regulation in line with Anthropic’s interests.\n\nAnd, very tellingly, who made herself the flag-carrier of the campaign against Huang the very moment the scandal broke? Elizabeth Warren. On the very day of the first NYT piece on Nvidia and Megaspeed, she immediately tweeted (https://x.com/SenWarren/status/2115818455920267636) that “we must pass bipartisan legislation to keep our advanced AI technology out of China's hands.” Legislation which, surprise, was all warm and ready to go: it just needed a marketing push with, for instance, a big national scandal on, say, China stealing America's AI secrets through the CEO of its biggest chip company…\n\nWarren wasn’t even subtle about it: when Huang admitted to an affair without ever naming the woman, she dishonestly turned it into “NVIDIA's CEO just confirmed a relationship with a suspected Chinese spy,” followed by: “We have legislation ready to go” (https://x.com/SenWarren/status/2119812871714734470). Not one word about evidence, which, as we now know, didn’t exist.\n\nThe history of her bills is particularly revealing: they had been fighting Nvidia, and losing, for over a year. In October 2025, an amendment co-written by Warren and Republican Senator Jim Banks, the so-called GAIN AI Act, passed the Senate as part of the annual defense bill (https://www.banking.senate.gov/newsroom/minority/banks-warren-cotton-schumer-mccormick-coons-introduce-landmark-bipartisan-gain-ai-act-to-maintain-us-position-as-worlds-leader-in-critical-artificial-intelligence-chips), only to be killed two months later in what Bloomberg called a “lobbying win” for Nvidia (https://www.bloomberg.com/news/articles/2025-12-03/nvidia-scores-lobbying-win-as-congress-rejects-chip-export-bill). \n\nWarren and Banks then reworked it into the Senate's AI OVERWATCH Act, announced, as we saw, right after her private meeting with Dario Amodei. Axios that day published an article titled \"Anthropic CEO's Hill blitz boosts China chip ban\" (https://www.axios.com/2026/02/10/anthropic-ceo-china-chip-ban). \n\nHowever, it fared little better: tucked into the Senate's annual defense bill in July 2026, it stalled along with the rest of it when Warren's own party blocked the bill over Trump's war in Iran (https://www.aljazeera.com/news/2026/7/14/senate-democrats-block-defence-bill-over-iran-war-israel-provisions). \n\nIn other words, when the Jensen Huang scandal broke, Warren’s legislation had already lost once to Nvidia and was stuck in a bill going nowhere. The scandal came as a godsend.\n\nThat’s not to say, of course, that Nvidia played by different rules: it reportedly committed $25 million to Trump's ballroom (https://www.newsweek.com/trump-jensen-huang-spy-claim-nvidia-25m-ballroom-donation-12696326), and it sits in the industry lobby group that fought to strip those very export control bills from the defense budget. Both sides of this fight spent money to get their way, which is simply how Washington works.\n\nWhere it becomes EXTREMELY dishonest is when one side wraps itself in a mantle of moral righteousness and national security while branding the other's lobbying as corruption, if not outright selling out the country. As Rush Doshi is doing here 👇\n\nAll the more since it’s so plainly the case here that it’s about one lobbying group winning over another. Again, it all started with a memo written by Dario Amodei and Jack Clark in Dario’s backyard, and the officials who turned it into policy then went to work for Anthropic. Its employees helped fund the lawmakers drafting the next round of restrictions, and Dario personally lobbied the senators co-sponsoring them.\n\nThe only time when Anthropic really lost was when Huang convinced Trump to let Nvidia sell its H20 and H200 chips to China. And look at what happened next: just a few months later, Huang stood accused of sleeping with a Chinese spy and was pushed out of his own company - all due to a lying memo born in Rubio's office and amplified by that same camp in Congress and the press.\n\nI mean, come on: how much more obvious can you make it?",
+        "created_at": "Sun Nov 29 02:17:41 +0000 2026",
+        "created_timestamp": 1795918661,
+        "activity_timestamp": 1795918661,
+        "fetched_at": "2026-11-29T07:15:59.855Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "RnaudBertrand",
+          "name": "Arnaud Bertrand",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1387256201293959168/3h5yYupT_200x200.jpg",
+          "url": "https://x.com/RnaudBertrand",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 23,
+          "reposts": 78,
+          "likes": 375,
+          "bookmarks": 119,
+          "views": 50331
+        }
+      },
+      "metrics": {
+        "replies": 1,
+        "reposts": 9,
+        "likes": 61,
+        "bookmarks": 16,
+        "views": 5809
+      }
+    }
+  },
+  "stats": {
+    "source_tweets": 36,
+    "accounts_ok": 14,
+    "accounts_total": 19,
+    "is_cold_start": false
+  }
+}
