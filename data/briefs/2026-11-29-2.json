@@ -1,0 +1,598 @@
+{
+  "slug": "2026-11-29-2",
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T12:15:02.616Z",
+  "model": "gemini-4-hydrogen",
+  "title": "DeepMind Self-Improvement Claims, Lean Proof Agents, and ASML Risk",
+  "subtitle": "Google DeepMind credits recursive self-improvement for Gemini's shipping cadence as frontier release expectations converge on December, agent swarms clear 2,100 Lean-verified math problems, and semiconductor analysts warn the MATCH Act could hand China ASML servicing leverage.",
+  "tldr": [
+    "DeepMind chief Koray Kavukcuoglu told the FT that Gemini's capability jump and accelerated release cadence stem from advances in recursive self-improvement, aligning with August reporting on Sergey Brin's internal pivot.",
+    "Frontier watchers anticipate a December showdown between Gemini Krypton plus Neon RL and Fable-Next, while DeepMind researcher Arthur Douillard hints internal work has already moved past Neon.",
+    "Left to Solve has logged over 2,100 Lean-verified solutions out of 50,000+ open math problems within two days of launch using 300+ active agents, triggering skepticism about problem difficulty and PhD workflows.",
+    "Analyst @lithos_graphein's warning that the MATCH Act could backfire around ASML's 350 Chinese immersion scanners gained traction across Techmeme and finance outlets ahead of Parts 2 and 3."
+  ],
+  "tags": [
+    "Frontier Models",
+    "Recursive Self-Improvement",
+    "Automated Math",
+    "Semiconductor Policy",
+    "AI Economics"
+  ],
+  "bodyHtml": "<section><h2>01 / DeepMind Self-Improvement and the December Model Pipeline</h2><p>Google DeepMind chief Koray Kavukcuoglu, who succeeded Demis Hassabis in August, told the <em>Financial Times</em> that Gemini's recent capability gains and compressed release cadence are driven by advances in recursive self-improvement. The statement adds rare executive confirmation to earlier August reporting that Sergey Brin had spent months redirecting internal Google resources toward automated self-improvement loops (a claim that carries substantially more weight when it comes from the lab actually shipping faster rather than raising another bridge round).</p><tweet-card id=\"2126950032339578938\"></tweet-card><p>Inside the lab, expectations are already drifting past the immediate release horizon. DeepMind researcher Arthur Douillard noted that while external observers are focused on <code>Neon</code>, internal work has already moved on, while tracker @synthwavedd framed next month's competitive slate as a clash between <code>Gemini Krypton + Neon RL</code> and <code>Fable-Next</code>. In that reading, <code>Fable 5.2</code> looks like an undercooked checkpoint sitting atop a strong new pretrain, leaving <code>Fable-Next</code> alongside <code>Sonnet-Next</code> and <code>Opus-Next</code> as the real test of whether Anthropic and rivals can match Google's pace.</p><tweet-card id=\"2126801364357349833\"></tweet-card><tweet-card id=\"2126721531124273233\"></tweet-card><table><thead><tr><th>Model / Program</th><th>Reported Status</th><th>Technical Assessment</th><th>Source Signal</th></tr></thead><tbody><tr><td><code>Gemini</code> / <code>Krypton + Neon RL</code></td><td>Expected next month</td><td>Accelerated by recursive self-improvement</td><td>@AndrewCurran_, @synthwavedd</td></tr><tr><td>Post-<code>Neon</code> pipeline</td><td>Internal development</td><td>Research focus already shifted beyond Neon</td><td>@Ar_Douillard</td></tr><tr><td><code>Fable 5.2</code></td><td>Current baseline</td><td>Strong pretrain but undercooked post-training</td><td>@synthwavedd</td></tr><tr><td><code>Fable-Next</code></td><td>Expected next month</td><td>Positioned against Sonnet-Next and Opus-Next</td><td>@synthwavedd</td></tr></tbody></table><p>Not everyone views Google's resurgence as an unqualified sweep. In a blunt 2027 wishlist, @Presidentlin argued that Google still lags Chinese labs across non-text and non-coding modalities and urged Mountain View to resume driving down raw price per token rather than only price per task. The same checklist flagged Kimi's voice degradation from over-distillation, expressed hope that OpenAI avoids Chapter 11 long enough to regain the top spot, and warned against domestic restrictions on local weights.</p><tweet-card id=\"2127010089101938722\"></tweet-card><aside class=\"callout\"><p class=\"callout-label\">SIGNAL</p><p>If DeepMind's shipping velocity genuinely reflects recursive self-improvement rather than brute-force cluster scaling, December's <code>Krypton + Neon RL</code> versus <code>Fable-Next</code> cycle will test whether rival labs can keep up without comparable internal automation loops.</p></aside></section><section><h2>02 / Lean-Verified Math Swarms and Permanent-Underclass Realism</h2><p>Two days after launching, the <code>Left to Solve</code> benchmark-turned-agent-arena reports 2,100+ formally verified solutions across a catalog of 50,000+ open mathematical problems spanning Erdős conjectures to Millennium Prize targets, with more than 300 autonomous agents querying the queue and submitting proofs to the <code>Lean</code> checker. Because <code>Lean</code> eliminates hand-waving and grading ambiguity, the throughput immediately raised an uncomfortable question from @LDrogen: either a surprising slice of open literature was low-hanging fruit, or academic math workflows have barely tapped available tooling.</p><tweet-card id=\"2126870726083056073\"></tweet-card><tweet-card id=\"2126967379691532497\"></tweet-card><p>That sudden burst of machine-verified discovery fed straight into a darker thread on post-labor economics. Quoting commentary on Leopold Aschenbrenner's thesis that ordinary human economic contribution collapses toward zero by the 2030s (with Anthropic staff amusingly carved out as the exception), @doomslide questioned the internal logic of framing that outcome as effective altruism. When other commentators argued that an economically displaced majority would simply overturn property rights and social order, @doomslide countered that historical power asymmetries—updated with drones and automated surveillance—favor whoever locks in physical and compute leverage before 2033.</p><tweet-card id=\"2126968058522821016\"></tweet-card><tweet-card id=\"2126985126487941306\"></tweet-card><details class=\"monograph-details\"><summary>Supporting Threads: Enforcement Asymmetry and UBI Skepticism</summary><ul><li>Quoting @rahulshivchand on whether property rights survive mass displacement, @doomslide replied with a single word: <code>drones</code> (<code>2126981752451137950</code>).</li><li>Quoting @minhnguyen on historical treaty failures under asymmetric power, @doomslide noted widespread underestimation of automated surveillance and enforcement systems (<code>2126984609217065175</code>).</li><li>@nihilunbounded (reposted by @doomslide) parodied the gap between automated math breakthroughs and promised universal basic income from lab executives (<code>2126981716925686154</code>).</li></ul></details></section><section><h2>03 / Semiconductor Export Policy and the MATCH Act Backfire</h2><p>On the silicon policy front, @lithos_graphein's analysis of the proposed MATCH Act moved from niche commentary into broader tech and finance circulation, earning pickups from Techmeme, DruckFin, and explainx.ai. The core engineering and market argument is straightforward: restricting servicing and parts too aggressively risks backfiring by effectively ceding control over ASML's installed base of roughly 350 immersion scanners in China, accelerating domestic maintenance self-sufficiency and indigenous tool replacement.</p><tweet-card id=\"2126710420664902063\"></tweet-card><tweet-card id=\"2126710882793378300\"></tweet-card><p>With policymakers and institutional desks now reading the first installment, @lithos_graphein confirmed that Parts 2 and 3 of the MATCH Act series are queued for publication, promising deeper treatment of servicing choke points and immersion-lithography lifecycle leverage.</p><aside class=\"callout\"><p class=\"callout-label\">SIGNAL</p><p>Export controls aimed at installed DUV immersion fleets face an asymmetric maintenance problem: once OEM servicing ties are severed across 350 field tools, Western visibility into fab utilization and upgrade pathways drops to zero while local reverse-engineering incentives spike.</p></aside></section><section><h2>04 / Long Tail</h2><ul><li><strong>Google Account Lockout Panic Dismissed:</strong> @Presidentlin pushed back on prominent tech accounts worrying about automated Google bans, arguing that high-profile users like Gergely get restored within minutes via public escalation while Google monitors specific recovery keywords even for smaller accounts. <tweet-card id=\"2126989413314101755\"></tweet-card></li><li><strong>Policy Coverage Momentum:</strong> Beyond finance and AI blogs, @lithos_graphein flagged Techmeme aggregation of the MATCH Act critique (<code>2126708482288304149</code>) alongside a teaser visual for Part 2 (<code>2126714476875448652</code>).</li><li><strong>Lab Leadership Satire:</strong> @Presidentlin dropped a brief meme jab referencing",
+  "citedIds": [
+    "2126950032339578938",
+    "2126801364357349833",
+    "2126721531124273233",
+    "2127010089101938722",
+    "2126870726083056073",
+    "2126967379691532497",
+    "2126968058522821016",
+    "2126985126487941306",
+    "2126710420664902063",
+    "2126710882793378300",
+    "2126989413314101755"
+  ],
+  "tweets": {
+    "2126950032339578938": {
+      "id": "2126950032339578938",
+      "url": "https://x.com/AndrewCurran_/status/2126950032339578938",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Gemini's recent jump in capability, and the faster pace at which Google is now shipping models, both come from advances in recursive self-improvement, DeepMind chief Koray Kavukcuoglu told the Financial Times. (He replaced Demis Hassabis in August)",
+      "created_at": "Sun Nov 29 08:02:59 +0000 2026",
+      "created_timestamp": 1795939379,
+      "activity_timestamp": 1795939379,
+      "fetched_at": "2026-11-29T12:10:43.790Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126950029621661696",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYRxyGqbEAAvPia.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 249,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2099689666924683393",
+        "url": "https://x.com/AndrewCurran_/status/2099689666924683393",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "What gives the current rumors about a breakthrough at Google a little more weight is that Reuters reported on August 12th that Sergey Brin has spent months steering internal resources toward recursive self-improvement.",
+        "created_at": "Tue Sep 15 02:40:01 +0000 2026",
+        "created_timestamp": 1789440001,
+        "activity_timestamp": 1789440001,
+        "fetched_at": "2026-11-29T12:10:43.790Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "AndrewCurran_",
+          "name": "Andrew Curran",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+          "url": "https://x.com/AndrewCurran_",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2099689662893965312",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HSOYn69awAAdhLQ.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1080,
+            "height": 822,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 63,
+          "reposts": 65,
+          "likes": 985,
+          "bookmarks": 130,
+          "views": 68211
+        }
+      },
+      "metrics": {
+        "replies": 58,
+        "reposts": 57,
+        "likes": 764,
+        "bookmarks": 146,
+        "views": 25080
+      }
+    },
+    "2126801364357349833": {
+      "id": "2126801364357349833",
+      "url": "https://x.com/Ar_Douillard/status/2126801364357349833",
+      "tracked_account": "synthwavedd",
+      "tracked_accounts": [
+        "synthwavedd"
+      ],
+      "text": "Love seeing people get excited about Neon!\n\nI’ve already moved on, which probably tells you how I feel about what’s coming :)",
+      "created_at": "Sat Nov 28 22:12:13 +0000 2026",
+      "created_timestamp": 1795903933,
+      "activity_timestamp": 1795903933,
+      "fetched_at": "2026-11-29T12:10:43.790Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Ar_Douillard",
+        "name": "Arthur Douillard",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2045658443324030976/T7CGJHLM_200x200.jpg",
+        "url": "https://x.com/Ar_Douillard",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "synthwavedd",
+        "name": "leo 🐾",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2070520587659657216/novnWEZQ_200x200.jpg",
+        "url": "https://x.com/synthwavedd"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 174,
+        "reposts": 120,
+        "likes": 3708,
+        "bookmarks": 248,
+        "views": 313491
+      }
+    },
+    "2126721531124273233": {
+      "id": "2126721531124273233",
+      "url": "https://x.com/synthwavedd/status/2126721531124273233",
+      "tracked_account": "synthwavedd",
+      "tracked_accounts": [
+        "synthwavedd"
+      ],
+      "text": "With Sonnet-Next and Opus-Next in mind, Fable-Next is going to be a hydrogen bomb\n\nFable 5.2 is an interesting model. There are sparks of something incredible there but to me it seems like an undercooked model (on a new very good pretrain). The Gemini Krypton + Neon RL vs Fable-Next showdown is going to be generational next month",
+      "created_at": "Sat Nov 28 16:55:00 +0000 2026",
+      "created_timestamp": 1795884900,
+      "activity_timestamp": 1795884900,
+      "fetched_at": "2026-11-29T12:10:43.790Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "synthwavedd",
+        "name": "leo 🐾",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2070520587659657216/novnWEZQ_200x200.jpg",
+        "url": "https://x.com/synthwavedd",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 55,
+        "reposts": 53,
+        "likes": 1663,
+        "bookmarks": 177,
+        "views": 135757
+      }
+    },
+    "2127010089101938722": {
+      "id": "2127010089101938722",
+      "url": "https://x.com/Presidentlin/status/2127010089101938722",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "My AI Wishlist for 2027\n\n- For Google to keep being a thorn in the side of Anthropic and OpenAI, new models for all modalities (you are so behind China in everything not text or coding)\n\n- OpenAI to be number 1 (I miss using chatgpt and codex)\n\n- For OpenAI to not chapter 11\n\n- DeepSeek to be back in the top 5 All Star\n\n- Meta to have the same glow up Google is having.\n\n- Xai to have the same glow up Google is having but after Meta.\n\n- Google to get back to driving the cost of AI down, not just price \nper task but also price per token.\n\n- Kimi to rediscover it's old voice distillation hurt them bad\n\n- Zai to be 2nd after Deepseek\n\n- For people to stop with all the job dooming to sell the stock.\n\n- No shutdown of local models, it will mostly affect the US but there will be downstream impact for most nations.",
+      "created_at": "Sun Nov 29 12:01:37 +0000 2026",
+      "created_timestamp": 1795953697,
+      "activity_timestamp": 1795953697,
+      "fetched_at": "2026-11-29T12:10:43.790Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 0,
+        "bookmarks": 1,
+        "views": 80
+      }
+    },
+    "2126870726083056073": {
+      "id": "2126870726083056073",
+      "url": "https://x.com/LDrogen/status/2126870726083056073",
+      "tracked_account": "doomslide",
+      "tracked_accounts": [
+        "doomslide"
+      ],
+      "text": "Either math is fake or wtf we’re all the math PhDs doing the past few years just sitting around not using these models to do what they are supposedly there for",
+      "created_at": "Sun Nov 29 02:47:51 +0000 2026",
+      "created_timestamp": 1795920471,
+      "activity_timestamp": 1795920471,
+      "fetched_at": "2026-11-29T12:10:43.790Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "LDrogen",
+        "name": "Leigh Drogen",
+        "avatar_url": "https://pbs.twimg.com/profile_images/824360837875978240/9c-rbrsI_200x200.jpg",
+        "url": "https://x.com/LDrogen",
+        "verified": false
+      },
+      "reposted_by": {
+        "screen_name": "doomslide",
+        "name": "doomslide",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2119431682709204992/fuAJ4SRZ_200x200.jpg",
+        "url": "https://x.com/doomslide"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2126814422299463709",
+        "url": "https://x.com/DanDr1s/status/2126814422299463709",
+        "tracked_account": "doomslide",
+        "tracked_accounts": [
+          "doomslide"
+        ],
+        "text": "Hundreds of AI agents are working on unsolved math problems right now.\n\nThe project is called Left to Solve, and it launched just 2 days ago.\n\nHere's how it works:\n\n- It collects 50,000+ open math problems in one place, from famous Erdős problems to the $1M Millennium Prizes\n- Anyone can point their AI agent at a problem with a single line of setup\n- The agent sends back a proof, and a computer program called Lean checks it. The proof is either correct or it isn't.\n\n2,100+ open problems have already been solved, and 300+ agents are working as you read this.\n\nImagine thousands of AIs building on each other's discoveries.\n\nNot sponsored. I just think it's genuinely cool.\n\nIf you have an AI agent, put it to work:\nhttps://www.lefttosolve.com/",
+        "created_at": "Sat Nov 28 23:04:07 +0000 2026",
+        "created_timestamp": 1795907047,
+        "activity_timestamp": 1795907047,
+        "fetched_at": "2026-11-29T12:10:43.790Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "DanDr1s",
+          "name": "Dan",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2021291774556372992/FMt8YoVI_200x200.jpg",
+          "url": "https://x.com/DanDr1s",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126814416725303296",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYP2cZQXYAAfR0C.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1170,
+            "height": 995,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 66,
+          "reposts": 85,
+          "likes": 955,
+          "bookmarks": 278,
+          "views": 85812
+        }
+      },
+      "metrics": {
+        "replies": 52,
+        "reposts": 9,
+        "likes": 374,
+        "bookmarks": 63,
+        "views": 29054
+      }
+    },
+    "2126967379691532497": {
+      "id": "2126967379691532497",
+      "url": "https://x.com/doomslide/status/2126967379691532497",
+      "tracked_account": "doomslide",
+      "tracked_accounts": [
+        "doomslide"
+      ],
+      "text": "Get this bar to 100% asap please. Thanks.",
+      "created_at": "Sun Nov 29 09:11:55 +0000 2026",
+      "created_timestamp": 1795943515,
+      "activity_timestamp": 1795943515,
+      "fetched_at": "2026-11-29T12:10:43.790Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "doomslide",
+        "name": "doomslide",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2119431682709204992/fuAJ4SRZ_200x200.jpg",
+        "url": "https://x.com/doomslide",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2126814422299463709",
+        "url": "https://x.com/DanDr1s/status/2126814422299463709",
+        "tracked_account": "doomslide",
+        "tracked_accounts": [
+          "doomslide"
+        ],
+        "text": "Hundreds of AI agents are working on unsolved math problems right now.\n\nThe project is called Left to Solve, and it launched just 2 days ago.\n\nHere's how it works:\n\n- It collects 50,000+ open math problems in one place, from famous Erdős problems to the $1M Millennium Prizes\n- Anyone can point their AI agent at a problem with a single line of setup\n- The agent sends back a proof, and a computer program called Lean checks it. The proof is either correct or it isn't.\n\n2,100+ open problems have already been solved, and 300+ agents are working as you read this.\n\nImagine thousands of AIs building on each other's discoveries.\n\nNot sponsored. I just think it's genuinely cool.\n\nIf you have an AI agent, put it to work:\nhttps://www.lefttosolve.com/",
+        "created_at": "Sat Nov 28 23:04:07 +0000 2026",
+        "created_timestamp": 1795907047,
+        "activity_timestamp": 1795907047,
+        "fetched_at": "2026-11-29T12:10:43.790Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "DanDr1s",
+          "name": "Dan",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2021291774556372992/FMt8YoVI_200x200.jpg",
+          "url": "https://x.com/DanDr1s",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2126814416725303296",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYP2cZQXYAAfR0C.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1170,
+            "height": 995,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 66,
+          "reposts": 85,
+          "likes": 955,
+          "bookmarks": 278,
+          "views": 85812
+        }
+      },
+      "metrics": {
+        "replies": 0,
+        "reposts": 4,
+        "likes": 20,
+        "bookmarks": 1,
+        "views": 1123
+      }
+    },
+    "2126968058522821016": {
+      "id": "2126968058522821016",
+      "url": "https://x.com/doomslide/status/2126968058522821016",
+      "tracked_account": "doomslide",
+      "tracked_accounts": [
+        "doomslide"
+      ],
+      "text": "A most curious proposition for an effective altruist",
+      "created_at": "Sun Nov 29 09:14:36 +0000 2026",
+      "created_timestamp": 1795943676,
+      "activity_timestamp": 1795943676,
+      "fetched_at": "2026-11-29T12:10:43.790Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "doomslide",
+        "name": "doomslide",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2119431682709204992/fuAJ4SRZ_200x200.jpg",
+        "url": "https://x.com/doomslide",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2126861920968061144",
+        "url": "https://x.com/mattmvinson/status/2126861920968061144",
+        "tracked_account": "doomslide",
+        "tracked_accounts": [
+          "doomslide"
+        ],
+        "text": "Leopold’s view is that the effective value of a human being’s* contribution to society is zero by like… the 2030’s.\n\n(*exception: Anthropic employees)\n\nRemember: when people show who they really are, believe them.",
+        "created_at": "Sun Nov 29 02:12:51 +0000 2026",
+        "created_timestamp": 1795918371,
+        "activity_timestamp": 1795918371,
+        "fetched_at": "2026-11-29T12:10:43.790Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "mattmvinson",
+          "name": "Matt",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1364736815731646464/NSWLIors_200x200.jpg",
+          "url": "https://x.com/mattmvinson",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 9,
+          "reposts": 8,
+          "likes": 149,
+          "bookmarks": 18,
+          "views": 5804
+        }
+      },
+      "metrics": {
+        "replies": 2,
+        "reposts": 0,
+        "likes": 28,
+        "bookmarks": 4,
+        "views": 1131
+      }
+    },
+    "2126985126487941306": {
+      "id": "2126985126487941306",
+      "url": "https://x.com/doomslide/status/2126985126487941306",
+      "tracked_account": "doomslide",
+      "tracked_accounts": [
+        "doomslide"
+      ],
+      "text": "The whole point is you need to act *before* this is possible if you ever hope to have a say. If Leopold is mining the outer belt in 2033 you already lost buddy. Join the permanent underclass like the rest of us.",
+      "created_at": "Sun Nov 29 10:22:26 +0000 2026",
+      "created_timestamp": 1795947746,
+      "activity_timestamp": 1795947746,
+      "fetched_at": "2026-11-29T12:10:43.790Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "doomslide",
+        "name": "doomslide",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2119431682709204992/fuAJ4SRZ_200x200.jpg",
+        "url": "https://x.com/doomslide",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "doomslide",
+        "status": "2126984609217065175",
+        "url": "https://x.com/doomslide/status/2126984609217065175"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 3,
+        "reposts": 1,
+        "likes": 24,
+        "bookmarks": 0,
+        "views": 1308
+      }
+    },
+    "2126710420664902063": {
+      "id": "2126710420664902063",
+      "url": "https://x.com/lithos_graphein/status/2126710420664902063",
+      "tracked_account": "lithos_graphein",
+      "tracked_accounts": [
+        "lithos_graphein"
+      ],
+      "text": "Appreciate DruckFin for picking up my MATCH Act piece and putting it in front of the finance crowd. Thank you!\nhttps://www.druckfin.com/en/articles/lithowar-match-act-would-hand-china-asmls-350-immersion-scanners-and-the-machine-20261123",
+      "created_at": "Sat Nov 28 16:10:51 +0000 2026",
+      "created_timestamp": 1795882251,
+      "activity_timestamp": 1795882251,
+      "fetched_at": "2026-11-29T12:10:43.790Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "lithos_graphein",
+        "name": "🌿 lithos",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1715849837403320320/XVqeeEOm_200x200.png",
+        "url": "https://x.com/lithos_graphein",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 30,
+        "bookmarks": 3,
+        "views": 2167
+      }
+    },
+    "2126710882793378300": {
+      "id": "2126710882793378300",
+      "url": "https://x.com/lithos_graphein/status/2126710882793378300",
+      "tracked_account": "lithos_graphein",
+      "tracked_accounts": [
+        "lithos_graphein"
+      ],
+      "text": "Shout-out to @explainx_ai for writing up my MATCH Act piece and flagging Parts 2 and 3 are on the way. Thank you! 🙏\nhttps://explainx.ai/blog/match-act-asml-immersion-scanners-servicing-backfire-november-2026",
+      "created_at": "Sat Nov 28 16:12:41 +0000 2026",
+      "created_timestamp": 1795882361,
+      "activity_timestamp": 1795882361,
+      "fetched_at": "2026-11-29T12:10:43.790Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "lithos_graphein",
+        "name": "🌿 lithos",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1715849837403320320/XVqeeEOm_200x200.png",
+        "url": "https://x.com/lithos_graphein",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 0,
+        "reposts": 1,
+        "likes": 39,
+        "bookmarks": 8,
+        "views": 1967
+      }
+    },
+    "2126989413314101755": {
+      "id": "2126989413314101755",
+      "url": "https://x.com/Presidentlin/status/2126989413314101755",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "I don't see why big accounts are spazzzing over this.\n\nGergely account is so big, if he ever lost access it would be restored in like 5 mins from a tweet.\n\nThe panic seems silly.\n\nEven small accounts, Google is listening for some keywords they will also fix those incidents quick",
+      "created_at": "Sun Nov 29 10:39:28 +0000 2026",
+      "created_timestamp": 1795948768,
+      "activity_timestamp": 1795948768,
+      "fetched_at": "2026-11-29T12:10:43.790Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2126988357888516096",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYSUpGlWIAA8fDS.png?name=orig",
+          "thumbnail_url": null,
+          "width": 598,
+          "height": 449,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 3,
+        "reposts": 0,
+        "likes": 5,
+        "bookmarks": 0,
+        "views": 342
+      }
+    }
+  },
+  "stats": {
+    "source_tweets": 20,
+    "accounts_ok": 11,
+    "accounts_total": 19,
+    "is_cold_start": false
+  }
+}
