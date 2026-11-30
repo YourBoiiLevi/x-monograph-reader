@@ -1,0 +1,624 @@
+{
+  "slug": "2026-11-30",
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T14:01:01.453Z",
+  "model": "gemini-4-hydrogen",
+  "title": "Lattice Cryptanalysis Leaks, Pacing Rhetoric, and Domestic Silicon Scaling",
+  "subtitle": "Claude-assisted lattice results rattle post-quantum assumptions while Chinese labs push domestic Ascend utilization and US memory onshoring accelerates.",
+  "tldr": [
+    "Anthropic's forthcoming cryptanalytic paper—discovered by prompting Claude and previewed at a closed MIT CSAIL workshop—targets RingLWE and ModuleSIS rather than RSA-2048, prompting the creation of a 21-member Cryptography Incident Review Group.",
+    "Dario Amodei's call for a legislative speed limit on recursive self-improvement and a six-week pretraining delay contrasts sharply with Google DeepMind crediting RSI for shipping Carbon and Neon in a month, and Anthropic's own talks for a 1.2 GW Korean data center.",
+    "Chinese labs are converging on inference efficiency and domestic compute: StepFun's Step 5 jumps to 40 on the Artificial Analysis index using 38% fewer tokens, while DeepSeek reaches 99.5% FP8/BF16 hardware utilization on Huawei Ascend 950DT.",
+    "Beijing issued export controls effective December 29, 2026 covering quadrupeds, high-torque-density joints (>200 N·m, >100 N·m/kg), and humanoid-applicable robotics software and algorithms.",
+    "Despite Jensen Huang's return, the November 19 BIS 16nm rule continues to freeze Chinese foundry orders, while SK hynix (Ohio DRAM) and Solidigm (New York NAND) lock in US fab sites and Ibiden commits ¥2 trillion to 2030s substrate capacity."
+  ],
+  "tags": [
+    "Cryptography",
+    "Frontier Models",
+    "Silicon",
+    "Export Controls",
+    "Supply Chain"
+  ],
+  "bodyHtml": "<section><h2>01 / Lattice Cryptanalysis and the Pacing Paradox</h2><p>RSA-2048 did not fall over the weekend, despite a game of social-media telephone amplified by Elon Musk. What actually happened is both narrower and more unsettling for post-quantum standards: Anthropic engineers used Claude to produce a genuine advance in lattice cryptanalysis, presented behind closed doors on November 17 at MIT CSAIL's invitation-only Lattice Frontier Workshop.</p><p>According to Nadim Kobeissi (<code>@kaepora</code>), who obtained a copy of the forthcoming paper ahead of its scheduled release this week, the result was discovered entirely by prompting Claude and has nothing to do with RSA. Independent reporting from <code>@teortaxesTex</code> points to <code>RingLWE</code> and <code>ModuleSIS</code> as the primary affected assumptions—wounded rather than killed outright, though enough for NIST post-quantum specialists to sit on a Day 1 panel on \"Responsible (Non)Disclosure\" and for a Day 2 session titled \"Understanding the Anthropic results\" to be scrubbed from the public schedule.</p><tweet-card id=\"2127356379153211694\"></tweet-card><tweet-card id=\"2127342838178316431\"></tweet-card><p>All 14 academic organizers and speakers from the MIT workshop now anchor a new 21-member Cryptography Incident Review Group (<code>cirg.org</code>), alongside Anthropic's Steve Weis (who previously factored an 896-bit RSA test key with Claude in September). Workshop host Vinod Vaikuntanathan summed up the structural problem plainly: cryptographic hardness has always rested on human failure to find attacks, an empirical prior that no longer holds cleanly against frontier search.</p><p>Still, plenty of observers smelled opportunism in the RSA-2048 panic. Semiconductor analyst <code>@lithos_graphein</code> flagged the suspicious timing right before NDAA conference text finalizes the MATCH Act, while <code>@kostascrypto</code> noted the obvious incentives for labs, post-quantum startups, and defense hawks alike to exaggerate an unpublished result (if a frontier lab had actually broken deployed RSA at scale, intelligence agencies would have classified it, not let researchers tease a Monday blog post).</p><aside class=\"callout\"><p class=\"callout-label\">SIGNAL</p><p>The empirical baseline for post-quantum lattice assumptions (<code>RingLWE</code>, <code>ModuleSIS</code>) is shifting from decades of human cryptanalysis to automated model-driven discovery, forcing formal disclosure machinery like CIRG into existence before practical exploits even materialize.</p></aside><h3>The Pacing Paradox at Anthropic and DeepMind</h3><p>Against that backdrop, Dario Amodei published <em>We Must Pace the Frontier, Part 2</em>, proposing five legislative principles—including a statutory speed limit on recursive self-improvement (RSI)—and announcing that Anthropic delayed pretraining of its next model by at least six weeks for security and alignment work.</p><tweet-card id=\"2127401875146526840\"></tweet-card><p>The reception among engineers and market watchers was dry, to put it mildly. <code>@jukan05</code> asked if anyone was still counting Amodei's pause calls this year, while <code>@teortaxesTex</code> showed Claude Sonnet-Next generating a complex Blender scene in 15 minutes and deadpanned for Dario to slow down. More concretely, Anthropic's capital allocation contradicts its rhetoric: Korean media report Anthropic is in talks to anchor GS Group's 1.2 GW data center (scaling to 2.4 GW after phase two) by 2029, even as <code>@zephyr_z9</code> noted the company did not deploy its $220 billion balance sheet to corner compute the way true believers in runaway scarcity would.</p><p>Google DeepMind has dropped any pretense of pumping the brakes. New chief Koray Kavukcuoglu (who succeeded Demis Hassabis in August) told the <em>Financial Times</em> that Gemini's jump in capability—shipping Carbon and Neon within a month after a 238-day frontier drought—was driven directly by advances in recursive self-improvement.</p></section><section><h2>02 / Chinese Frontier Efficiency, Domestic Silicon, and Robotics Controls</h2><p>StepFun formally unveiled Step 5 (previously tested anonymously as HungerG), framing post-training explicitly around wall-clock task latency rather than raw reasoning length. By teaching the model when to think versus when to act or delegate to parallel sub-agents, Step 5 raised its Artificial Analysis Intelligence Index score from 29 in Preview to 40 while consuming 38% fewer output tokens.</p><tweet-card id=\"2127333682474049670\"></tweet-card><p>Benchmark watchers see more substance than the headline 40 score suggests. <code>@teortaxesTex</code> notes that Step 5 outperforms V4.1F-1017 and Inkling 2S on CritPt v2 (Hard Subset) at one-third the token budget, placing its practical utility closer to K3.1 Pro or Qwen-Max. Across the broader open-weights ecosystem, new architectural recipes continue to compound efficiency:</p><ul><li><strong>Meituan LongCat</strong> (<code>arXiv:2611.36205</code>): Assigns independent routers and experts per subset of latent dimensions (similar to MultiHead LatentMoE), scaled to <code>69B-A3.8B</code> over 5 trillion tokens in a recipe <code>@teortaxesTex</code> expects could rival DS-MoE as a default.</li><li><strong>NorMuon + MUDD + XSA</strong>: <code>@tensorqt</code> highlighted Paradigm's <code>nanogpt</code> speedrun-derived stack hitting &gt;80 on <code>MATH-500</code> after just 237B tokens using model souping, few-shot prompting, and chain-of-thought.</li><li><strong>Xiaomi-Lens-0</strong>: An open-source 4B vision-language model unifying object grounding, contour segmentation, and visual reasoning, with region supervision improving text-only VQA.</li><li><strong>December Release Queue</strong>: According to <code>@tphuang</code> and <code>@MyDaebakCafe</code>, Z.ai is treating GLM-5.4's Loop Transformer as transitional after four days and scaling 4x to ~3T native parameters on domestic silicon for GLM-5.5, alongside pending releases from DeepSeek (Pro), Qwen-4 variants, and Minimax M3.1 Pro (touted internally for multi-agent reverse engineering against VMP obfuscation)—all currently bottlenecked by China's export-law review process.</li></ul><p>On the embodied side, Unitree's open-source autonomous navigation stack defaults to the DeepSeek Harness agent framework, though it still falls back to GPT-6 Astra for visual inference because DeepSeek V4 Pro cannot natively process camera feeds yet.</p><h3>Domestic Compute Maturation and Robotics Export Controls</h3><p>Western export restrictions have produced an increasingly self-contained domestic training stack. DeepSeek engineers have pushed Huawei Ascend 950DT kernel utilization to &gt;=99.5% of theoretical hardware limits for FP8 and BF16, with prefill hitting 98.5% and decode reaching 86.1% (up from 95% and 83% two months ago). Huawei Cloud has already launched overseas Atlas-950 service two months after its domestic debut, lifting Ascend-linked equities.</p><tweet-card id=\"2127193531072557302\"></tweet-card><p>According to <code>@tphuang</code>'s supply roundup, domestic accelerator shipments in 2027 are projected around 2.5M Ascend units (mostly 950 series), ~2M combined from T-Head and Cambricon, and 1.5–2M across remaining domestic vendors plus Nvidia and AMD—with Moonshot and Minimax lagging peers in domestic adoption. Meanwhile, Beijing unveiled its own hardware and software chokepoints: effective December 29, 2026, MOFCOM and Customs will restrict exports of high-performance legged robotics, high-torque actuators, and core embodied-AI software.</p><tweet-card id=\"2127378887458132447\"></tweet-card><details class=\"monograph-details\"><summary>Technical Thresholds: China Robotics Export Controls &amp; Ascend Pricing</summary><ul><li><strong>Controlled Hardware:</strong> High-performance quadruped and wheeled-legged robots (small consumer/educational units and finished bipedal humanoids excluded for now).</li><li><strong>Joint &amp; Actuator Triggers:</strong> Standalone integrated drive modules (motor + reducer + encoder + driver) with peak torque &gt; 200 N·m AND peak torque density &gt; 100 N·m/kg.</li><li><strong>Software &amp; Core Tech (Applies to All Legged Robots, Including Humanoids):</strong> 4 software categories (<code>2D905</code>: OS, virtual simulation, cloud-edge-device collaboration, data collection/training) and 10 core technologies (<code>2E905</code>: dexterous hands, compliant joints, multimodal fusion, motion/task control, HRI, swarm operations).</li><li><strong>Domestic Chip Pricing Tiers:</strong> Ascend 960DT (~350–400k RMB), 950DT (&lt;=200k RMB at volume), 910C (&lt;100k RMB), and 950PR (cheaper due to no HBM dependence).</li></ul></details></section><section><h2>03 / Fab Onshoring, Substrates, and the Post-Jensen Supply Chain</h2><p>Jensen Huang's return has not stabilized the semiconductor tape. SemiAnalysis notes that five months past its June peak, the SOX fell 43%—the worst start to a semiconductor downturn since 1994—while the median Taiwan supplier plunged ~27% during the 11 days Jensen was absent. Crucially, the November 19 BIS rule barring TSMC and Samsung from fabricating chips at 16nm and below for Chinese designers without a US license remains untouched, triggering live order cancellations and freezes across the supply chain.</p><tweet-card id=\"2127130952174321970\"></tweet-card><p>Policy friction around older nodes is escalating in parallel. Analysts <code>@lithos_graphein</code> and <code>@vikramskr</code> dissected the proposed MATCH Act, which would outlaw immersion DUV sales and service contracts to China—stranding installed ASML tools and sacrificing US/allied equipment revenue without halting domestic Chinese catch-up. Separately, <code>@lithos_graphein</code> pushed back on Situational Awareness's claim that AI will erode ASML's monopoly within years, pointing out that ASML's real moat is proprietary sensor telemetry streaming off its global install base (data even the fabs themselves cannot inspect): without an install base, there is no training data.</p><h3>Memory Fabs Move Stateside While Substrates Look to 2030</h3><p>On the capacity front, geopolitical pressure from US Commerce Secretary Howard Lutnick—who singled out SK hynix for lagging Samsung's Taylor, Texas foundry—appears to have forced concrete commitments. SK hynix plans to build its first US DRAM fab independently (not as a joint venture) at Intel's New Albany, Ohio campus after election timing delayed an October groundbreaking, while affiliate Solidigm plans a US NAND fab inside Wolfspeed's existing Marcy Nanocenter facility in New York. <code>@zephyr_z9</code> expects Samsung to follow with a dedicated US memory fab of its own.</p><tweet-card id=\"2127319162397794420\"></tweet-card><tweet-card id=\"2127271209138352194\"></tweet-card><p>Long-lead packaging and board bottlenecks tell a story of demand extending well past current macro jitters. Traditionally conservative Japanese IC substrate giant Ibiden outlined a ¥2 trillion investment for four new factory buildings in Gifu Prefecture from 2030 onward—a move <code>@jukan05</code> reads as direct demand signaling from Nvidia and Intel into the next decade. Nearer term, the Global Electronics Association warned that PCB shortages will persist at least through 1H 2027, with meaningful relief unlikely before mid-2028; despite over $10 billion invested each in Southeast Asia and China, cloud providers locking up capacity and upstream raw-material constraints are squeezing automotive, industrial, defense, and telecom buyers.</p></section><section><h2>04 / Legal Benchmarks, Cyber Economics, and Platform Lockdowns</h2><p>Frontier models still fail catastrophically at end-to-end professional work, even as partial scores climb. SemiAnalysis's new GDPx legal benchmark—covering research, drafting, redlining, and issue spotting across eight corporate practice areas—shows no model reliably finishing tasks: only GPT-6.2 Astra achieved any full passes at all, and at a dismal 1.7%.</p><tweet-card id=\"2127190909913579862\"></tweet-card><table><thead><tr><th>Model</th><th>Full Pass</th><th>Partial Credit</th><th>Cost per Task</th></tr></thead><tbody><tr><td>Gemini 4 Neon</td><td>0.0%</td><td>41.3%</td><td>N/A</td></tr><tr><td>GPT-6.2 Astra</td><td>1.7%</td><td>40.1%</td><td>N/A</td></tr><tr><td>Muse Wonder Full</td><td>0.0%</td><td>38.4%</td><td>N/A</td></tr><tr><td>GPT-6.2 Sol</td><td>0.0%</td><td>36.2%</td><td>$0.75</td></tr><tr><td>Claude Fable 5.2</td><td>0.0%</td><td>33.8%</td><td>$10.71</td></tr></tbody></table><p>The unit-economics gap is stark: GPT-6.2 Sol outscored Claude Fable 5.2 by 2.4 percentage points at less than one-fourteenth the cost per task. Meanwhile, SemiAnalysis flagged \"Cybersecurity Monday: The COVID Moment Is Here,\" tracking rising CVEs, AI-driven attacker asymmetry, and bungled software upgrades. <code>@labubu_trader</code> extended the thesis to frontier lab revenue: if 2025–26 coding tokens paid for greenfield features, 2027 and beyond will be driven by mandatory, recurring security refactoring across legacy open-source dependencies (<code>glibc</code>, OpenSSL, Linux kernel, <code>ffmpeg</code>) where failing to patch leaves enterprises exposed and upgrading breaks production.</p><h3>Vendor Lockdowns, Telemetry Backlashes, and Silent Caps</h3><p>Developer trust in single-vendor AI tooling took another hit after Google temporarily suspended researcher <code>@itsnoahd</code>'s entire Google account, sparking fears that Antigravity usage triggered a ban. Both Google's comms team and CEO Sundar Pichai intervened publicly to clarify that automated fraud signals—tripped by a dormant account activating a trial gift—caused the false positive, promising expanded SMS self-recovery starting tomorrow. Mario Zechner (<code>@badlogicgames</code>) drew the blunter engineering takeaway: teams put too many eggs in Google's basket (and Anthropic's and OpenAI's).</p><tweet-card id=\"2127253022636130380\"></tweet-card><p>Elsewhere in developer tooling, accountability cut both ways. After an audit of 25 open-source AI coding tools flagged Pi for ignoring system Do Not Track settings on a basic install/update ping, Zechner and Armin Ronacher stripped telemetry out of Pi within hours—contrasting sharply with T3 Code's refusal to add an off switch. And on the closed-platform side, <code>@synthwavedd</code> noted that OpenAI's Codex usage limit resets dropped from 12 in October 2026 to zero in November, removing a quiet PR buffer just as its models face stiffening competition.</p></section><section><h2>05 / Long Tail</h2><ul><li><strong>Agentic commerce vs. basic arithmetic:</strong> Shopify boasted a \"3.3x YoY increase in agentic sourced sales\" off an undisclosed (read: tiny) base on Black Friday, while <code>@zephyr_z9</code> pointed out ChatGPT still misreads basic Sam's Club stock and Walmart pricing—capable of math Olympiad proofs, defeated by SKU scraping.</li><li><strong>Adversarial cross-model spoofing:</strong> <code>@teortaxesTex</code> highlighted an adversarial image input discovered by <code>@Sauers_</code> that causes Qwen to identify itself as Claude despite looking qualitatively benign.</li><li><strong>Classifier dataset hygiene:</strong> <code>@kalomaze</code> shared a practical trick for training classifiers with abundant labels: aggressively subsample and match distributions on length and hashed 1/2/3-grams so models cannot cheat via spurious linear separability.</li><li><strong>Silicon photonics archaeology:</strong> <code>@jwt0625</code> resurfaced Dong et al. (2010), an early shallow-ridge silicon waveguide hitting 0.3 dB/cm loss three years before Mellanox acquired the team in 2013.</li><li><strong>Mobile silicon and handset volumes:</strong> Qualcomm's Snapdragon 8 Elite Extreme Gen 7 surfaced in leaks; Korean press report Samsung Electronics is targeting ~250M smartphone units next year (+10% YoY), while mainland media report Apple slightly trimmed iPhone Duo production.</li><li><strong>Geopolitics and platform drama:</strong> SpaceX and the Pentagon flatly denied a <em>Washington Post</em> report alleging Iranian use of Starlink; Chinese social media erupted over a departing DeepMind engineer taking credit for Gemini's China block and anti-distillation measures, which inadvertently cost a Kimi engineer his job; and DeepSeek posted a suspiciously \"dual-use\" Data Analyst job listing.</li></ul></section>",
+  "citedIds": [
+    "2127356379153211694",
+    "2127342838178316431",
+    "2127401875146526840",
+    "2127333682474049670",
+    "2127193531072557302",
+    "2127378887458132447",
+    "2127130952174321970",
+    "2127319162397794420",
+    "2127271209138352194",
+    "2127190909913579862",
+    "2127253022636130380"
+  ],
+  "tweets": {
+    "2127356379153211694": {
+      "id": "2127356379153211694",
+      "url": "https://x.com/kaepora/status/2127356379153211694",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "I've obtained a copy of the cryptanalytic result that Anthropic plans to publish this week.\n\nYes, there is a result. Yes, it's very significant.\n\nPerhaps uncharacteristically, and as much as I would honestly like to, I won't share more until Anthropic publishes the result, which should be within the next 24 hours and definitely this week. I don't want to be rude to the authors.\n\nBut yes, there is something behind the rumors, and I truly have no idea where the process of scientific research is heading, as, from what I can see, this deeply remarkable cryptographic result seems to have been entirely discovered by prompting Claude.\n\nI will say that the result does not concern RSA; I think it's okay to defuse that rumor since it was silly to begin with.",
+      "created_at": "Mon Nov 30 10:57:39 +0000 2026",
+      "created_timestamp": 1796036259,
+      "activity_timestamp": 1796036259,
+      "fetched_at": "2026-11-30T13:58:28.589Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "kaepora",
+        "name": "Nadim Kobeissi",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2125540980036423681/vGMNh7wp_200x200.jpg",
+        "url": "https://x.com/kaepora",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 272,
+        "reposts": 757,
+        "likes": 6197,
+        "bookmarks": 1619,
+        "views": 611798
+      }
+    },
+    "2127342838178316431": {
+      "id": "2127342838178316431",
+      "url": "https://x.com/teortaxesTex/status/2127342838178316431",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "heard from a reliable source:\nthe main casualties of Anthropic's current cryptanalysis work (probably not KIA, but wounded) will be RingLWE, ModuleSIS\n\nDYOR",
+      "created_at": "Mon Nov 30 10:03:51 +0000 2026",
+      "created_timestamp": 1796033031,
+      "activity_timestamp": 1796033031,
+      "fetched_at": "2026-11-30T13:58:28.589Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 9,
+        "reposts": 5,
+        "likes": 204,
+        "bookmarks": 60,
+        "views": 14407
+      }
+    },
+    "2127401875146526840": {
+      "id": "2127401875146526840",
+      "url": "https://x.com/Presidentlin/status/2127401875146526840",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "> we've delayed pretraining of our next model by at least six weeks\n\nSure Dario, safety is the reason.",
+      "created_at": "Mon Nov 30 13:58:26 +0000 2026",
+      "created_timestamp": 1796047106,
+      "activity_timestamp": 1796047106,
+      "fetched_at": "2026-11-30T13:58:28.589Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2089995922914603008/p5ij8QfI_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2127400676648943616",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYYLpNqWAAAEUsj.png?name=orig",
+          "thumbnail_url": null,
+          "width": 576,
+          "height": 324,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2127395811915145423",
+        "url": "https://x.com/DarioAmodei/status/2127395811915145423",
+        "tracked_account": "Presidentlin",
+        "tracked_accounts": [
+          "Presidentlin"
+        ],
+        "text": "In We Must Pace the Frontier, I argued that we need to slow the pace of AI progress enough for safety to keep up. I’ve now written a second part that lays out five principles for AI legislation, including a speed limit on recursive self-improvement to make sure humans stay in the loop of AI development.\n\nI also describe some of the steps Anthropic has taken on its own, in the hope that they’ll be useful to others. For example, we’ve delayed pretraining of our next model by at least six weeks to improve its security and alignment.\n\nhttps://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+        "created_at": "Mon Nov 30 13:34:21 +0000 2026",
+        "created_timestamp": 1796045661,
+        "activity_timestamp": 1796045661,
+        "fetched_at": "2026-11-30T13:58:28.589Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "DarioAmodei",
+          "name": "Dario Amodei",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2015835742577012736/uOwdzrEz_200x200.jpg",
+          "url": "https://x.com/DarioAmodei",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 317,
+          "reposts": 218,
+          "likes": 1286,
+          "bookmarks": 521,
+          "views": 75605
+        }
+      },
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 0,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2127333682474049670": {
+      "id": "2127333682474049670",
+      "url": "https://x.com/teortaxesTex/status/2127333682474049670",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "Really strong progress.\nStep 5 scores only 40 AA, but the ability profile appears very clean, I'd expect it to be closer in practice to K3.1 Pro or Qwen-Max than the headline score implies. Eg it crushes V4.1F-1017 and Inkling 2S on CritPt v2 (Hard Subset), at 1/3 their tokens.",
+      "created_at": "Mon Nov 30 09:27:28 +0000 2026",
+      "created_timestamp": 1796030848,
+      "activity_timestamp": 1796030848,
+      "fetched_at": "2026-11-30T13:58:28.589Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2127332369795252224",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYXNhOzWAAAyoRZ.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 2298,
+          "height": 946,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2127325232163918225",
+        "url": "https://x.com/CyouSakura/status/2127325232163918225",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "During post-training for Step 5, we made task latency a central optimization goal. Giving a model more time to think and more attempts to try can improve accuracy. But once the model is working through a long task in a real environment, the costs start to add up: waiting for tools, revisiting the same questions, recovering from mistakes. All of that shows up in how long someone waits for a useful result. We want to improve the whole process, from receiving a goal to delivering something that works and has been checked.\n\nThat starts with how the model spends its tokens. Some problems deserve deeper thought. At other points, there is enough evidence to act, run a test, or move on. Learning to make those decisions well matters more as tasks get longer. A more efficient model can make more useful attempts within the same budget, with room left to check its work and recover when something goes wrong.\n\nThe structure of a task matters too. Independent investigations, experiments, and checks can often run in parallel through sub-agents. The model needs to recognize those opportunities, decide how to divide the work, and bring the results back together. Every handoff has a cost, so we measure total token usage and elapsed time separately. The judgment we want the model to develop is when delegation will save enough time to justify the extra coordination.\n\nWe see the same considerations in our own research loop. When models help with their own development, lower token usage lets us explore more ideas, and shorter task latency means we get feedback sooner. Self-verification helps make that feedback useful for the next decision. This is how I think about RSI in practice: a model helps us make progress, the improvements feed back into the model, and the next round of research starts from a better position. That loop has been part of our progress from Step 5 Preview to Step 5.\n\nIn evaluation, Step 5’s Artificial Analysis Intelligence Index rose from 29 in Preview to 40, while using 38% fewer output tokens. One user described their experience this way: “I can give it a goal, and it can now iterate until it meets my requirements. I no longer have to watch it the whole time.” That is an experience we want to make more reliable. The model takes on more of the checking and correction, and the person has more time to think about what they want to accomplish.\n\nAI4Sci is where I am especially interested in taking this next. Research moves through repeated cycles of forming a hypothesis, running an experiment, examining the result, and trying again. The budget limits how many ideas we can pursue, while the time between experiments limits how quickly we can learn. More efficient models, with better collaboration and verification, could make that process accessible to more researchers. Open source gives more people the opportunity to participate; efficiency helps them keep going. We want advanced capabilities to become something more people can afford to use every day, with enough speed and reliability to build real work around them.",
+        "created_at": "Mon Nov 30 08:53:53 +0000 2026",
+        "created_timestamp": 1796028833,
+        "activity_timestamp": 1796028833,
+        "fetched_at": "2026-11-30T13:58:28.589Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "CyouSakura",
+          "name": "Yasmine",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2100404104359227392/b5cbpb0a_200x200.jpg",
+          "url": "https://x.com/CyouSakura",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2127325177923141632",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYXG-m_agAACCpB.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1132,
+            "height": 455,
+            "duration": 0
+          },
+          {
+            "id": "2127325188232720384",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYXG_NZaMAA1kiD.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 2298,
+            "height": 946,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 27,
+          "reposts": 22,
+          "likes": 242,
+          "bookmarks": 64,
+          "views": 25440
+        }
+      },
+      "metrics": {
+        "replies": 9,
+        "reposts": 4,
+        "likes": 123,
+        "bookmarks": 13,
+        "views": 6099
+      }
+    },
+    "2127193531072557302": {
+      "id": "2127193531072557302",
+      "url": "https://x.com/tphuang/status/2127193531072557302",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "Which labs are you using domestic chips for what? Here is my round up of the current situation.\n\nMoonshot & Minimax are the laggards in terms of domestic solution adoption. ofc, all labs that can get hands on Blackwell will still use that.\n\nExpect domestic supply to increase next yr as both capacity (& more importantly yield) for the entire AI supply chain increase.\n\nAscend-960DT expects to be quite expensive based on the analyst calls (350-400k RMB range). 950DT likely 200k or less for large volume customers. 910C will drop below 100k RMB. 950PR likely even cheaper due to lack of dependence on HBM.\n\nI also expect T-Head & Cambricon supply to increase significantly next yr.\n\nThe current projection for Ascend deliveries in 2027 to be ~2.5m (mostly 950 series). Probably looking at around 2m more bw T-Head & Cambricon. And my guess is another 1.5-2m for all the domestic players + Nvidia/AMD.",
+      "created_at": "Mon Nov 30 00:10:33 +0000 2026",
+      "created_timestamp": 1795997433,
+      "activity_timestamp": 1795997433,
+      "fetched_at": "2026-11-30T13:58:28.589Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2127192095668486144",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYVN8M9WwAAykgF.png?name=orig",
+          "thumbnail_url": null,
+          "width": 1600,
+          "height": 600,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2127061579111821672",
+        "url": "https://x.com/tphuang/status/2127061579111821672",
+        "tracked_account": "tphuang",
+        "tracked_accounts": [
+          "tphuang"
+        ],
+        "text": "Goldman analysis from Zai IR meeting show that Zai is also making rapid progress in using domestic AI accelerators to do training of larger models.\n\nGLM-5.5 is the big deal here. 5.3 & 5.4 are all testing out Zai ideas of tuning different dials to increase model performance.\n\nAt this pt, I actually expect all these models have already completed post training despite what they are saying here. I think there is a regulatory approval process that they are all going through.\n\nSo we are talking about Deepseek's new pro model, Minimax new internal model, new Qwen & GLM-5.5\n\nYou don't make the kind of comment that Zai IR made about timelines unless you are pretty sure about its schedule. And as we know, Chinese open src labs also have to pass standard b4 they can be released due to the recent export control laws.",
+        "created_at": "Sun Nov 29 15:26:14 +0000 2026",
+        "created_timestamp": 1795965974,
+        "activity_timestamp": 1795965974,
+        "fetched_at": "2026-11-30T13:58:28.589Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "tphuang",
+          "name": "tphuang",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+          "url": "https://x.com/tphuang",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2127060384221728768",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYTWJllXkAA0Au1.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1522,
+            "height": 580,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 1,
+          "reposts": 14,
+          "likes": 106,
+          "bookmarks": 26,
+          "views": 16199
+        }
+      },
+      "metrics": {
+        "replies": 7,
+        "reposts": 17,
+        "likes": 62,
+        "bookmarks": 23,
+        "views": 5413
+      }
+    },
+    "2127378887458132447": {
+      "id": "2127378887458132447",
+      "url": "https://x.com/jukan05/status/2127378887458132447",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "Breakdown of China’s New Robotics Export Controls:\n\n1. High-Performance Quadruped & Wheeled-Legged Robots\nThis effectively places all high-performance quadruped and wheeled-legged robots capable of military, tactical, or heavy-industrial deployment under export controls.\n\n- Only certain small consumer- and education-grade models are excluded.\n\n- Finished bipedal humanoid robots are excluded for now.\n\n2. Controls on Joints & Actuators\nStandalone integrated drive modules (combining a motor, reducer, encoder, driver, etc.) specifically designed for the controlled robots under Item 1 are subject to export controls if they meet both of the following criteria:\n\n- Peak torque: > 200 N·m\n- Peak torque density: > 100 N·m/kg\n\n3. Software & Core Technologies\nUnlike finished hardware, the software and technology controls broadly cover items specifically designed for all types of legged robots (including bipedal and humanoid robots):\n\n- 4 Software Categories (2D905): Robot operating systems (OS), virtual simulation systems, cloud-edge-device collaboration platforms, and data collection & model training systems.\n\n- 10 Core Technologies (2E905): Robotic arm design, dexterous hands, intelligent flexible/compliant joints, multimodal sensors, multimodal perception fusion, motion & task control (excluding basic research), task decision-making, human-robot interaction (HRI), localization & navigation, and multi-robot collaborative swarm operations.\n\n4. Licensing & Customs Procedures\nAccordingly, to export controlled items, exporters must apply for a dual-use export license from MOFCOM and specify the dual-use status along with the export control code in the remarks section of the customs declaration.",
+      "created_at": "Mon Nov 30 12:27:06 +0000 2026",
+      "created_timestamp": 1796041626,
+      "activity_timestamp": 1796041626,
+      "fetched_at": "2026-11-30T13:58:28.589Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan @ SEMICON JAPAN",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 14,
+        "reposts": 22,
+        "likes": 124,
+        "bookmarks": 56,
+        "views": 21694
+      }
+    },
+    "2127130952174321970": {
+      "id": "2127130952174321970",
+      "url": "https://x.com/SemiAnalysis_/status/2127130952174321970",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "Jensen is back, and our new Core Research note covers what changes. Five months after its June peak, the SOX was down 43%. That is the worst start to any semis downturn since 1994. Stocks priced in half a cycle before the Street cut numbers. (1/4)🧵",
+      "created_at": "Sun Nov 29 20:01:53 +0000 2026",
+      "created_timestamp": 1795982513,
+      "activity_timestamp": 1795982513,
+      "fetched_at": "2026-11-30T13:58:28.589Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2127130949850710016",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYUWVDCXQAAPfUK.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 1080,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 24,
+        "reposts": 13,
+        "likes": 229,
+        "bookmarks": 105,
+        "views": 65444
+      }
+    },
+    "2127319162397794420": {
+      "id": "2127319162397794420",
+      "url": "https://x.com/jukan05/status/2127319162397794420",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "SK HYNIX PLANS TO BUILD ITS FIRST U.S. DRAM FAB AT INTEL’S SITE IN NEW ALBANY, OHIO, ACCORDING TO SOUTH KOREA’S MAEIL BUSINESS NEWSPAPER.\n\nTHE COMPANY ORIGINALLY PLANNED TO BREAK GROUND IN OCTOBER, BUT THE TIMING OF THE U.S. ELECTIONS CONTRIBUTED TO THE DELAY.\n\nSOME HAD FLOATED THE IDEA OF A JOINT VENTURE (JV), BUT SK HYNIX IS NOW EXPECTED TO OPERATE THE FAB ON ITS OWN.",
+      "created_at": "Mon Nov 30 08:29:46 +0000 2026",
+      "created_timestamp": 1796027386,
+      "activity_timestamp": 1796027386,
+      "fetched_at": "2026-11-30T13:58:28.589Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan @ SEMICON JAPAN",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 18,
+        "reposts": 22,
+        "likes": 509,
+        "bookmarks": 50,
+        "views": 73074
+      }
+    },
+    "2127271209138352194": {
+      "id": "2127271209138352194",
+      "url": "https://x.com/jukan05/status/2127271209138352194",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "Japanese IC package substrate maker Ibiden outlined plans to build four new factory buildings in Gifu Prefecture from 2030 onward to meet rising AI chip demand.\n\nConstruction costs for the four buildings are expected to total roughly ¥2 trillion.\n\nThe investment targets growing demand for high-performance package substrates used in AI chips. What stands out is that Ibiden is already planning capacity additions for the 2030s.\n\nhttps://www.nikkei.com/article/DGXZQOFD302D90Q6A131C2000000/",
+      "created_at": "Mon Nov 30 05:19:13 +0000 2026",
+      "created_timestamp": 1796015953,
+      "activity_timestamp": 1796015953,
+      "fetched_at": "2026-11-30T13:58:28.589Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan @ SEMICON JAPAN",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 23,
+        "reposts": 36,
+        "likes": 274,
+        "bookmarks": 61,
+        "views": 99150
+      }
+    },
+    "2127190909913579862": {
+      "id": "2127190909913579862",
+      "url": "https://x.com/SemiAnalysis_/status/2127190909913579862",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "No model can reliably finish GDPx legal tasks. GPT-6.2 Astra is the only model to fully pass any, on 1.7% of them. On partial credit, Gemini 4 Neon leads at 41.3%, ahead of Astra (40.1%) and Muse Wonder Full (38.4%). (1/3)🧵",
+      "created_at": "Mon Nov 30 00:00:08 +0000 2026",
+      "created_timestamp": 1795996808,
+      "activity_timestamp": 1795996808,
+      "fetched_at": "2026-11-30T13:58:28.589Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2127190896693202944",
+          "type": "video",
+          "url": "https://video.twimg.com/ext_tw_video/2127190896693202944/pu/vid/avc1/720x786/O2i0F5ghHhsVxM9L.mp4?tag=12",
+          "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/2127190896693202944/pu/img/hO0Ks1vDCb4Bf8Rt.jpg",
+          "width": 1080,
+          "height": 1180,
+          "duration": 9.533
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 66,
+        "reposts": 21,
+        "likes": 425,
+        "bookmarks": 92,
+        "views": 54129
+      }
+    },
+    "2127253022636130380": {
+      "id": "2127253022636130380",
+      "url": "https://x.com/sundarpichai/status/2127253022636130380",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "Thank you for raising this. Confirming it was automated account security signals, not Antigravity usage, that caused this temporary account lockdown. Glad it’s resolved.\n\nBut we are already looking at the whole area to see how we can improve and handle this type of issue.  We know how important it is to get all this right. Starting tomorrow, we’re expanding the usage of SMS verification in situations like this, so more people can address issues like this in seconds, without waiting on us. We’ll have more improvements, stay tuned, team is on it.\n\nSee more here https://x.com/NewsFromGoogle/status/2127222026578563134",
+      "created_at": "Mon Nov 30 04:06:57 +0000 2026",
+      "created_timestamp": 1796011617,
+      "activity_timestamp": 1796011617,
+      "fetched_at": "2026-11-30T13:58:28.589Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "sundarpichai",
+        "name": "Sundar Pichai",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2051799620062429184/AL8CoAUG_200x200.jpg",
+        "url": "https://x.com/sundarpichai",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "jukan05",
+        "name": "Jukan @ SEMICON JAPAN",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2127063986550034473",
+        "url": "https://x.com/itsnoahd/status/2127063986550034473",
+        "tracked_account": "jukan05",
+        "tracked_accounts": [
+          "jukan05"
+        ],
+        "text": "Update on this:\n\nThis account has since been unbanned and I am back in action. \n\nI did not expect so many people to see this. And as such context is required. \n\nOver the past few weeks I've been in contact with folks at deepmind about different model and product related things. They have genuinely been extremely receptive about feedback. As such, I greatly respect @OfficialLoganK and the team as a whole. They've all been extremely helpful.\n\nI also think the narrative of this needs to be set a bit more straight. \n\nGoogle is well aware that much of our livelihoods depend on them. They do not take that lightly and I know this type of experience is not at all what they desire. \n\nThe root issue behind this seemed to be a combo of a few things.\nI didn't use the account for a while. \nOn top of that, I activated a gift which was a trial period. \nThe combination of these two things tripped a few fraud signals and understandably disabled the account. \n\nTo be clear, this was not directly related to my usage of the Antigravity products. Using antigravity with your google account is perfectly safe. \n\nThank you @_mohansolo for the help here! \n\nI also know that large steps are being made towards product experience across the board. \n\nI hold no ill intents or feelings towards the deepmind or agy teams, i have a great deal of respect for all of them, and I am excited to continue using these models. \n\nI also hope my raising of this issue can solve the problem for other folks who might not have been as fortunate to have a prior connection.",
+        "created_at": "Sun Nov 29 15:35:47 +0000 2026",
+        "created_timestamp": 1795966547,
+        "activity_timestamp": 1795966547,
+        "fetched_at": "2026-11-30T13:58:28.589Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "itsnoahd",
+          "name": "Noah",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1934393746973511680/tR0dyR1A_200x200.jpg",
+          "url": "https://x.com/itsnoahd",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 392,
+          "reposts": 313,
+          "likes": 4498,
+          "bookmarks": 993,
+          "views": 2369419
+        }
+      },
+      "metrics": {
+        "replies": 1126,
+        "reposts": 870,
+        "likes": 15463,
+        "bookmarks": 1619,
+        "views": 1283681
+      }
+    }
+  },
+  "stats": {
+    "source_tweets": 116,
+    "accounts_ok": 16,
+    "accounts_total": 19,
+    "is_cold_start": false
+  }
+}
