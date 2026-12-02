@@ -1,0 +1,591 @@
+{
+  "slug": "2026-12-01",
+  "date": "2026-12-01",
+  "generated_at": "2026-12-02T18:44:09.474Z",
+  "model": "gemini-4-hydrogen",
+  "title": "SRAM Decode Silicon, ASIC Roadmaps, and Capital Compression",
+  "subtitle": "Amazon and Nvidia-Cerebras pivot inference toward SRAM-native disaggregation as Broadcom custom silicon ramps, memory shortages stretch to 2028, and OpenAI meets tighter capital markets.",
+  "tldr": [
+    "AWS paired its 1.1T open-weight Ergo MoE with Trainium3 SR (4 GB on-die SRAM, 2,200 tok/s Turbo mode), while InferenceX benchmarks show Trainium3 PDS racks beating GB300 NVL72 by ~2x on perf/$.",
+    "Nvidia partnered with Cerebras on disaggregated agentic inference (to counter AMD Helios rather than Groq) and unveiled orbital Kyber Galaxy NVL72 systems with SpaceX for 2027 Starship deployment.",
+    "DeepSeek DeepInfer telemetry puts Huawei's Ascend 950DT at $17.6/hr/card versus Blackwell's $47.5/hr/card, leaving Nvidia roughly 2x ahead on revenue/capex at $37.5k vs. $50k estimates.",
+    "Broadcom targets Google TPU v10i Merope (16x reticle) and OpenAI's Jalapeno and Serrano ASICs as Micron warns of DRAM shortages through 2028 and Marvell moves to acquire Lumentum.",
+    "OpenAI struggles to close a $20B round at $1.25T amid Anthropic's $140B-$150B 2027 revenue forecasts, Google consolidates onto Neon, and Anthropic's Claude-assisted lattice papers leave deployed post-quantum crypto intact."
+  ],
+  "tags": [
+    "Inference Silicon",
+    "Custom ASICs",
+    "Frontier Labs",
+    "Supply Chain",
+    "Cryptography & Policy"
+  ],
+  "bodyHtml": "<section><h2>01 / Disaggregated Inference Goes SRAM-Native</h2><p>HBM bandwidth is no longer the only game in decode. At AWS re:Invent, Amazon unveiled <code>Trainium3 SR</code>, a decode-focused inference accelerator built entirely on SRAM—packing <code>4 GB</code> of on-die SRAM per chip (<code>32 GB</code> per sled) engineered to drop straight into existing <code>Trainium3</code> racks. As <code>@zephyr_z9</code> calculated, <code>4 GB</code> of SRAM implies nearly <code>700 mm2</code> of raw bitcell area per die, trading off-package capacity for raw internal bandwidth. Even before <code>SR</code> hits third-party suites, SemiAnalysis InferenceX benchmarks on <code>Trainium3 PDS NL32x2</code> dual-plane racks already show roughly <code>2x</code> better performance per dollar than Nvidia's <code>GB300 NVL72</code>, with the higher-radix single-plane <code>ALAB Gen2</code> switch and the <code>Trainium3 NL72x2 MAX</code> SKU still unbenchmarked.</p><tweet-card id=\"2127848241299415551\"></tweet-card><p>To give that silicon an immediate showcase, Jeff Bezos and Amazon dropped <code>Ergo</code> (<code>Amazon-FMR/Ergo</code>), an open-weight <code>1.1T</code>-parameter MoE (<code>55B</code> active per token) paired with a <code>DSpark</code> speculative decoding draft model. Both <code>@zephyr_z9</code> and <code>@eliebakouch</code> flag the architecture as a familiar DeepSeek-V3-style MoE with hybrid GQA and sliding-window attention (leaving engineers waiting on a full MAI-style technical report). Standard Bedrock pricing sits at <code>$1/M</code> input, <code>$3/M</code> output, and <code>$0.03/M</code> cache reads at <code>&gt;400 tok/s</code> on <code>Trainium3</code>, leaping to <code>2,200 tok/s</code> in Turbo mode on <code>Trainium3 SR</code>. AWS also announced on-premises deployments of Anthropic's Claude inside customer data centers on Trainium or Nvidia GPUs—though <code>@zephyr_z9</code> warned bulls not to overread <code>Ergo</code>, as Amazon's raw model capabilities still lag OpenAI and Anthropic by a wide margin.</p><tweet-card id=\"2127824650336178604\"></tweet-card><p>Nvidia answered from GTC by signing a multi-year collaboration with Cerebras on disaggregated agentic inference—a pairing <code>@zephyr_z9</code> immediately flagged as built for Attention-FFN Disaggregation (AFD). <code>@jukan05</code> initially speculated Nvidia tapped Cerebras because Groq was falling short, then issued a same-day correction pointing instead to competitive pressure from <code>AMD Helios</code>. At the kernel layer, <code>@PrimeIntellect</code> (<code>@xuanphinguyen</code>) open-sourced a fused load-balancing <code>Mega MoE</code> kernel co-designed with NVLink and InfiniBand that splits overloaded experts across spare GPUs, cutting communication memory up to <code>3.4x</code> while speeding up MoE layers by <code>1.2x–1.6x</code> on production <code>DeepSeek-V4</code> routing (and up to <code>6x</code> under heavy expert skew).</p><tweet-card id=\"2127704654545121465\"></tweet-card><h3>DeepSeek Telemetry: Blackwell vs. Ascend 950DT</h3><p>DeepSeek's <code>DeepInfer</code> update supplied the clearest production comparison yet between Nvidia <code>SM100</code> (<code>Blackwell</code>) and Huawei <code>Ascend 950DT</code> under heterogeneous disaggregated serving. Assuming <code>60%</code> utilization against AgentX workloads, SemiAnalysis rates DeepSeek's <code>SM100</code> setup highly competitive at <code>$47.5/hr/card</code> in revenue generation. Running <code>8</code> cards on prefill and a <code>64</code>-card rack on decode, DeepSeek extracts <code>$17.6/hr/card</code> from <code>Ascend 950DT</code>—trailing Blackwell by <code>3x</code> in prefill per card, <code>2.4x</code> in decode per card, <code>2.7x</code> in revenue per card, and <code>1.73x</code> in output speed (<code>@tphuang</code>).</p><tweet-card id=\"2127752857952620561\"></tweet-card><p>Once hardware cost enters the ratio, the advantage shrinks uncomfortably for export-control assumptions. Using street estimates of <code>$37,500</code> per <code>950DT</code> versus <code>$50,000</code> per Blackwell, <code>@zephyr_z9</code> puts Blackwell at roughly <code>2x</code> higher revenue per capex dollar rather than the <code>4x</code> gap many expected. <code>@tphuang</code> suspects DeepSeek pays Huawei a preferred <code>170k RMB</code> price while effectively helping Huawei sell stacks to domestic CSPs and Zai, and <code>@teortaxesTex</code> urged DeepSeek to push Huawei for denser <code>FP4</code> compute on the upcoming <code>960DT</code>. Meanwhile, Huawei Rotating Chairman Eric Xu stated that Huawei has overtaken Nvidia in Chinese market share, is shipping small volumes of inference-oriented <code>950PR</code> while testing <code>950DT</code> SuperNodes for year-end or early-2027 volume, and sees global AI supply and demand waiting until <code>2029</code> to balance (and longer in China) due to acute memory and optical module shortages.</p><table><thead><tr><th>Platform / Configuration</th><th>Disaggregation Niche</th><th>Reported Performance &amp; Economics</th><th>Key Constraint / Caveat</th></tr></thead><tbody><tr><td>AWS Trainium3 PDS (NL32x2)</td><td>Dual-plane rack inference</td><td>~2x perf/$ vs. Nvidia GB300 NVL72 (InferenceX)</td><td>Single-plane ALAB Gen2 &amp; MAX SKU untested</td></tr><tr><td>AWS Trainium3 SR</td><td>On-die SRAM decode (4 GB/chip)</td><td>2,200 tok/s Ergo Turbo (~700 mm2 bitcell est.)</td><td>32 GB/sled; slots into existing Trainium3 racks</td></tr><tr><td>Nvidia SM100 (Blackwell)</td><td>DeepInfer heterogeneous serving</td><td>$47.5/hr/card rev; 2.7x rev/card vs. 950DT</td><td>~2x rev/capex edge at $50k vs. $37.5k est.</td></tr><tr><td>Huawei Ascend 950DT</td><td>8 prefill + 64-card rack decode</td><td>$17.6/hr/card rev; 1.73x slower output speed</td><td>Domestic supply bottleneck; ~170k RMB est.</td></tr><tr><td>Nvidia + Cerebras</td><td>Attention-FFN Disaggregation (AFD)</td><td>Multi-year agentic inference collaboration</td><td>Read by analysts as counter to AMD Helios</td></tr></tbody></table><aside class=\"callout\"><p class=\"callout-label\">SIGNAL</p><p>Disaggregation has moved from paper diagrams into physical rack topology. Whether AWS is sliding 32 GB SRAM sleds into Trainium3 racks, Nvidia is enlisting Cerebras for AFD, or DeepSeek is pairing 8-card prefill with 64-card 950DT decode racks, decode economics are decoupling from monolithic HBM training silicon.</p></aside></section><section><h2>02 / Custom ASICs, Rack Math, and Bottlenecks From HBM to Orbit</h2><p>Broadcom's custom silicon backlog is swelling even as power and memory dictate where racks can actually land. Ahead of Broadcom's (<code>AVGO</code>) earnings print, analyst Jeff Pu (<code>@sssjeffpu</code>) outlined a multi-generation roadmap extending well past MediaTek's <code>TPU v9</code> win. Broadcom is expected to capture Google's <code>TPU v10i (Merope)</code>—a <code>16x reticle</code>, <code>16x N2P</code> compute die—while competing against MediaTek on <code>v10t (Quilfish)</code> (<code>9.5x reticle</code>) backed by earlier <code>448G SerDes</code> readiness (mid-2027 tape-out for 2H28 production). For OpenAI, Broadcom's co-developed <code>Jalapeno</code> ASIC targets <code>1Q27</code> volume production (<code>~1.5M</code> units in 2027; <code>~1.3 GW</code> in FY27 and <code>&gt;5 GW</code> in FY28), with follow-on <code>Serrano</code> addressing <code>Jalapeno</code>'s <code>MXFP4</code> precision limitation alongside node and HBM upgrades. Broadcom guides FY26 AI semiconductor revenue near <code>$58B</code> (<code>+186% YoY</code>), with secured supply roughly doubling to <code>$115B</code> in FY27 and <code>$230B</code> in FY28 (contingent, of course, on OpenAI's financing holding together).</p><tweet-card id=\"2127685335920611693\"></tweet-card><p>Sticker comparisons between custom ASICs and Nvidia racks also tripped up macro commentary. <code>@zephyr_z9</code> corrected a ZeroHedge reading of Bernstein's rack model: yes, a Google <code>TPU v7 Ironwood</code> pod costs <code>$2.7M</code> versus <code>$7.5M</code> for an Nvidia <code>Vera Rubin</code> rack while an all-in <code>1 GW</code> campus lands at <code>$39.0B</code> versus <code>$39.5B</code>, not because non-silicon costs drown out the chips, but because a Rubin rack draws roughly <code>3x</code> the power—meaning operators deploy <code>3x</code> as many Ironwood pods per gigawatt. Speaking at UBS (<code>@matthew_sigel</code>), Nvidia CFO Colette Kress confirmed Nvidia split quarterly supplier cost increases with customers on <code>Vera Rubin</code> (locking prices through Q4 and next year), declined to confirm a <code>70%</code> gross margin floor, placed hyperscaler cloud backlog above <code>$2.5T</code> (up from <code>~$2T</code>), maintained a <code>75%</code> growth outlook for next fiscal year, and noted stricter underwriting of neoclouds alongside a shift in export compliance from \"know your customer\" to \"know your data center.\"</p><tweet-card id=\"2127784471999234198\"></tweet-card><p>Export enforcement now directly shadows demand and supply. Kress declined to comment on an SEC probe while working through additional risk disclosures for a slightly delayed <code>10-Q</code>; the same morning, an NYT investigation (<code>@AnaSwanson</code>) alleged Nvidia ignored Chinese chip-smuggling warnings, while The Information (<code>@_pheebini</code>) reported multiyear GPU rental rates dropping up to <code>40%</code> as Chinese buyers cancel neocloud capacity (prompting <code>@xlr8harder</code> to urge Europe to buy the discounted compute rather than wait for 2028). On Capitol Hill, <code>@lithos_graphein</code> noted Jensen Huang made the same anti-restriction export argument litho toolmakers ran during the MATCH Act—after dining on taxpayer-funded P.F. Chang's during a closed-door House Foreign Affairs interview (and prompting leather-jacket jokes from <code>@Presidentlin</code>).</p><p>Physical bottlenecks are forcing vertical consolidation across memory, optics, fab materials, and grid permitting. Micron CEO Sanjay Mehrotra expects the memory shortage to run through <code>2028</code>—tighter in 2027 and 2028 than today—pushing FY27 capex above <code>$45B</code> (up from <code>~$13B</code> in 2025) backed by <code>26</code> multi-year take-or-pay agreements. Meanwhile, SK Hynix denied South Korean press reports that it plans to build its first US DRAM fab at Intel's New Albany, Ohio site. On the optical front, Marvell (<code>$MRVL</code>) moved to acquire Lumentum in an all-stock deal (a tidy vertical-integration play against the exact optical module shortage Huawei flagged hours earlier), while Fujifilm and Entegris both announced major capacity expansions in CMP consumables, NY CREATES patterned New York's first <code>High-NA EUV</code> wafer, and the US House passed a four-year-stalled permitting bill to accelerate power plants, transmission lines, and data centers.</p><p>SpaceX and Nvidia offered a considerably more exotic end-run around terrestrial power and water constraints: <code>Kyber Galaxy</code>, an orbital <code>NVL72</code> platform co-designed for SpaceX's <code>Starmind</code> satellites and scheduled for a first Starship launch in <code>2027</code>. The space edition cuts size and weight by <code>3x</code>, interconnects <code>72</code> GPUs and <code>36</code> CPUs without cables, adds radiation hardening with automatic soft-error recovery, and routes liquid cooling loops into double-sided radiative heat fins—a bold thermal bet assuming orbital launch cadence scales faster than US grid interconnect queues.</p><tweet-card id=\"2127873079305277699\"></tweet-card><details class=\"monograph-details\"><summary>Supply Chain &amp; Fab Telemetry: Marvell-Lumentum, CMP Plants, and Rental Discounts</summary><ul><li><strong>Marvell Q3 FY27 &amp; Lumentum:</strong> Marvell posted <code>$3.16B</code> revenue (<code>+52% YoY</code>; Data Center <code>$2.65B</code>, <code>+75% YoY</code>) with <code>58.4%</code> non-GAAP gross margin, guided Q4 to <code>$3.9B</code> (+/- <code>5%</code>), and unveiled an all-stock acquisition of Lumentum targeting <code>&gt;$35</code> combined FY31 non-GAAP EPS.</li><li><strong>Fab materials &amp; High-NA EUV:</strong> Fujifilm's new multi-story Hsinchu facility (gravity-feed top-to-bottom mixing, purification, and packaging) more than doubles Taiwan CMP slurry, cleaner, and developer capacity. Entegris is more than doubling CMP pad capacity in the US and Taiwan by slicing baked white/tan foam cylinders rather than legacy black textile rolls, while NY CREATES became the second US state facility to pattern a High-NA EUV wafer.</li><li><strong>Neocloud repricing &amp; DRAM siting:</strong> The Information noted GPU server sellers offering discounts and up to <code>40%</code> lower multiyear rental pricing post-export controls, while SK Hynix officially denied plans for a standalone DRAM fab at Intel's Ohio campus.</li></ul></details></section><section><h2>03 / Frontier Capital Crunch, Google Neon, and Tooling Consolidation</h2><p>Investor demand for OpenAI equity is cooling right as Anthropic's revenue projections pull ahead. The Financial Times reported OpenAI is struggling to close a <code>$20B</code> round at a <code>$1.25T</code> valuation after two months of pitching, even after cutting its ambitions—with SoftBank's Masayoshi Son strapped for cash and institutional buyers distracted by Anthropic's looming IPO (<code>@jukan05</code>, <code>@synthwavedd</code>). <code>@ns123abc</code> resurfaced his scoop from two weeks earlier, noting OpenAI originally sought <code>$30B+</code> at <code>$1.4T</code>, cut to <code>$15B–$20B</code> at <code>$1.25T</code>, settled for <code>$11B</code> while DeepSeek raised <code>$15B</code>, and had its CFO dismiss the raise as \"unplanned\" and \"opportunistic.\"</p><tweet-card id=\"2127631975569903791\"></tweet-card><p>Forward revenue math explains why allocators are demanding tighter pricing. <code>@zephyr_z9</code> compares OpenAI's pitch of <code>$105B</code> in 2027 revenue (up from <code>$35B</code> in 2026) against sell-side estimates putting Anthropic at <code>$140B–$150B</code> in 2027—leaving the pair at <code>$250B–$260B</code> combined versus <code>$85B–$90B</code> in 2026 (<code>3x</code> growth, which <code>@zephyr_z9</code> views as modest given infrastructure burn). Elsewhere, <code>@ns123abc</code> observed how routine a <code>$1B</code> ARR run rate has become, while <code>@teortaxesTex</code> mocked an OpenAI staffer arguing free users are \"the mission\" rather than a cost center—an ethos easier to pitch before a <code>$20B</code> equity round stalls.</p><p>Google spent the window consolidating inference capacity and expanding open science weights. On <code>AGY</code>, Google reset Gemini quotas while retiring <code>Gemini 3.8 Flash</code> and <code>Argon</code> to concentrate capacity around <code>Neon</code> (<code>@_mohansolo</code> via <code>@ns123abc</code>). <code>@OfficialLoganK</code> added \"yes and GPT to Neon,\" prompting <code>@ns123abc</code> to claim OpenAI had been humbled by Google, <code>@AndrewCurran_</code> to pull up <code>Gemini 4 Neon</code> predictions, and <code>@_chenglou</code> to joke about using Neon to audit Claude sabotage (only for Neon to blame his own prompting). On the bio front, Google DeepMind and Demis Hassabis released <code>CellGemma</code> (<code>google/cellgemma-e4b</code>) under an Apache license, built on <code>Gemma 4</code> to run virtual cellular drug screens and identify candidates sensitizing resistant tumors to <code>CAR-T</code> immunotherapy. On the enterprise distribution front, Nvidia CFO Colette Kress claimed <code>80%</code> of US enterprises use open models and described Nvidia's Hugging Face deal as a \"potential acquisition.\"</p><tweet-card id=\"2127850794989109276\"></tweet-card><p>Capabilities and coding harnesses continue to shift week by week. <code>@synthwavedd</code> posted side-by-side renders showing <code>Sonnet-Next</code> jumping dramatically ahead of <code>Opus 5.5</code> on 3D geometry and vision. In terminal tooling, <code>Cursor CLI</code> and <code>Grok Build</code> merged into a unified binary accepting <code>X Premium+</code>, <code>Cursor</code> subscriptions, or direct API keys (<code>@sudoingX</code>). <code>@badlogicgames</code> polled developers on sidebar agent session sprawl, spotted Claude reporting subagent token costs inline, poured one out for <code>claude dispatch</code>, and shared <code>piclaw</code> <code>v4.0.0</code> built on <code>pi-durable</code> <code>1.7.0</code>. Stepping back, George Hotz published a follow-up essay walking back his prior AI plateau thesis (<code>@AndrewCurran_</code>), while <code>@emollick</code> predicted pre-2026 research will soon be viewed as gently as pre-1990s science before modern statistical rigor.</p></section><section><h2>04 / Lattice Crypto, Regulatory Whiplash, and the Eval-Industrial Complex</h2><p>Anthropic's cryptography preprints did not break RSA, no matter how loudly social feeds insisted otherwise. Anthropic released four lattice cryptography papers (<code>github.com/anthropics/formal-math/tree/main/lattices</code>) produced with unreleased Claude models and shared in draft with external cryptographers and US officials (<code>cirg.org/statements/1/</code>). One paper gives an asymptotically faster quantum algorithm for structured lattice problems underlying <code>ML-KEM</code> and <code>ML-DSA</code>—but strictly at unpractically huge key sizes. At real-world parameters, existing methods remain vastly faster, and the other three papers raise confidence in unstructured lattices. <code>@ns123abc</code> (\"Nothing ever happens\") and <code>@___4o____</code> mocked traders and commentators claiming RSA was broken as textbook AI psychosis.</p><tweet-card id=\"2127597969054839107\"></tweet-card><p>Publishing lattice-attack research the same week as Dario Amodei's *We Must Pace the Frontier, Part 2* drew sharp pushback. Amodei proposed five legislative principles—including a speed limit on recursive self-improvement—and highlighted a six-week pretraining delay at Anthropic. <code>@vikhyatk</code> and <code>@SemiAnalysis_</code> skewered the contradiction of developing cyber weapons, autonomous wet labs, and crypto-breaking proofs while campaigning to restrict open-source models.</p><tweet-card id=\"2127575620771291557\"></tweet-card><p>Cyber practitioners offered a more coherent defensive thesis. On the SemiAnalysis podcast, Evan Cloutier, Sam, and Jordan Nanos dissected a <code>$12,000</code> AI swarm attack on Hugging Face, canary prompts exposing providers faking zero data retention, and a forecast of <code>$50B+</code> in AI cyber defense ARR in 2027. <code>@xeophon</code> endorsed <code>@sebkrier</code>'s essay comparing AI cyber tools to <code>Firesheep</code> (2010): just as banning a coffee-shop HTTP hijacking extension would have subsidized insecure plaintext defaults instead of forcing universal HTTPS and HSTS, throttling AI diffusion protects legacy cyber debt rather than forcing architectural fixes. Meanwhile, <code>@doomslide</code> and <code>@jd_pressman</code> mocked CAIS's \"Sentience Engineering\" paper (neutralizing sentience properties to preempt AI legal rights) alongside Daniela Amodei's remark that doctors will gladly surrender diagnostics to AI in order to focus on empathy.</p><p>In evaluation engineering, the measurement crisis came under direct scrutiny. Benchmark auditor Florian Brand (<code>@xeophon</code>) joined <code>@HamelHusain</code> and <code>@BEBischof</code> to unpack flaws in <code>AutomationBench</code> and <code>OfficeQA Pro V2</code>, missing error bars, and the moral hazard of commercial benchmark labs selling training data. On pretraining hygiene, <code>@kalomaze</code> found <code>dclm-dedup</code> still retains substantial exact duplicates once capitalization, whitespace, and punctuation are normalized. And in a hands-on hardware eval, <code>@jwt0625</code> ran Claude through MIT's browser-based <code>Die Saw</code> digital twin (alongside MIT's fiber-attach twin and Saini 2025/2026a/2026b photonics papers): Claude navigated the confusing wafer-alignment UI, then sliced straight through the horizontal channel and destroyed every die—a sobering reminder that passing the alignment screen does not prevent zeroing out the wafer on the first cut.</p><aside class=\"callout\"><p class=\"callout-label\">SIGNAL</p><p>Between lattice cryptography panic, <code>dclm-dedup</code> leaving normalized exact duplicates behind, and agents ruining simulated silicon wafers immediately after alignment, verification hygiene lagged marketing narratives across every layer of the stack.</p></aside></section><section><h2>05 / Long Tail: Industrial China, Digital Twins, and Market Notes</h2><p>China's industrial and EV numbers, benchmark footnotes, and industry departures round out the window.</p><ul><li><strong>China November auto scoreboard:</strong> <code>@tphuang</code> tracked BYD surpassing <code>500k</code> monthly sales for the first time since 2024 (<code>427.5k</code> main brand, <code>50k</code> FCB, <code>15k</code> Denza, <code>273</code> YangWang; <code>322k</code> BEV in Nov, <code>2.258m</code> BEV YTD vs. <code>2.066m</code> in 2025; cumulative <code>4.122m</code> vs. <code>4.182m</code> in 2025, with December channel destocking as the watchpoint). YTD group totals sit at BYD <code>4.122m</code>, SAIC <code>4m+</code>, Geely <code>2.868m</code>, Chery <code>2.79m</code>, GWM <code>1.18m</code>, and Leapmotor <code>884k</code>, while monthly tallies saw XPeng hit an all-time high (<code>&gt;60k</code>), Xiaomi top <code>50k</code>, Leapmotor hit <code>111,823</code>, Geely grow <code>1%</code> to <code>312k</code> (Galaxy <code>+23%</code>, Zeekr <code>+14%</code>), SAIC slip <code>4%</code> to <code>439k</code> (own brand <code>+15%</code>, Wuling <code>+5%</code>, VW and GM down), Li Auto rebound to <code>45,250</code>, HIMA lag at <code>38,343</code>, and NIO fall to <code>34,323</code>.</li><li><strong>Nuclear, unmanned rotorcraft, and hospital FOUPs:</strong> Tianwan nuclear Unit 7 in Jiangsu entered commercial operation after a 100-hour full-power run (<code>@W_Nuclear_News</code>), the Zhuhai Air Show debuted a <code>400 km/h</code> unmanned coaxial-rotor plus tail-propeller helicopter (<code>@tphuang</code>), and <code>@SemiAnalysis_</code> surfaced video of Chinese hospitals running semiconductor-grade <code>FOUPs</code> and overhead hoist vehicles (<code>OHVs</code>)—an unintended spillover of state semiconductor subsidies.</li><li><strong>Model factories, search evals, and plagiarism:</strong> <code>@vincentweisser</code> outlined Prime Intellect's post-train, deploy, and improve model factory loop; <code>@xeophon</code> pitted <code>Muse</code> against <code>ChatGPT Pro</code> on sourcing a home server, where <code>Muse</code> found an active value build while <code>ChatGPT Pro</code> pitched an already-sold eBay listing; and <code>@compute25</code> flagged another plagiarism case to <code>@doomslide</code>.</li><li><strong>Community notes and Warren Buffett:</strong> <code>@marketplunger1</code> and <code>@zephyr_z9</code> solicited reader prompts for an upcoming Q&amp;A essay on chips, Amazon vs. frontier labs, open weights, Chinese constraints, and agent bottlenecks; <code>@badlogicgames</code> recommended First Round's profile of Cloudflare's Dane Knecht while testing <code>Pi Roam</code> networking; <code>@alearesu</code> plugged <code>@lithos_graphein</code>'s semiconductor coverage; and <code>@jukan05</code>, <code>@lithos_graphein</code>, and <code>@negligible_cap</code> marked the passing of Warren Buffett, noting Berkshire Hathaway shareholder meeting recordings dating back to <code>1994</code> remain archived on Spotify.</li></ul></section>",
+  "citedIds": [
+    "2127848241299415551",
+    "2127824650336178604",
+    "2127704654545121465",
+    "2127752857952620561",
+    "2127685335920611693",
+    "2127784471999234198",
+    "2127873079305277699",
+    "2127631975569903791",
+    "2127850794989109276",
+    "2127597969054839107",
+    "2127575620771291557"
+  ],
+  "tweets": {
+    "2127848241299415551": {
+      "id": "2127848241299415551",
+      "url": "https://x.com/SemiAnalysis_/status/2127848241299415551",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "ALERT🚨: Even on Trainium3 PDS NL32x2 dual-plane racks, Trainium3 gets \\~2x better perf per $ than GB300 NVL72. The interesting questions are: How much better end-to-end perf would Trainium3 PDS NL32x2 achieve with its higher-radix ALAB Gen2 switch, which has 1 plane per rack instead of 2?\n\nAnd how much better end-to-end perf per dollar would the Trainium3 NL72x2 MAX SKU achieve? So far, InferenceX/AgentX has only benchmarked the PDS SKU of Trainium3, not yet the MAX SKU.",
+      "created_at": "Tue Dec 01 19:32:08 +0000 2026",
+      "created_timestamp": 1796153528,
+      "activity_timestamp": 1796153528,
+      "fetched_at": "2026-12-02T18:26:13.392Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2127848238858350592",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYeisw0XsAAvB6F.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1812,
+          "height": 1326,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 21,
+        "reposts": 12,
+        "likes": 188,
+        "bookmarks": 45,
+        "views": 32025
+      }
+    },
+    "2127824650336178604": {
+      "id": "2127824650336178604",
+      "url": "https://x.com/zephyr_z9/status/2127824650336178604",
+      "tracked_account": "zephyr_z9",
+      "tracked_accounts": [
+        "zephyr_z9"
+      ],
+      "text": "Great open-weight model drop from Amazon (waiting for AA scores)\n1.1T 55B Active\n\"Served at Standard Bedrock on Trainium3: >400 output tok/s at $1/M input, $3/M output ($0.03/M cache read)\nIts Turbo mode can reach 2,200 tokens per second on the new Trainium3SR system, which combines Trainium3 with SRAM-based technology to accelerate AI inference.\"",
+      "created_at": "Tue Dec 01 17:58:24 +0000 2026",
+      "created_timestamp": 1796147904,
+      "activity_timestamp": 1796147904,
+      "fetched_at": "2026-12-02T18:26:13.392Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "zephyr_z9",
+        "name": "Zephyr",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1837802996723597312/Jk4w7gjp_200x200.jpg",
+        "url": "https://x.com/zephyr_z9",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2127824025577783296",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYeMrXUbAAAHGG4.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1436,
+          "height": 772,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 28,
+        "reposts": 20,
+        "likes": 436,
+        "bookmarks": 70,
+        "views": 65886
+      }
+    },
+    "2127704654545121465": {
+      "id": "2127704654545121465",
+      "url": "https://x.com/cerebras/status/2127704654545121465",
+      "tracked_account": "dnystedt",
+      "tracked_accounts": [
+        "dnystedt"
+      ],
+      "text": "Cerebras and @NVIDIA are announcing a multi-year collaboration to accelerate disaggregated inference. Today, demand for ultrafast inference currently far outstrips supply. By partnering, we look forward to enabling access to ultrafast inference in data centers around the world. \n\nhttps://investors.cerebras.ai/news-releases/news-release-details/cerebras-and-nvidia-collaborate-accelerate-agentic-inference",
+      "created_at": "Tue Dec 01 10:01:35 +0000 2026",
+      "created_timestamp": 1796119295,
+      "activity_timestamp": 1796119295,
+      "fetched_at": "2026-12-02T18:26:13.392Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "cerebras",
+        "name": "Cerebras",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1894806880804913152/zLdh072p_200x200.jpg",
+        "url": "https://x.com/cerebras",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "dnystedt",
+        "name": "Dan Nystedt",
+        "avatar_url": "https://pbs.twimg.com/profile_images/534296422481289217/4qn4a9oA_200x200.jpeg",
+        "url": "https://x.com/dnystedt"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2127704332116402176",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYcf0SbboAAN5iS.png?name=orig",
+          "thumbnail_url": null,
+          "width": 1600,
+          "height": 900,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 142,
+        "reposts": 402,
+        "likes": 3056,
+        "bookmarks": 372,
+        "views": 330865
+      }
+    },
+    "2127752857952620561": {
+      "id": "2127752857952620561",
+      "url": "https://x.com/tphuang/status/2127752857952620561",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "DeepSeek posted real world data on Ascend-950DT compared to Nvidia Blackwell as part of its Ascend DeepInfer update.\n\nGap bw 950DT & Blackwell:\n3x for Prefill per card\n2.4x for decode per card\n2.7x for revenue per card\nOutput speed 1.73x\n\nNote: DS has gotten even more profitable on its Blackwell card @ $47.5/hr/card than its last update, so $17.6/hr/card is quite profitable also.\n\nThis also shows that 950DT is more optimized for decode & training than Blackwell. DS could presumably use the much cheaper 950PR for prefill, but it looks to be using 8 out of prefill & the full rack of 64 for Decoding.",
+      "created_at": "Tue Dec 01 13:13:07 +0000 2026",
+      "created_timestamp": 1796130787,
+      "activity_timestamp": 1796130787,
+      "fetched_at": "2026-12-02T18:26:13.392Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2127751114007199744",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYdKXWjXQAAdy0h.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 1344,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 20,
+        "reposts": 40,
+        "likes": 398,
+        "bookmarks": 68,
+        "views": 46355
+      }
+    },
+    "2127685335920611693": {
+      "id": "2127685335920611693",
+      "url": "https://x.com/sssjeffpu/status/2127685335920611693",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "Broadcom (AVGO US) – Key Points\n \n☕️Expectations:\n•Expectations muted heading into print following share price underperformance → Concerns on AI infra durability, TPU competition, AI lab funding\n\n🏆 Likely solid win in v10 → MediaTek’s v9 win well-known → Expect Broadcom to secure solid win in v10i (Merope -> 16x reticle, 16x N2P compute), vs. v10t Quilfish (9.5x reticle) → Expect AVGO to still compete Quilfish  (against current owner MTK) aided by earlier 448G SerDes readiness (mid-2027 tape-out for 2H28 production), vs MTK’s SerDes team uncertainty\n\n🌶️OpenAI\n•OpenAI’s Jalapeño & next-Gen Serrano → Co-developed ASICs showing competitive results vs. NVIDIA Blackwell in several inference scenarios → Volume production expected from 1Q27; ~1.5mn units in 2027 → Serrano addresses Jalapeño’s MXFP4 precision limitation + process node / HBM upgrades → Targeting ~1.3 GW Jalapeño in FY2027 and >5 GW in FY2028\n•OpenAI financing remains a watchpoint\n\n💰Financials \n•EPS forecast: $18.7 / $29.3 in FY27E / FY28E\n•AI semi guidance → FY26 AI semi guide ~$58bn (+186% YoY) → Secured supply to roughly double to ~$115bn in FY27 and ~$230bn in FY28 with Path to >$30 non-GAAP EPS\n\n#avgo #tpu #google #anthropic #openai",
+      "created_at": "Tue Dec 01 08:44:49 +0000 2026",
+      "created_timestamp": 1796114689,
+      "activity_timestamp": 1796114689,
+      "fetched_at": "2026-12-02T18:26:13.392Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "sssjeffpu",
+        "name": "Jeff Pu",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2048006517694316545/6EgTi-2C_200x200.jpg",
+        "url": "https://x.com/sssjeffpu",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "jukan05",
+        "name": "Jukan @ SEMICON JAPAN",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 8,
+        "reposts": 13,
+        "likes": 125,
+        "bookmarks": 67,
+        "views": 36847
+      }
+    },
+    "2127784471999234198": {
+      "id": "2127784471999234198",
+      "url": "https://x.com/matthew_sigel/status/2127784471999234198",
+      "tracked_account": "dnystedt",
+      "tracked_accounts": [
+        "dnystedt"
+      ],
+      "text": "$NVDA CFO Colette Kress did a Q&A at UBS tech conference this morning.\n\nSome takeaways:\n>Stressed that the roadmap and growth plans are intact, and said senior leaders will be introduced to investors at future events.\n>Because suppliers were raising costs almost quarterly, Nvidia split the increases with customers on Vera Rubin, absorbing part and passing part through. She said that pricing holds for Q4 and all of next year. She did not answer the question about a 70% gross margin floor and framed pricing around customer TCO.\n>Export controls: Customers must certify who will be in their data center before Nvidia can ship, and Nvidia is currently waiting on those certifications. She described the shift as going from \"know your customer\" to \"know your data center.\"\n>10-Q delay: She said Nvidia is \"well into completing\" it, still expects to be on time, and took extra time to work through additional risk disclosures. She declined to comment on the SEC probe's scope or timeline.\n>Supply/demand: Hyperscaler cloud agreements now total more than $2.5 trillion to be executed over the next couple of years, up from about $2 trillion. Said the 75% growth outlook for next fiscal year (up from 70%) was set after the export controls arrived, and she said demand still exceeds supply. \n>On neoclouds, she said they are still needed, but Nvidia is being more selective given higher cost of capital. It is checking site, timing, ability to fund compute, and offtake. She called neoclouds small relative to hyperscalers and said their international exposure is insignificant.\n>Claimed US enterprises are about 80% on open models. She said the Hugging Face deal was about housing open models, calling it a \"potential acquisition.\"\n>Dodged or thin answers: SEC probe (no comment), gross margin floor (no number).",
+      "created_at": "Tue Dec 01 15:18:45 +0000 2026",
+      "created_timestamp": 1796138325,
+      "activity_timestamp": 1796138325,
+      "fetched_at": "2026-12-02T18:26:13.392Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "matthew_sigel",
+        "name": "matthew sigel",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1836408905645117440/6cRz_BbT_200x200.jpg",
+        "url": "https://x.com/matthew_sigel",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "dnystedt",
+        "name": "Dan Nystedt",
+        "avatar_url": "https://pbs.twimg.com/profile_images/534296422481289217/4qn4a9oA_200x200.jpeg",
+        "url": "https://x.com/dnystedt"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2127784425274449920",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYdoqUsXoAAOX9F.png?name=orig",
+          "thumbnail_url": null,
+          "width": 721,
+          "height": 894,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 14,
+        "reposts": 32,
+        "likes": 202,
+        "bookmarks": 113,
+        "views": 35850
+      }
+    },
+    "2127873079305277699": {
+      "id": "2127873079305277699",
+      "url": "https://x.com/FutureJurvetson/status/2127873079305277699",
+      "tracked_account": "dnystedt",
+      "tracked_accounts": [
+        "dnystedt"
+      ],
+      "text": "🛰  Kyber Galaxy — when SpaceX & NVIDIA engineers collaborate\n\nThe NVL72 space edition:\n• Cut size and weight 3x\n• Highest performance GPUs (specs to come)\n• Radiation-hardened with auto recovery from soft errors\n• 72 GPUs and 36 CPUs fully connected without cables\n• Integrated liquid cooling loops that connect to the double-sided radiative heat fin\n\nFirst launch in 2027. \n\nDelivering the dream: \"The most economically compelling place to put compute will be space. Unlocking full rocket reuse with Starship will make it possible to deliver SpaceX’s Starmind satellites with super-compute to orbit at a scale that was once unimaginable.\" — @elonmusk \n\n\"Demand for accelerated computing in space is growing as agents on Earth use more tokens and satellites collect more data than they can analyze onboard. Orbital data centers can use abundant solar power and radiative cooling in space to take on inference workloads from Earth and process Earth observation data closer to its source.\" — @NVIDIA",
+      "created_at": "Tue Dec 01 21:10:50 +0000 2026",
+      "created_timestamp": 1796159450,
+      "activity_timestamp": 1796159450,
+      "fetched_at": "2026-12-02T18:26:13.392Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "FutureJurvetson",
+        "name": "Steve Jurvetson",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2025777849513447424/1SRBwHkK_200x200.jpg",
+        "url": "https://x.com/FutureJurvetson",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "dnystedt",
+        "name": "Dan Nystedt",
+        "avatar_url": "https://pbs.twimg.com/profile_images/534296422481289217/4qn4a9oA_200x200.jpeg",
+        "url": "https://x.com/dnystedt"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2127869815142719488",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYe2UqvboAAwWNt.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 262,
+          "height": 512,
+          "duration": 0
+        },
+        {
+          "id": "2127869838811115520",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYe2WC6asAASvzI.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1045,
+          "height": 1246,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 171,
+        "reposts": 373,
+        "likes": 2659,
+        "bookmarks": 341,
+        "views": 421134
+      }
+    },
+    "2127631975569903791": {
+      "id": "2127631975569903791",
+      "url": "https://x.com/jukan05/status/2127631975569903791",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "OpenAI is struggling to raise $20 billion — FT\n\nMasa is out of cash too... who does sama turn to for money now?",
+      "created_at": "Tue Dec 01 05:12:47 +0000 2026",
+      "created_timestamp": 1796101967,
+      "activity_timestamp": 1796101967,
+      "fetched_at": "2026-12-02T18:26:13.392Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan @ SEMICON JAPAN",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2127631679540056064",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYbdvWfaUAAySsd.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1324,
+          "height": 898,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 194,
+        "reposts": 206,
+        "likes": 2583,
+        "bookmarks": 464,
+        "views": 854289
+      }
+    },
+    "2127850794989109276": {
+      "id": "2127850794989109276",
+      "url": "https://x.com/demishassabis/status/2127850794989109276",
+      "tracked_account": "ns123abc",
+      "tracked_accounts": [
+        "ns123abc"
+      ],
+      "text": "CellGemma is already accelerating cancer therapy research - identifying drugs that make resistant tumor cells responsive to CAR-T immunotherapy. Today we’re releasing it to the research community under an open Apache license. Excited to see the other breakthroughs it enables!",
+      "created_at": "Tue Dec 01 19:42:17 +0000 2026",
+      "created_timestamp": 1796154137,
+      "activity_timestamp": 1796154137,
+      "fetched_at": "2026-12-02T18:26:13.392Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "demishassabis",
+        "name": "Demis Hassabis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1990472620614053888/xrAu0wQL_200x200.jpg",
+        "url": "https://x.com/demishassabis",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "ns123abc",
+        "name": "NIK",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2048822563821035520/7nxCFEnk_200x200.jpg",
+        "url": "https://x.com/ns123abc"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2127811367784915213",
+        "url": "https://x.com/googlegemma/status/2127811367784915213",
+        "tracked_account": "ns123abc",
+        "tracked_accounts": [
+          "ns123abc"
+        ],
+        "text": "Introducing CellGemma, @GoogleDeepMind’s next-generation open biological foundation model built on Gemma 4. 🧬\n\nDesigned to predict how human cells react to medicine, CellGemma lets researchers run large-scale virtual screens, accelerating the discovery of new cancer therapies before a drug ever enters a physical lab.\n\nAlongside academic partners, we tested CellGemma’s predictions in living cancer cells: identifying candidate drugs to sensitize previously resistant tumor cells to CAR T therapy.\n\nRead the blog: https://blog.google/innovation-and-ai/technology/developers-tools/introducing-cellgemma/\n\nRead the paper: https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf\n\nDownload the open weights on Hugging Face: https://huggingface.co/google/cellgemma-e4b",
+        "created_at": "Tue Dec 01 17:05:37 +0000 2026",
+        "created_timestamp": 1796144737,
+        "activity_timestamp": 1796144737,
+        "fetched_at": "2026-12-02T18:26:13.392Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "googlegemma",
+          "name": "Google Gemma",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2038662245631320064/uWfEb6yw_200x200.png",
+          "url": "https://x.com/googlegemma",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2127810929505267713",
+            "type": "video",
+            "url": "https://video.twimg.com/amplify_video/2127810929505267713/vid/avc1/3840x2160/yNIDGLmEx_EMw0XT.mp4?tag=29",
+            "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2127810929505267713/img/NIJNaZDTPC29Uexk.jpg",
+            "width": 3840,
+            "height": 2160,
+            "duration": 48.213
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 88,
+          "reposts": 529,
+          "likes": 3964,
+          "bookmarks": 1056,
+          "views": 441804
+        }
+      },
+      "metrics": {
+        "replies": 266,
+        "reposts": 845,
+        "likes": 7831,
+        "bookmarks": 996,
+        "views": 403430
+      }
+    },
+    "2127597969054839107": {
+      "id": "2127597969054839107",
+      "url": "https://x.com/ns123abc/status/2127597969054839107",
+      "tracked_account": "ns123abc",
+      "tracked_accounts": [
+        "ns123abc"
+      ],
+      "text": "Nothing\never\nhappens",
+      "created_at": "Tue Dec 01 02:57:39 +0000 2026",
+      "created_timestamp": 1796093859,
+      "activity_timestamp": 1796093859,
+      "fetched_at": "2026-12-02T18:26:13.392Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "ns123abc",
+        "name": "NIK",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2048822563821035520/7nxCFEnk_200x200.jpg",
+        "url": "https://x.com/ns123abc",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2127538548119339339",
+        "url": "https://x.com/AnthropicAI/status/2127538548119339339",
+        "tracked_account": "ns123abc",
+        "tracked_accounts": [
+          "ns123abc"
+        ],
+        "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making cryptographic security harder to attack.\n\nThe results do not have practical, real-world consequences for today’s security systems. The main result from one paper is an algorithm that, in theory, solves some of the math problems behind two “post-quantum” standards (ML-KEM and ML-DSA) on quantum computers asymptotically faster than previously-known methods. But it does so only for very large key sizes (much larger than are used in reality; key size is the length of the data string used when protecting or verifying information).\n\nFor real-world key sizes, the method is still dramatically slower than the methods that already exist. We tested whether it could be extended to pose a practical threat to widely-deployed security schemes—it could not. We still believe that ML-KEM and ML-DSA are two of the strongest public key algorithms available. These results do, however, lower our long-term confidence in structured lattices, on which both schemes rely; we see the results as a limited signal that weaknesses in structured lattices could be found in the future. Notably, though, the other three papers we’re releasing today raise our overall confidence in unstructured lattices.\n\nWe shared these results, which were found using unreleased Claude models, in draft form with a group of outside cryptographers and the US government. The group’s statement is available at the link below. We are now publishing the most impactful full papers and proofs so that others can test the work, find its limits, and use it to guide stronger standards. We recommend continuing the transition to post-quantum cryptography, using hybrid setups and agile systems that can be switched quickly if flaws are found in any given method.\n\nThe statement can be found here: https://cirg.org/statements/1/\n\nAll four papers are available here: https://github.com/anthropics/formal-math/tree/main/lattices",
+        "created_at": "Mon Nov 30 23:01:32 +0000 2026",
+        "created_timestamp": 1796079692,
+        "activity_timestamp": 1796079692,
+        "fetched_at": "2026-12-02T18:26:13.392Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "AnthropicAI",
+          "name": "Anthropic",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1798110641414443008/XP8gyBaY_200x200.jpg",
+          "url": "https://x.com/AnthropicAI",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 2880,
+          "reposts": 7087,
+          "likes": 44487,
+          "bookmarks": 17148,
+          "views": 10163963
+        }
+      },
+      "metrics": {
+        "replies": 8,
+        "reposts": 3,
+        "likes": 161,
+        "bookmarks": 8,
+        "views": 5711
+      }
+    },
+    "2127575620771291557": {
+      "id": "2127575620771291557",
+      "url": "https://x.com/vikhyatk/status/2127575620771291557",
+      "tracked_account": "xeophon",
+      "tracked_accounts": [
+        "xeophon"
+      ],
+      "text": "anthropic: builds cyberweapons, creates autonomous wet lab, tries to break cryptography\n\ndario: we need to ban open source models to prevent cyber and bio attacks",
+      "created_at": "Tue Dec 01 01:28:51 +0000 2026",
+      "created_timestamp": 1796088531,
+      "activity_timestamp": 1796088531,
+      "fetched_at": "2026-12-02T18:26:13.392Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "vikhyatk",
+        "name": "vik",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1664559115581145088/UMD1vtMw_200x200.jpg",
+        "url": "https://x.com/vikhyatk",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "xeophon",
+        "name": "Florian Brand",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1708143515824168960/JeSwb2wy_200x200.jpg",
+        "url": "https://x.com/xeophon"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 37,
+        "reposts": 278,
+        "likes": 3230,
+        "bookmarks": 172,
+        "views": 47069
+      }
+    }
+  },
+  "stats": {
+    "source_tweets": 111,
+    "source_posts_supplied": 111,
+    "accounts_ok": 19,
+    "accounts_total": 19,
+    "is_cold_start": false
+  }
+}
