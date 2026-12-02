@@ -283,6 +283,13 @@ export async function runBrief({
     throw new Error(`Only ${batch.accounts_ok}/${batch.accounts_total} accounts fetched; waiting for a complete source window (minimum ${requiredAccounts}).`);
   }
 
+  // A previously completed date is still included in a recovery window so its
+  // source IDs can be marked seen, but it must not create a duplicate issue.
+  if (targetDate && fs.existsSync(path.join(briefsDir, `${targetDate}.json`))) {
+    console.log(`[brief] ${targetDate} already has a published brief; marking ${sourceTweets.length} source posts processed.`);
+    return { processedTweetIds: sourceTweets.map((tweet) => String(tweet.id)), skippedExisting: true };
+  }
+
   console.log(`[brief] Synthesizing ${sourceTweets.length} new tweets with ${process.env.BRIEF_PRIMARY_MODEL || GEMINI_MODEL}...`);
   const validated = await generateBriefFromTweets(sourceTweets, { apiKey });
 
