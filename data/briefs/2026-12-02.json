@@ -1,0 +1,331 @@
+{
+  "slug": "2026-12-02",
+  "date": "2026-12-02",
+  "generated_at": "2026-12-02T17:10:07.693Z",
+  "model": "gemini-4-hydrogen",
+  "title": "SRAM Decode, Ascend Economics, and the Lattice Non-Apocalypse",
+  "subtitle": "Disaggregated inference hardware takes center stage while OpenAI hits fundraising friction, Anthropic paces its next pretraining run, and semiconductor controls run into fab physics.",
+  "tldr": [
+    "AWS introduced Trainium3SR (4 GB on-chip SRAM for decode) alongside Ergo (1.1T MoE, 55B active), hitting 2,200 tok/s while Trainium3 PDS racks deliver ~2x perf/$ over GB300 NVL72.",
+    "DeepSeek's EP64 DeepInfer updates pushed Huawei Ascend 950DT decode to ~6,800 tok/s/card (4.7 ms TPOT), yielding $17.6/hr/card and >80% rental margins despite trailing Blackwell ~2x on rev/capex.",
+    "OpenAI is struggling to close a $20B round at $1.25T even as AWS moves Anthropic's Claude on-prem; Anthropic delayed its next frontier pretraining run by at least six weeks and shipped lattice-crypto papers that leave real-world encryption intact.",
+    "Micron warned the memory shortage runs through 2028, Nvidia shifted to 'know your data center' export certifications amid DOJ smuggling subpoenas, and analysts warned the MATCH Act could hand ASML's Chinese service knowledge to domestic toolmakers."
+  ],
+  "tags": [
+    "Inference Silicon",
+    "Frontier Labs",
+    "Semiconductors",
+    "Export Controls",
+    "Agent Tooling"
+  ],
+  "bodyHtml": "<section><h2>01 / Disaggregated Silicon Goes Mainstream</h2><p>Decode bandwidth has officially displaced raw FLOPs as the primary battleground in inference architecture. At AWS re:Invent, Amazon dropped <code>Ergo</code>, an open-weight 1.1T-parameter DeepSeek-V3-style MoE with 55B active parameters, hybrid GQA/sliding-window attention, and a companion <code>DSpark</code> speculative-decoding draft model. On standard Bedrock <code>Trainium3</code>, Ergo runs past 400 output tok/s at $1/M input and $3/M output ($0.03/M cache read). The real hardware tell is <code>Trainium3SR</code>, an SRAM-only decode accelerator packing 4 GB of SRAM per chip (~700 mm^2 of raw bitcell area, 32 GB per sled) that slots directly into existing Trainium3 racks and pushes Ergo's Turbo mode to 2,200 output tok/s.</p><tweet-card id=\"2127828099622695164\"></tweet-card><p>On price-performance, <code>InferenceX</code>/<code>AgentX</code> benchmarks show even the dual-plane <code>Trainium3 PDS NL32x2</code> SKU delivering ~2x better perf/$ than Nvidia's <code>GB300 NVL72</code>—before AWS has even turned on its single-plane <code>ALAB Gen2</code> switch or the <code>NL72x2 MAX</code> SKU. Amazon also disclosed a custom-chip run rate north of $25B as of Q2 and claims <code>Trainium4</code> (10x Trainium3 FP4 compute) is beating targets ahead of 2H 2027 UltraServers. Meanwhile, SGLang's Day-0 runs on Ergo agent traces (p90 TTFT under 10s) clocked <code>Vera Rubin NVL72</code> at 76K tok/s/GPU (655 tok/s single-user) versus 44K for <code>GB300 NVL72</code> and 30K for <code>B200</code>. As <code>@zephyr_z9</code> pointed out while dunking on a Bernstein gigawatt-cost comparison, a $2.7M Google Ironwood TPU v7 pod and a $7.5M Vera Rubin rack yield almost identical ~$39B/GW facility capex simply because Rubin burns 3x the power and therefore deploys at one-third the rack count.</p><tweet-card id=\"2127848241299415551\"></tweet-card><p>Nvidia is hedging the disaggregated-decode wave both on Earth and in orbit. Alongside a multi-year partnership with Cerebras to pair wafer-scale SRAM decode with GPU prefill, Nvidia and SpaceX unveiled <code>Kyber Galaxy</code>—a space-hardened <code>NVL72</code> variant (72 GPUs, 36 CPUs, zero cables) with 3x lower mass/volume, soft-error auto-recovery, and liquid loops tied to double-sided radiative heat fins, slated for a 2027 launch on SpaceX's Starmind satellites. (Which conveniently bypasses terrestrial grid permitting, though not the small matter of Starship cadence.)</p><tweet-card id=\"2127873079305277699\"></tweet-card><details class=\"monograph-details\"><summary>Inference Hardware &amp; Disaggregation Benchmarks</summary><table><thead><tr><th>Platform / Configuration</th><th>Key Spec / Architecture</th><th>Reported Throughput / Economics</th><th>Source</th></tr></thead><tbody><tr><td>AWS Trainium3 + Trainium3SR</td><td>4 GB SRAM/chip (32 GB/sled) decode accelerator</td><td>400 tok/s (Trn3) to 2,200 tok/s (Trn3SR) on Ergo 1.1T; ~2x perf/$ vs GB300 NVL72</td><td>@dnystedt, @SemiAnalysis_, @zephyr_z9</td></tr><tr><td>Vera Rubin NVL72 (SGLang)</td><td>Day-0 Ergo / AgentX coding traces (p90 TTFT &lt;10s)</td><td>76K tok/s/GPU peak (655 tok/s single-user) vs 44K GB300, 30K B200</td><td>@SemiAnalysis_</td></tr><tr><td>Huawei Ascend 950DT (UBL128)</td><td>32-Cube 432 TFLOPS; 50% GB200 HBM BW; EP64</td><td>~6,800 tok/s/card @ 4.7 ms TPOT; $17.6/hr/card (~83% rental margin)</td><td>@teortaxesTex, @tphuang</td></tr><tr><td>Nvidia + Cerebras / Kyber Galaxy</td><td>Wafer-scale AFD collab; rad-hard cableless NVL72</td><td>Disaggregated agentic inference; first orbital Kyber launch 2027</td><td>@cerebras, @FutureJurvetson</td></tr></tbody></table></details></section><section><h2>02 / DeepSeek's EP64 Kernel Math on Ascend 950DT</h2><p>DeepSeek's latest <code>DeepInfer</code> and <code>DeepEP-Ascend</code> release rewrote the consensus on Chinese domestic silicon viability overnight. Back in September, Huawei's Ascend numbers looked grim: the 32-Cube-Core <code>950DT</code> (432 TFLOPS) carries roughly 17% of a <code>GB200</code>'s peak FP8 compute, 50% of its HBM bandwidth, and 44.4% of unidirectional interconnect bandwidth. On paper, that yields ~2.6x more scale-up bandwidth per unit of tensor FLOPs than Blackwell—a lopsided ratio that is near-useless in dense prefill but gold in wide expert-parallelism (EP) MoE decode. By shipping EP32-to-EP64 combine optimizations across Huawei's <code>UBL128</code> supernode, DeepSeek jumped from 2,469 tok/s/card at 5 ms TPOT (200 tps) to ~6,800 tok/s/card at 4.7 ms TPOT (212 tps), and ~8,800 tok/s/GPU at 100 tps.</p><tweet-card id=\"2128018799798501788\"></tweet-card><p>Put into dollars, DeepSeek's live traffic logs show 950DT pulling $17.6/hr/card against $47.5/hr/card on Blackwell B200—a 2.7x gap (37% of B200, ~32% of GB300), narrower than the 4x penalty Liang Wenfeng previously guided. Once you correct a viral mistranslation that confused an 8-GPU <code>Atlas 650E</code> server rental (90K RMB/month, 14 kW max TDP, 900W per 950DT) for single-card pricing, DeepSeek is clearing an ~83.4% gross margin on Ascend decode. Still, the caveats matter: those $17.6/hr figures came from a two-hour afternoon slice averaging 98K input tokens at a 97.2% KV-cache hit rate and 80% utilization (dropping cache hits to 90% lops 18% off revenue). On raw revenue per capex dollar ($37.5K rumored 950DT vs $50K Blackwell), Nvidia still holds a ~2x lead and a ~1.6x perf/W edge—though a 36-cube 950DT (144 GB HBM) in a 1024-node SuperPoD and the upcoming 9.6 TB/s <code>960DT</code> threaten to compress that gap further.</p></section><section><h2>03 / Frontier Capital Crunch, Pacing Pledges, and Crypto Theater</h2><p>Capital is getting picky at the top of the model stack. The Financial Times reports OpenAI has spent two months failing to close a $20B round at a $1.25T valuation, after investors balked at an earlier $30B+ ask at $1.4T and SoftBank ran short of dry powder. (That sits awkwardly beside CFO claims two weeks ago that the raise was merely",
+  "citedIds": [
+    "2127828099622695164",
+    "2127848241299415551",
+    "2127873079305277699",
+    "2128018799798501788"
+  ],
+  "tweets": {
+    "2127828099622695164": {
+      "id": "2127828099622695164",
+      "url": "https://x.com/JeffBezos/status/2127828099622695164",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "Ergo is a new open model from Amazon. 1.1 trillion parameter mixture-of-experts model, 55 billion active parameters per token.\n\nFine-tune it, modify it, and build it into your commercial products. Run it on your hardware or on Bedrock. (1 of 4)",
+      "created_at": "Tue Dec 01 18:12:06 +0000 2026",
+      "created_timestamp": 1796148726,
+      "activity_timestamp": 1796148726,
+      "fetched_at": "2026-12-02T17:07:10.103Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "JeffBezos",
+        "name": "Jeff Bezos",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1591558315254890500/ETIHb4Nl_200x200.jpg",
+        "url": "https://x.com/JeffBezos",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 5788,
+        "reposts": 12993,
+        "likes": 153652,
+        "bookmarks": 46486,
+        "views": 24901294
+      }
+    },
+    "2127848241299415551": {
+      "id": "2127848241299415551",
+      "url": "https://x.com/SemiAnalysis_/status/2127848241299415551",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "ALERT🚨: Even on Trainium3 PDS NL32x2 dual-plane racks, Trainium3 gets \\~2x better perf per $ than GB300 NVL72. The interesting questions are: How much better end-to-end perf would Trainium3 PDS NL32x2 achieve with its higher-radix ALAB Gen2 switch, which has 1 plane per rack instead of 2?\n\nAnd how much better end-to-end perf per dollar would the Trainium3 NL72x2 MAX SKU achieve? So far, InferenceX/AgentX has only benchmarked the PDS SKU of Trainium3, not yet the MAX SKU.",
+      "created_at": "Tue Dec 01 19:32:08 +0000 2026",
+      "created_timestamp": 1796153528,
+      "activity_timestamp": 1796153528,
+      "fetched_at": "2026-12-02T17:07:10.103Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2127848238858350592",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYeisw0XsAAvB6F.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1812,
+          "height": 1326,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 21,
+        "reposts": 12,
+        "likes": 187,
+        "bookmarks": 45,
+        "views": 31680
+      }
+    },
+    "2127873079305277699": {
+      "id": "2127873079305277699",
+      "url": "https://x.com/FutureJurvetson/status/2127873079305277699",
+      "tracked_account": "dnystedt",
+      "tracked_accounts": [
+        "dnystedt"
+      ],
+      "text": "🛰  Kyber Galaxy — when SpaceX & NVIDIA engineers collaborate\n\nThe NVL72 space edition:\n• Cut size and weight 3x\n• Highest performance GPUs (specs to come)\n• Radiation-hardened with auto recovery from soft errors\n• 72 GPUs and 36 CPUs fully connected without cables\n• Integrated liquid cooling loops that connect to the double-sided radiative heat fin\n\nFirst launch in 2027. \n\nDelivering the dream: \"The most economically compelling place to put compute will be space. Unlocking full rocket reuse with Starship will make it possible to deliver SpaceX’s Starmind satellites with super-compute to orbit at a scale that was once unimaginable.\" — @elonmusk \n\n\"Demand for accelerated computing in space is growing as agents on Earth use more tokens and satellites collect more data than they can analyze onboard. Orbital data centers can use abundant solar power and radiative cooling in space to take on inference workloads from Earth and process Earth observation data closer to its source.\" — @NVIDIA",
+      "created_at": "Tue Dec 01 21:10:50 +0000 2026",
+      "created_timestamp": 1796159450,
+      "activity_timestamp": 1796159450,
+      "fetched_at": "2026-12-02T17:07:10.103Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "FutureJurvetson",
+        "name": "Steve Jurvetson",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2025777849513447424/1SRBwHkK_200x200.jpg",
+        "url": "https://x.com/FutureJurvetson",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "dnystedt",
+        "name": "Dan Nystedt",
+        "avatar_url": "https://pbs.twimg.com/profile_images/534296422481289217/4qn4a9oA_200x200.jpeg",
+        "url": "https://x.com/dnystedt"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2127869815142719488",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYe2UqvboAAwWNt.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 262,
+          "height": 512,
+          "duration": 0
+        },
+        {
+          "id": "2127869838811115520",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYe2WC6asAASvzI.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1045,
+          "height": 1246,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 169,
+        "reposts": 370,
+        "likes": 2639,
+        "bookmarks": 338,
+        "views": 416714
+      }
+    },
+    "2128018799798501788": {
+      "id": "2128018799798501788",
+      "url": "https://x.com/teortaxesTex/status/2128018799798501788",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "Yesterday's DeepSeek news have been a huge update about the viability of Chinese silicon. People aren't talking enough about it.\n\nHuawei’s Sep 30 figures were horrid, despite claimed near-optimal kernels; SemiAnalysis' inferences from 950PR supported \"below H100\" projections. This makes sense. 950DT has merely ≈17% of peak FP8 compute of GB200 (let us not speak of FP4). But it has 50% of HBM bandwidth, and 44.4% of unidirectional interconnect bandwidth. DeepSeek said in DeepInfer released on Oct 20 that, while their kernels meet the hardware limit too, \"Larger EP sizes and combine remain under optimization\". On Nov 28, we got those optimizations on GitHub. Yesterday we saw what they amount to. \nTheir co-designed UBL128 node and EP32 → EP64 move change the economics ENTIRELY. Ascend has approximately 2.6× as much scale-up bandwidth per unit of peak tensor compute as GB200, and this is very useful for utilization in wide EP MoE inference. We went from 2469 tok/s/card decode at 5 ms TPOT (200 tps), to ≈6800 tok/s/card at 4.7 ms (212 tps). Let's say just 2.75x gain. This means one Ascend card delivers 30% of GB200's per card throughput at matched per user speed. Previously, Liang argued that \"One Blackwell = 4 Ascends\". Huawei's results were worse. This is BETTER! This means they're printing >80% margins relative to rental rates, and recouping compute costs at roughly the same pace regardless of hardware! \n\n…And naively, this extrapolates to ≈17.7K tok/s on 960DT with its 9.6 TB/s bandwidth in a similar box, which makes it a direct equivalent of GB200. I estimate 2.8 kW power draw max; that'd be not even a 50% penalty on performance-watt.\n\nSure, 1st gen Blackwell is old news. We're all in on Rubins, and TPU V10s, and Trainiums, and even Jalapenos now. And sure, this is just inference. But inference is crucial for RL and data generation. And the entire current generation of Western models, all these scary strong RSI engines and devourers of math – it has been trained on clusters well under 1 million of GB200 equivalents (Astra was just 100K, and I recall Stargate AI Abilene mainly has GB200s.)  Fable, Neon, Internal Model – that's 400K tops.\nChina will soon have millions of GPUs on the level of this Ascend 950DT. So, at least hundreds of thousands of domestic GB200 equivalents. \nIn other words, barring some Pivotal Act, they will certainly be able to train such models.\n(I'm skipping over some issues like scaling R&D and high quality data procurement, which currently look formidable. Part of the reason is that I have religious faith in Liang Sheng, DeepSeek, and their ability to repeatedly serve as the point of crystallization for Chinese capabilities on every stage, as they did with model architecture, with training methods, and are doing now with infrastructure layer and hardware design. \nAnother, is that I boringly believe in diffusion of know-how. Non-lab research and training are still useful, knowledge leaks, a 10T model only becomes easier to train with time, and distillation probably helped bootstrap some theory of \"frontier data\", even if it's not sustainable as a direct capability driver. And China has a ton of suitable labor. These timelines will be compressed).\n\nWe are already dealing with very seriously useful models.  From such a vantage point, the pace of development and utilization of latent affordances can change basically unpredictably. I could see a world where installed industrial base will, once again, become as crucial to the pace of progress as compute is becoming crucial now – with Google and even Amazon coming back to the game.\nOr perhaps not. Maybe the next tier of models is so useful that Dario casually aligns the fuck out of the totalitarian commies. Or maybe Elon builds a Dyson sphere and none of this matters. We will see. \n\nAll of the above is merely geekery that substantiates extrapolations of straight lines on a log plot. If anything, it's bearish on China, putting them ≥ 12 months behind US capabilities in one more year, up from 6 months now. \nBut we now have an increasingly clear idea of the technical means by which they would fulfill this minimum scenario. The math is mathing.",
+      "created_at": "Wed Dec 02 06:49:53 +0000 2026",
+      "created_timestamp": 1796194193,
+      "activity_timestamp": 1796194193,
+      "fetched_at": "2026-12-02T17:07:10.103Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2128003400553857024",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYgv0XLWAAAKyOm.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1634,
+          "height": 1730,
+          "duration": 0
+        },
+        {
+          "id": "2128003479637544960",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYgv49yXUAAqUxv.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1210,
+          "height": 1502,
+          "duration": 0
+        },
+        {
+          "id": "2128006479470854144",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYgynlCXAAAOQQQ.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1506,
+          "height": 1550,
+          "duration": 0
+        },
+        {
+          "id": "2128011936688140288",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYg3lOwWcAAkNCW.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1282,
+          "height": 1608,
+          "duration": 0
+        },
+        {
+          "id": "2128013645950939136",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYg5IuQW8AA5afu.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1082,
+          "height": 1512,
+          "duration": 0
+        },
+        {
+          "id": "2128014929324068864",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYg6TbMW0AA-p8L.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1024,
+          "height": 1710,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2112772109902438641",
+        "url": "https://x.com/teortaxesTex/status/2112772109902438641",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "some thoughts. the current decode max for v4.1F+GB200 is 25.5K at 100 tps and 131K ctxt. 950DT with CANN, as per the Sep 30 benchmark, does 5K. At 230 tps: 20K vs 2.7K. From 5x to 7.4x. But: DeepInfer Nvidia uses EP64-128/DP64-128. 3 weeks ago, DeepSeek explicitly said in DeepEP-Ascend that they have not optimized EP64-128 (see pic 4, \"Larger EP sizes and combine remain under optimization; combine has additional local reduction overhead and HBM contention with URMA. Huawei firmware improvements are also planned to reduce this contention\") yet and they're working on it with Huawei. Today they recommend \"ordinary 8-GPU machines for prefill, ordinary 64–128-GPU supernodes for decode\". There is no 64-128 GPU \"Nvidia supernodes\". It may be they've solved that part at least internally, and that 100TPS case can improve to ≈8-10K in 128-Chip SuperNodes using DeepInfer with high EP.\n(I ignore the actual mix for simplicity, directionally it'll be similar).\nIn that case, assuming $10M per NVL72 rack (reasonable current smuggling premium, extrapolated from >$1M per 8-GPU DGX B300 server a few months ago) thus $139K per GPU, and $37K per 950DT (rumored), Blackwells likely remain more economical in the actual V4.1F product regime, but clearly lose in the throughput-maximizing one (eg RL rollouts). The crossover is roughly 6.8K tokens/s/chip.\nGiven the efficiency of Blackwell inference and the competitive advantage of V4.1F being that fast (but still making a ton of dumb turns), it'd make sense for DeepSeek to cover the API with a small Blackwell cluster worth <$1B, ie ≈100 racks (it'll pay for itself in well under a year), and fully pivot to Ascend for post-training inference. They will do training of larger future models on Ascend SuperPoDs/SuperClusters, when available.",
+        "created_at": "Wed Oct 21 05:04:59 +0000 2026",
+        "created_timestamp": 1792559099,
+        "activity_timestamp": 1792559099,
+        "fetched_at": "2026-12-02T17:07:10.103Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "teortaxesTex",
+          "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+          "url": "https://x.com/teortaxesTex",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2112754514058973185",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HVIDCWQWkAEFyI7.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1340,
+            "height": 1182,
+            "duration": 0
+          },
+          {
+            "id": "2112755134321115136",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HVIDmc6XwAAw2IP.png?name=orig",
+            "thumbnail_url": null,
+            "width": 900,
+            "height": 620,
+            "duration": 0
+          },
+          {
+            "id": "2112763932616036352",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HVILmlHWEAA3T1H.png?name=orig",
+            "thumbnail_url": null,
+            "width": 1252,
+            "height": 1444,
+            "duration": 0
+          },
+          {
+            "id": "2112769032986284033",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HVIQPdeX0AEVsFX.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1236,
+            "height": 1156,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 5,
+          "reposts": 3,
+          "likes": 34,
+          "bookmarks": 15,
+          "views": 76007
+        }
+      },
+      "metrics": {
+        "replies": 41,
+        "reposts": 93,
+        "likes": 867,
+        "bookmarks": 577,
+        "views": 202833
+      }
+    }
+  },
+  "stats": {
+    "source_tweets": 219,
+    "accounts_ok": 17,
+    "accounts_total": 19,
+    "is_cold_start": false
+  }
+}
