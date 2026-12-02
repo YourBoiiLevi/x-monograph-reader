@@ -2,9 +2,26 @@ name: Daily Brief & Reader Deploy
 
 on:
   schedule:
+    # GitHub's scheduler is best-effort. Staggered attempts avoid the top of
+    # the hour and give a transiently dropped/delayed event two recovery slots.
     # 03:17 UTC = 07:17 GST (UAE)
     - cron: "17 3 * * *"
+    - cron: "47 3 * * *"
+    - cron: "17 4 * * *"
   workflow_dispatch:
+    inputs:
+      primary_model:
+        description: "Primary Gemini model (optional override)"
+        required: false
+        default: "gemini-4-hydrogen"
+      fallback_model:
+        description: "Fallback Gemini model (optional override)"
+        required: false
+        default: "gemini-3.8-flash"
+      backfill_dates:
+        description: "Optional comma-separated UTC dates to rebuild (for example 2026-12-01,2026-12-02)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -18,6 +35,7 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -34,14 +52,58 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Fetch tweets and synthesize brief
+      - name: Fetch tweets
+        id: fetch
+        continue-on-error: true
+        env:
+          FXTWITTER_RETRIES: "4"
+          SCHEDULE: ${{ github.event.schedule }}
+        if: inputs.backfill_dates == ''
+        run: |
+          # The two staggered cron entries are recovery attempts only. Once the
+          # primary (or a manual run) has published today's UTC brief, do not
+          # create another daily issue merely because the backup slot fired.
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$SCHEDULE" != "17 3 * * *" ]; then
+            last_brief_date="$(node -e "const s=require('./state.json'); console.log((s.last_brief_at || '').slice(0,10))")"
+            if [ "$last_brief_date" = "$(date -u +%F)" ]; then
+              echo "Backup slot skipped: today's brief already exists."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          npm run fetch
+
+      - name: Synthesize brief
+        id: brief
+        if: inputs.backfill_dates == '' && steps.fetch.outcome == 'success' && steps.fetch.outputs.skip != 'true'
+        continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          npm run fetch
-          npm run brief
+          GEMINI_PRIMARY_ATTEMPTS: "6"
+          GEMINI_FALLBACK_ATTEMPTS: "3"
+          GEMINI_MAX_OUTPUT_TOKENS: "65536"
+          BRIEF_MIN_ACCOUNTS: "19"
+          BRIEF_PRIMARY_MODEL: ${{ inputs.primary_model || 'gemini-4-hydrogen' }}
+          BRIEF_FALLBACK_MODEL: ${{ inputs.fallback_model || 'gemini-3.8-flash' }}
+        run: npm run brief
+
+      - name: Backfill requested dates
+        id: backfill
+        if: inputs.backfill_dates != ''
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FXTWITTER_RETRIES: "4"
+          GEMINI_PRIMARY_ATTEMPTS: "6"
+          GEMINI_FALLBACK_ATTEMPTS: "3"
+          GEMINI_MAX_OUTPUT_TOKENS: "65536"
+          BRIEF_MIN_ACCOUNTS: "19"
+          BRIEF_PRIMARY_MODEL: ${{ inputs.primary_model || 'gemini-4-hydrogen' }}
+          BRIEF_FALLBACK_MODEL: ${{ inputs.fallback_model || 'gemini-3.8-flash' }}
+        run: npm run backfill -- --dates="${{ inputs.backfill_dates }}"
 
       - name: Commit updated state, briefs, and reader cache
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -54,6 +116,7 @@ jobs:
           fi
 
       - name: Build static site and RSS feed
+        if: always()
         env:
           REPO_NAME: ${{ github.event.repository.name }}
           REPO_OWNER: ${{ github.repository_owner }}
@@ -68,13 +131,20 @@ jobs:
           npm run build
 
       - name: Setup Pages
+        if: always()
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
+        if: always()
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
       - name: Deploy to GitHub Pages
+        if: always()
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Mark an incomplete pipeline run as failed
+        if: steps.fetch.outcome == 'failure' || steps.brief.outcome == 'failure' || steps.backfill.outcome == 'failure'
+        run: exit 1

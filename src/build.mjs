@@ -23,6 +23,7 @@ function renderLayout({ title, activeNav, basePath, siteUrl, contentHtml, descri
   const homeUrl = withBase(basePath, '');
   const archiveUrl = withBase(basePath, 'archive/');
   const readerUrl = withBase(basePath, 'reader/');
+  const settingsUrl = withBase(basePath, 'settings/');
 
   const canonicalFeed = siteUrl ? `${siteUrl.replace(/\/+$/, '')}/feed.xml` : feedUrl;
 
@@ -48,6 +49,7 @@ function renderLayout({ title, activeNav, basePath, siteUrl, contentHtml, descri
         <a class="nav-link ${activeNav === 'brief' ? 'active' : ''}" href="${escapeHtml(homeUrl)}">BRIEF</a>
         <a class="nav-link ${activeNav === 'archive' ? 'active' : ''}" href="${escapeHtml(archiveUrl)}">ARCHIVE</a>
         <a class="nav-link ${activeNav === 'reader' ? 'active' : ''}" href="${escapeHtml(readerUrl)}">READER</a>
+        <a class="nav-link ${activeNav === 'settings' ? 'active' : ''}" href="${escapeHtml(settingsUrl)}">SETTINGS</a>
         <a class="nav-link" href="${escapeHtml(feedUrl)}">RSS</a>
       </nav>
     </div>
@@ -199,6 +201,39 @@ function renderReaderPage(basePath, readerCache) {
   <script src="${escapeHtml(scriptUrl)}" defer></script>`;
 }
 
+function renderSettingsPage({ accounts, runStatus, readerCache, basePath }) {
+  const latest = runStatus?.latest || null;
+  const history = Array.isArray(runStatus?.history) ? runStatus.history.slice(0, 12) : [];
+  const statusLabel = latest ? `${latest.status || 'unknown'} · ${latest.stage || 'run'}` : 'NO RUN DATA YET';
+  const accountsHtml = accounts.length
+    ? accounts.map((account) => `<li>@${escapeHtml(account)}</li>`).join('')
+    : '<li>No tracked accounts configured.</li>';
+  const historyHtml = history.length
+    ? history
+        .map((entry) => {
+          const coverage = entry.accounts_total ? `${entry.accounts_ok ?? 0}/${entry.accounts_total} accounts` : '—';
+          const posts = Number.isFinite(entry.source_posts) ? `${entry.source_posts} posts` : '—';
+          const detail = entry.error || entry.note || entry.model || entry.slug || '';
+          return `<tr><td>${escapeHtml((entry.at || '').replace('T', ' ').slice(0, 19))} UTC</td><td>${escapeHtml(entry.stage || '—')}</td><td>${escapeHtml(entry.status || '—')}</td><td>${escapeHtml(coverage)}</td><td>${escapeHtml(posts)}</td><td>${escapeHtml(detail)}</td></tr>`;
+        })
+        .join('')
+    : '<tr><td colspan="6">No recorded runs yet.</td></tr>';
+
+  return `<div class="monograph-main settings-page">
+    <div class="issue-meta"><span class="issue-num">SETTINGS // OPERATIONS</span><span>STATIC DEPLOYMENT STATUS</span></div>
+    <h1 class="monograph-title">Pipeline settings</h1>
+    <p class="monograph-subtitle">Read-only visibility for the GitHub Actions pipeline. The live site has no server-side credentials, so it cannot safely write repository settings.</p>
+    <section class="settings-grid">
+      <div class="settings-card"><p class="settings-label">LATEST EVENT</p><p class="settings-value">${escapeHtml(statusLabel)}</p><p>${escapeHtml(latest?.at || 'Not available')}</p></div>
+      <div class="settings-card"><p class="settings-label">READER CACHE</p><p class="settings-value">${readerCache?.count || 0} POSTS</p><p>Rolling ${readerCache?.retention_days || 7}-day window</p></div>
+      <div class="settings-card"><p class="settings-label">SOURCE REQUIREMENT</p><p class="settings-value">${accounts.length}/${accounts.length} ACCOUNTS</p><p>Brief generation waits for the configured account set.</p></div>
+    </section>
+    <section class="settings-section"><h2>Run history</h2><div class="settings-table-wrap"><table><thead><tr><th>Time</th><th>Stage</th><th>Status</th><th>Coverage</th><th>Posts</th><th>Detail</th></tr></thead><tbody>${historyHtml}</tbody></table></div></section>
+    <section class="settings-section"><h2>Tracked accounts (${accounts.length})</h2><ul class="settings-account-list">${accountsHtml}</ul></section>
+    <section class="settings-section"><h2>How to change configuration</h2><p>Update <code>accounts.json</code> to change the source list. Primary and fallback models can be selected when manually dispatching the GitHub Action. The site publishes the resulting configuration and per-run outcomes here, but intentionally cannot edit them from an unauthenticated static page.</p><p><a href="${escapeHtml(withBase(basePath, 'data/settings.json'))}">Download current settings data →</a></p></section>
+  </div>`;
+}
+
 export function buildRssFeed(briefs, fallbackTweetsMap, { siteUrl, basePath }) {
   const resolvedRoot = siteUrl
     ? siteUrl.replace(/\/+$/, '')
@@ -267,6 +302,9 @@ export function runBuild({
 } = {}) {
   const briefs = loadAllBriefs(briefsDir);
   const readerCache = readJson(readerCachePath, { updated_at: null, retention_days: 7, count: 0, tweets: [] });
+  const accountsConfig = readJson(PATHS.accounts, { accounts: [] });
+  const accounts = Array.isArray(accountsConfig.accounts) ? accountsConfig.accounts : [];
+  const runStatus = readJson(PATHS.runStatus, { history: [] });
   const fallbackTweetsMap = Object.fromEntries((readerCache.tweets || []).map((t) => [String(t.id), t]));
 
   fs.rmSync(distDir, { recursive: true, force: true });
@@ -281,6 +319,11 @@ export function runBuild({
   fs.copyFileSync(path.join(PUBLIC_DIR, 'style.css'), path.join(distDir, 'assets', 'style.css'));
   fs.copyFileSync(path.join(PUBLIC_DIR, 'reader.js'), path.join(distDir, 'assets', 'reader.js'));
   fs.writeFileSync(path.join(distDir, 'data', 'tweets.json'), JSON.stringify(readerCache) + '\n', 'utf8');
+  fs.writeFileSync(
+    path.join(distDir, 'data', 'settings.json'),
+    JSON.stringify({ generated_at: new Date().toISOString(), accounts, run_status: runStatus }) + '\n',
+    'utf8'
+  );
   fs.writeFileSync(path.join(distDir, '.nojekyll'), '', 'utf8');
 
   // 1. Index page (latest brief or cold-start welcome)
@@ -363,7 +406,22 @@ export function runBuild({
     'utf8'
   );
 
-  // 5. RSS 2.0 feed.xml
+  // 5. Operations/settings page (static diagnostics; config changes remain repo-controlled).
+  ensureDir(path.join(distDir, 'settings'));
+  fs.writeFileSync(
+    path.join(distDir, 'settings', 'index.html'),
+    renderLayout({
+      title: 'Settings',
+      activeNav: 'settings',
+      basePath,
+      siteUrl,
+      contentHtml: renderSettingsPage({ accounts, runStatus, readerCache, basePath }),
+      description: 'Pipeline configuration and GitHub Actions run diagnostics.',
+    }),
+    'utf8'
+  );
+
+  // 6. RSS 2.0 feed.xml
   const rssXml = buildRssFeed(briefs, fallbackTweetsMap, { siteUrl, basePath });
   fs.writeFileSync(path.join(distDir, 'feed.xml'), rssXml, 'utf8');
 

@@ -6,12 +6,13 @@ import test from 'node:test';
 import { buildRssFeed, runBuild } from '../src/build.mjs';
 import {
   createDefaultState,
+  fetchAccountTimeline,
   normalizeTweet,
   selectNewTweetsAndUpdateState,
   updateReaderCache,
 } from '../src/fetch.mjs';
 import { replaceTweetCards } from '../src/render-card.mjs';
-import { validateAndNormalizeBrief } from '../src/summarize.mjs';
+import { finalizeBackfill, validateAndNormalizeBrief } from '../src/summarize.mjs';
 import { writeJson } from '../src/utils.mjs';
 
 test('normalizeTweet captures photos, gifs/videos, quotes, and reposts', () => {
@@ -64,6 +65,41 @@ test('normalizeTweet captures photos, gifs/videos, quotes, and reposts', () => {
   assert.equal(t.media[1].type, 'gif');
   assert.equal(t.quote.id, '8999');
   assert.equal(t.metrics.likes, 150);
+});
+
+test('fetchAccountTimeline makes four exponential-backoff retries for transient FxTwitter errors', async () => {
+  let calls = 0;
+  const waits = [];
+  const result = await fetchAccountTimeline('example', {
+    fetchImpl: async () => {
+      calls += 1;
+      if (calls < 5) return { ok: false, status: 404 };
+      return { ok: true, status: 200, json: async () => ({ results: [{ id: '1' }] }) };
+    },
+    delayFn: async (ms) => waits.push(ms),
+  });
+  assert.equal(calls, 5);
+  assert.deepEqual(waits, [1500, 3000, 6000, 12000]);
+  assert.deepEqual(result, [{ id: '1' }]);
+});
+
+test('finalizeBackfill marks only generated posts as seen', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'monograph-backfill-'));
+  const pendingPath = path.join(tmp, 'pending.json');
+  const statePath = path.join(tmp, 'state.json');
+  const statusPath = path.join(tmp, 'run-status.json');
+  writeJson(statePath, { last_brief_at: null, last_fetch_at: null, seen_ids: ['old'] });
+  writeJson(pendingPath, {
+    fetched_at: '2026-12-02T00:00:00.000Z',
+    next_seen_ids: ['old', 'yesterday', 'today'],
+    tweets: [{ id: 'yesterday' }, { id: 'today' }],
+  });
+  finalizeBackfill({ pendingBatchPath: pendingPath, statePath, runStatusPath: statusPath, processedTweetIds: ['yesterday'] });
+  const state = JSON.parse(fs.readFileSync(statePath, 'utf8'));
+  const pending = JSON.parse(fs.readFileSync(pendingPath, 'utf8'));
+  assert.deepEqual(state.seen_ids, ['old', 'yesterday']);
+  assert.deepEqual(pending.deferred_tweet_ids, ['today']);
+  fs.rmSync(tmp, { recursive: true, force: true });
 });
 
 test('selectNewTweetsAndUpdateState enforces 24h cold-start and catches old-timestamp retweets on subsequent runs', () => {

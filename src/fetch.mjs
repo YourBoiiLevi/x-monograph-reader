@@ -8,6 +8,7 @@ dns.setDefaultResultOrder('ipv4first');
 const DEFAULT_USER_AGENT =
   process.env.FETCH_USER_AGENT || 'MonographBriefReader/1.0 (+https://github.com/actions)';
 const REQUEST_DELAY_MS = Number(process.env.FETCH_DELAY_MS ?? 850);
+const FXTWITTER_RETRIES = Number(process.env.FXTWITTER_RETRIES ?? 4);
 const MAX_SEEN_IDS = 8000;
 const READER_RETENTION_DAYS = 7;
 
@@ -16,9 +17,22 @@ export const PATHS = {
   state: path.join(ROOT_DIR, 'state.json'),
   readerCache: path.join(ROOT_DIR, 'data', 'reader-cache.json'),
   pendingBatch: path.join(ROOT_DIR, 'data', 'pending-batch.json'),
+  runStatus: path.join(ROOT_DIR, 'data', 'run-status.json'),
   briefsDir: path.join(ROOT_DIR, 'data', 'briefs'),
   distDir: path.join(ROOT_DIR, 'dist'),
 };
+
+export function recordRunEvent(event, runStatusPath = PATHS.runStatus) {
+  const previous = readJson(runStatusPath, { history: [] });
+  const entry = {
+    at: new Date().toISOString(),
+    ...event,
+  };
+  const history = [entry, ...(Array.isArray(previous.history) ? previous.history : [])].slice(0, 30);
+  const next = { updated_at: entry.at, latest: entry, history };
+  writeJson(runStatusPath, next);
+  return next;
+}
 
 export function createDefaultState() {
   return {
@@ -106,7 +120,10 @@ export function normalizeTweet(raw, trackedAccount, fetchedAtIso, depth = 0) {
   };
 }
 
-export async function fetchAccountTimeline(username, { fetchImpl = fetch, retries = 2, delayFn = sleep } = {}) {
+export async function fetchAccountTimeline(
+  username,
+  { fetchImpl = fetch, retries = FXTWITTER_RETRIES, delayFn = sleep } = {}
+) {
   const url = `https://api.fxtwitter.com/2/profile/${encodeURIComponent(username)}/statuses`;
   let lastError = null;
 
@@ -122,7 +139,9 @@ export async function fetchAccountTimeline(username, { fetchImpl = fetch, retrie
 
       // FxEmbed occasionally returns transient 404/429/5xx under bursty traffic.
       if ([404, 429, 500, 502, 503, 504].includes(res.status) && attempt < retries) {
-        await delayFn(1500 * (attempt + 1));
+        const waitMs = Math.min(30_000, 1_500 * 2 ** attempt);
+        console.warn(`[fetch] @${username}: HTTP ${res.status}; retry ${attempt + 1}/${retries} in ${waitMs / 1000}s`);
+        await delayFn(waitMs);
         continue;
       }
 
@@ -139,7 +158,9 @@ export async function fetchAccountTimeline(username, { fetchImpl = fetch, retrie
     } catch (err) {
       lastError = err;
       if (attempt < retries) {
-        await delayFn(1500 * (attempt + 1));
+        const waitMs = Math.min(30_000, 1_500 * 2 ** attempt);
+        console.warn(`[fetch] @${username}: ${err.message}; retry ${attempt + 1}/${retries} in ${waitMs / 1000}s`);
+        await delayFn(waitMs);
       }
     }
   }
@@ -316,6 +337,7 @@ export async function runFetch({
     accounts_ok: succeededAccounts,
     account_results: accountResults,
     new_tweets_count: windowResult.newTweets.length,
+    fetch_retries_per_account: FXTWITTER_RETRIES,
     next_seen_ids: windowResult.nextSeenIds,
     tweets: windowResult.newTweets,
   };
@@ -334,6 +356,15 @@ export async function runFetch({
     if (windowResult.newTweets.length === 0) {
       writeJson(statePath, nextState);
     }
+    recordRunEvent({
+      stage: 'fetch',
+      status: succeededAccounts === accounts.length ? 'ok' : 'degraded',
+      accounts_total: accounts.length,
+      accounts_ok: succeededAccounts,
+      accounts_failed: accountResults.filter((result) => !result.ok).map((result) => result.account),
+      source_posts: windowResult.newTweets.length,
+      fetched_at: fetchedAtIso,
+    });
   }
 
   console.log(

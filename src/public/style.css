@@ -198,6 +198,76 @@ code {
   max-width: 74ch;
 }
 
+.settings-page {
+  max-width: 100%;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 1.5rem 0 2.25rem;
+}
+
+.settings-card,
+.settings-section {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1rem;
+}
+
+.settings-label {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  margin: 0 0 0.4rem;
+}
+
+.settings-value {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.settings-card > p:last-child {
+  color: var(--text-2);
+  font-size: 0.82rem;
+  margin: 0.45rem 0 0;
+}
+
+.settings-section {
+  margin-top: 1rem;
+}
+
+.settings-section h2 {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.8rem;
+  text-transform: uppercase;
+}
+
+.settings-table-wrap { overflow-x: auto; }
+
+.settings-table-wrap table { font-size: 0.78rem; width: 100%; }
+
+.settings-table-wrap th,
+.settings-table-wrap td { padding: 0.55rem; vertical-align: top; }
+
+.settings-account-list {
+  columns: 3 10rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+@media (max-width: 700px) {
+  .settings-grid { grid-template-columns: 1fr; }
+}
+
 /* ==========================================================================
    Monograph Header, TL;DR, & Editorial Body
    ========================================================================== */

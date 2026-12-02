@@ -1,0 +1,63 @@
+{
+  "updated_at": "2026-12-02T17:10:07.693Z",
+  "latest": {
+    "at": "2026-12-02T17:10:07.693Z",
+    "stage": "brief",
+    "status": "degraded-success",
+    "model": "gemini-4-hydrogen",
+    "accounts_total": 19,
+    "accounts_ok": 17,
+    "source_posts": 219,
+    "cited_posts": 4,
+    "slug": "2026-12-02",
+    "note": "Historical run before strict complete-account gating was introduced."
+  },
+  "history": [
+    {
+      "at": "2026-12-02T17:10:07.693Z",
+      "stage": "brief",
+      "status": "degraded-success",
+      "model": "gemini-4-hydrogen",
+      "accounts_total": 19,
+      "accounts_ok": 17,
+      "source_posts": 219,
+      "cited_posts": 4,
+      "slug": "2026-12-02",
+      "note": "Historical run before strict complete-account gating was introduced."
+    },
+    {
+      "at": "2026-12-02T16:15:56.581Z",
+      "stage": "brief",
+      "status": "failed",
+      "accounts_total": 19,
+      "accounts_ok": 18,
+      "source_posts": 237,
+      "error": "gemini-4-hydrogen returned 503 UNAVAILABLE after four attempts."
+    },
+    {
+      "at": "2026-12-01T21:34:28.754Z",
+      "stage": "brief",
+      "status": "failed",
+      "accounts_total": 19,
+      "accounts_ok": 16,
+      "source_posts": 179,
+      "error": "gemini-4-hydrogen returned 503 UNAVAILABLE after four attempts."
+    },
+    {
+      "at": "2026-12-01T19:41:07.966Z",
+      "stage": "brief",
+      "status": "failed",
+      "accounts_total": 19,
+      "accounts_ok": 12,
+      "source_posts": 149,
+      "error": "gemini-4-hydrogen returned 503 UNAVAILABLE after four attempts."
+    },
+    {
+      "at": "2026-11-30T14:01:01.000Z",
+      "stage": "brief",
+      "status": "ok",
+      "model": "gemini-4-hydrogen",
+      "slug": "2026-11-30"
+    }
+  ]
+}

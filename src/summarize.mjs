@@ -1,10 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { GoogleGenAI, Type } from '@google/genai';
-import { PATHS, createDefaultState } from './fetch.mjs';
+import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
+import { PATHS, createDefaultState, recordRunEvent } from './fetch.mjs';
 import { readJson, sanitizeBriefHtml, sleep, writeJson } from './utils.mjs';
 
 export const GEMINI_MODEL = 'gemini-4-hydrogen';
+export const FALLBACK_GEMINI_MODEL = 'gemini-3.8-flash';
+const PRIMARY_MAX_ATTEMPTS = Number(process.env.GEMINI_PRIMARY_ATTEMPTS ?? 6);
+const FALLBACK_MAX_ATTEMPTS = Number(process.env.GEMINI_FALLBACK_ATTEMPTS ?? 3);
+const MAX_OUTPUT_TOKENS = Number(process.env.GEMINI_MAX_OUTPUT_TOKENS ?? 65536);
 
 const BRIEF_SCHEMA = {
   type: Type.OBJECT,
@@ -63,6 +67,7 @@ Style rules:
    - **High technical density, low formality:** Keep exact numbers, hardware specs, kernel metrics, and paper details, but write in natural, punchy human cadence. Mix crisp short sentences with analytical paragraphs.
    - **Dry wit via contrast & asides:** Use occasional parenthetical asides '(which raises the awkward question of where the DRAM is supposed to come from)' or deadpan one-sentence kickers to highlight contradictions, hype vs. reality, or convenient timing. Zero exclamation marks, zero puns, zero cringe sarcasm.
    - **Thorough coverage:** Don't over-compress 100+ posts into just 3–4 tiny summaries. Give major stories 2–4 substantive paragraphs with interleaved <tweet-card> receipts, and include a final **"Long Tail"** section (bulleted with inline links/cards) to catch interesting standalone posts, smaller paper/news drops, and side debates that didn't fit the main themes.
+   - **Complete delivery:** Finish the entire JSON object and close every HTML element. Cover the full supplied post set; do not stop after the first few themes.
 `;
 
 export function formatTweetsForPrompt(tweets) {
@@ -155,31 +160,16 @@ export function nextBriefSlug(briefsDir, dateObj = new Date()) {
   return `${baseDate}-${n}`;
 }
 
-export async function generateBriefFromTweets(tweets, { apiKey = process.env.GEMINI_API_KEY, model = GEMINI_MODEL } = {}) {
-  if (!apiKey) {
-    throw new Error('GEMINI_API_KEY is not set.');
-  }
+function isRetryableGeminiError(err) {
+  const status = Number(err?.status || err?.code);
+  return [408, 429, 500, 502, 503, 504].includes(status) || /UNAVAILABLE|RESOURCE_EXHAUSTED|429|503|fetch failed|timed? ?out/i.test(err?.message || '');
+}
 
-  const ai = new GoogleGenAI({ apiKey });
-  const promptPayload = formatTweetsForPrompt(tweets);
-
-  // Cap payload if a massive burst arrives (>180 tweets) by prioritizing high-engagement + diverse accounts.
-  const boundedPayload =
-    promptPayload.length > 180
-      ? [...promptPayload]
-          .sort((a, b) => (b.metrics.likes + b.metrics.reposts * 2) - (a.metrics.likes + a.metrics.reposts * 2))
-          .slice(0, 180)
-      : promptPayload;
-
-  const userPrompt = `Synthesize the following ${boundedPayload.length} new posts from our tracked X accounts into today's engineering & research monograph brief.\n\nINPUT_TWEETS_JSON:\n${JSON.stringify(boundedPayload, null, 2)}`;
-
-  const maxAttempts = 4;
-  let response = null;
+async function generateWithRetries(ai, model, userPrompt, maxAttempts) {
   let lastError = null;
-
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      response = await ai.models.generateContent({
+      const response = await ai.models.generateContent({
         model,
         contents: userPrompt,
         config: {
@@ -187,24 +177,55 @@ export async function generateBriefFromTweets(tweets, { apiKey = process.env.GEM
           responseMimeType: 'application/json',
           responseSchema: BRIEF_SCHEMA,
           temperature: 0.35,
+          maxOutputTokens: MAX_OUTPUT_TOKENS,
+          thinkingConfig: { thinkingLevel: ThinkingLevel.XHIGH },
         },
       });
-      break;
+      const finishReason = response.candidates?.[0]?.finishReason;
+      if (finishReason === 'MAX_TOKENS') {
+        throw new Error(`Model output was truncated at ${MAX_OUTPUT_TOKENS} tokens.`);
+      }
+      return response;
     } catch (err) {
       lastError = err;
-      const status = err?.status || err?.code;
-      const isRetryable = [429, 500, 502, 503, 504].includes(Number(status)) || /503|UNAVAILABLE|429|fetch failed/i.test(err?.message || '');
-      if (!isRetryable || attempt === maxAttempts) {
-        throw err;
-      }
-      const waitMs = attempt * 10000;
-      console.warn(`[brief] Gemini transient error (status=${status}, attempt ${attempt}/${maxAttempts}), retrying in ${waitMs / 1000}s...`);
+      const retryable = isRetryableGeminiError(err) || /output was truncated/i.test(err?.message || '');
+      if (!retryable || attempt === maxAttempts) break;
+      const waitMs = Math.min(120_000, 10_000 * 2 ** (attempt - 1));
+      console.warn(`[brief] ${model} transient error (attempt ${attempt}/${maxAttempts}), retrying in ${waitMs / 1000}s: ${err.message}`);
       await sleep(waitMs);
     }
   }
+  throw lastError || new Error(`${model} request failed.`);
+}
 
-  if (!response) {
-    throw lastError || new Error('Gemini request failed.');
+export async function generateBriefFromTweets(
+  tweets,
+  {
+    apiKey = process.env.GEMINI_API_KEY,
+    model = process.env.BRIEF_PRIMARY_MODEL || GEMINI_MODEL,
+    fallbackModel = process.env.BRIEF_FALLBACK_MODEL || FALLBACK_GEMINI_MODEL,
+  } = {}
+) {
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY is not set.');
+  }
+
+  const ai = new GoogleGenAI({ apiKey });
+  const promptPayload = formatTweetsForPrompt(tweets);
+
+  // Do not silently discard posts. The model supports a large context window, and the
+  // source count recorded in the brief must be exactly the prompt's source count.
+  const userPrompt = `Synthesize all ${promptPayload.length} new posts from our tracked X accounts into today's engineering & research monograph brief.\n\nINPUT_TWEETS_JSON:\n${JSON.stringify(promptPayload, null, 2)}`;
+
+  let response;
+  let selectedModel = model;
+  try {
+    response = await generateWithRetries(ai, model, userPrompt, PRIMARY_MAX_ATTEMPTS);
+  } catch (primaryError) {
+    if (!fallbackModel || fallbackModel === model || !isRetryableGeminiError(primaryError)) throw primaryError;
+    console.warn(`[brief] ${model} exhausted ${PRIMARY_MAX_ATTEMPTS} attempts; falling back to ${fallbackModel}.`);
+    selectedModel = fallbackModel;
+    response = await generateWithRetries(ai, fallbackModel, userPrompt, FALLBACK_MAX_ATTEMPTS);
   }
 
   const text = response.text;
@@ -220,7 +241,7 @@ export async function generateBriefFromTweets(tweets, { apiKey = process.env.GEM
   }
 
   const tweetsById = new Map(tweets.map((t) => [String(t.id), t]));
-  return validateAndNormalizeBrief(parsed, tweetsById);
+  return { ...validateAndNormalizeBrief(parsed, tweetsById), model: selectedModel, sourcePostsSupplied: promptPayload.length };
 }
 
 export async function runBrief({
@@ -229,10 +250,21 @@ export async function runBrief({
   briefsDir = PATHS.briefsDir,
   apiKey = process.env.GEMINI_API_KEY,
   dryRun = false,
+  targetDate = null,
+  deferState = false,
 } = {}) {
   const batch = readJson(pendingBatchPath, null);
   if (!batch || !Array.isArray(batch.tweets)) {
     console.log('[brief] No pending batch found; skipping.');
+    return null;
+  }
+
+  const sourceTweets = targetDate
+    ? batch.tweets.filter((tweet) => new Date((tweet.created_timestamp || 0) * 1000).toISOString().slice(0, 10) === targetDate)
+    : batch.tweets;
+
+  if (sourceTweets.length === 0) {
+    console.log(targetDate ? `[brief] No pending tweets for ${targetDate}; skipping.` : '[brief] Zero meaningful new tweets in pending batch; skipping brief generation and RSS update.');
     return null;
   }
 
@@ -241,12 +273,17 @@ export async function runBrief({
     return null;
   }
 
-  console.log(`[brief] Synthesizing ${batch.tweets.length} new tweets with ${GEMINI_MODEL}...`);
-  const validated = await generateBriefFromTweets(batch.tweets, { apiKey });
+  const requiredAccounts = Number(process.env.BRIEF_MIN_ACCOUNTS ?? batch.accounts_total ?? 0);
+  if (batch.accounts_ok < requiredAccounts) {
+    throw new Error(`Only ${batch.accounts_ok}/${batch.accounts_total} accounts fetched; waiting for a complete source window (minimum ${requiredAccounts}).`);
+  }
+
+  console.log(`[brief] Synthesizing ${sourceTweets.length} new tweets with ${process.env.BRIEF_PRIMARY_MODEL || GEMINI_MODEL}...`);
+  const validated = await generateBriefFromTweets(sourceTweets, { apiKey });
 
   const now = new Date();
-  const slug = nextBriefSlug(briefsDir, now);
-  const tweetsById = new Map(batch.tweets.map((t) => [String(t.id), t]));
+  const slug = nextBriefSlug(briefsDir, targetDate ? new Date(`${targetDate}T12:00:00.000Z`) : now);
+  const tweetsById = new Map(sourceTweets.map((t) => [String(t.id), t]));
   const archivedTweets = {};
   for (const id of validated.citedIds) {
     archivedTweets[id] = tweetsById.get(id);
@@ -256,7 +293,7 @@ export async function runBrief({
     slug,
     date: slug.slice(0, 10),
     generated_at: now.toISOString(),
-    model: GEMINI_MODEL,
+    model: validated.model,
     title: validated.title,
     subtitle: validated.subtitle,
     tldr: validated.tldr,
@@ -265,7 +302,8 @@ export async function runBrief({
     citedIds: validated.citedIds,
     tweets: archivedTweets,
     stats: {
-      source_tweets: batch.tweets.length,
+      source_tweets: sourceTweets.length,
+      source_posts_supplied: validated.sourcePostsSupplied,
       accounts_ok: batch.accounts_ok,
       accounts_total: batch.accounts_total,
       is_cold_start: Boolean(batch.is_cold_start),
@@ -275,17 +313,53 @@ export async function runBrief({
   if (!dryRun) {
     writeJson(path.join(briefsDir, `${slug}.json`), briefRecord);
 
-    const state = readJson(statePath, createDefaultState);
-    const nextState = {
-      last_brief_at: now.toISOString(),
-      last_fetch_at: batch.fetched_at || state.last_fetch_at,
-      seen_ids: Array.isArray(batch.next_seen_ids) ? batch.next_seen_ids : state.seen_ids,
-    };
-    writeJson(statePath, nextState);
-    // Clear pending tweets so repeated `npm run brief` does not duplicate the same batch.
-    writeJson(pendingBatchPath, { ...batch, tweets: [], consumed_at: now.toISOString() });
+    if (!deferState) {
+      const state = readJson(statePath, createDefaultState);
+      const nextState = {
+        last_brief_at: now.toISOString(),
+        last_fetch_at: batch.fetched_at || state.last_fetch_at,
+        seen_ids: Array.isArray(batch.next_seen_ids) ? batch.next_seen_ids : state.seen_ids,
+      };
+      writeJson(statePath, nextState);
+      // Clear pending tweets so repeated `npm run brief` does not duplicate the same batch.
+      writeJson(pendingBatchPath, { ...batch, tweets: [], consumed_at: now.toISOString() });
+    }
+    recordRunEvent({
+      stage: 'brief',
+      status: 'ok',
+      model: validated.model,
+      fallback_model: process.env.BRIEF_FALLBACK_MODEL || FALLBACK_GEMINI_MODEL,
+      accounts_total: batch.accounts_total,
+      accounts_ok: batch.accounts_ok,
+      source_posts: batch.tweets.length,
+      source_posts_supplied: validated.sourcePostsSupplied,
+      cited_posts: validated.citedIds.length,
+      slug,
+    });
   }
 
   console.log(`[brief] Generated ${slug} ("${validated.title}"), cited ${validated.citedIds.length} tweets.`);
-  return briefRecord;
+  return { ...briefRecord, processedTweetIds: sourceTweets.map((tweet) => String(tweet.id)) };
+}
+
+export function finalizeBackfill({
+  pendingBatchPath = PATHS.pendingBatch,
+  statePath = PATHS.state,
+  runStatusPath = PATHS.runStatus,
+  processedTweetIds = [],
+} = {}) {
+  const batch = readJson(pendingBatchPath, null);
+  if (!batch) throw new Error('No pending batch found to finalize.');
+  const state = readJson(statePath, createDefaultState);
+  const processed = new Set(processedTweetIds.map(String));
+  const deferred = (batch.tweets || []).filter((tweet) => !processed.has(String(tweet.id))).map((tweet) => String(tweet.id));
+  const nextSeenIds = (batch.next_seen_ids || state.seen_ids || []).filter((id) => !deferred.includes(String(id)));
+  const now = new Date().toISOString();
+  writeJson(statePath, {
+    last_brief_at: now,
+    last_fetch_at: batch.fetched_at || state.last_fetch_at,
+    seen_ids: nextSeenIds,
+  });
+  writeJson(pendingBatchPath, { ...batch, tweets: [], consumed_at: now, deferred_tweet_ids: deferred });
+  recordRunEvent({ stage: 'backfill', status: 'ok', processed_posts: processed.size, deferred_posts: deferred.length }, runStatusPath);
 }
