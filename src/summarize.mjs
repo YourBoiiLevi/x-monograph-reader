@@ -165,6 +165,11 @@ function isRetryableGeminiError(err) {
   return [408, 429, 500, 502, 503, 504].includes(status) || /UNAVAILABLE|RESOURCE_EXHAUSTED|429|503|fetch failed|timed? ?out/i.test(err?.message || '');
 }
 
+export function maximumThinkingLevel(model) {
+  // Gemini 3.8 Flash's highest supported level is HIGH; Hydrogen accepts XHIGH.
+  return /flash/i.test(model) ? ThinkingLevel.HIGH : ThinkingLevel.XHIGH;
+}
+
 async function generateWithRetries(ai, model, userPrompt, maxAttempts) {
   let lastError = null;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
@@ -178,7 +183,7 @@ async function generateWithRetries(ai, model, userPrompt, maxAttempts) {
           responseSchema: BRIEF_SCHEMA,
           temperature: 0.35,
           maxOutputTokens: MAX_OUTPUT_TOKENS,
-          thinkingConfig: { thinkingLevel: ThinkingLevel.XHIGH },
+          thinkingConfig: { thinkingLevel: maximumThinkingLevel(model) },
         },
       });
       const finishReason = response.candidates?.[0]?.finishReason;

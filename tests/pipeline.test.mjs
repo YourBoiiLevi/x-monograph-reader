@@ -12,7 +12,7 @@ import {
   updateReaderCache,
 } from '../src/fetch.mjs';
 import { replaceTweetCards } from '../src/render-card.mjs';
-import { finalizeBackfill, validateAndNormalizeBrief } from '../src/summarize.mjs';
+import { finalizeBackfill, maximumThinkingLevel, validateAndNormalizeBrief } from '../src/summarize.mjs';
 import { writeJson } from '../src/utils.mjs';
 
 test('normalizeTweet captures photos, gifs/videos, quotes, and reposts', () => {
@@ -81,6 +81,11 @@ test('fetchAccountTimeline makes four exponential-backoff retries for transient 
   assert.equal(calls, 5);
   assert.deepEqual(waits, [1500, 3000, 6000, 12000]);
   assert.deepEqual(result, [{ id: '1' }]);
+});
+
+test('uses each model family’s maximum supported thinking level', () => {
+  assert.equal(maximumThinkingLevel('gemini-4-hydrogen'), 'XHIGH');
+  assert.equal(maximumThinkingLevel('gemini-3.8-flash'), 'HIGH');
 });
 
 test('finalizeBackfill marks only generated posts as seen', () => {
