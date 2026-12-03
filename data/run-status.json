@@ -1,13 +1,30 @@
 {
-  "updated_at": "2026-12-02T19:25:02.652Z",
+  "updated_at": "2026-12-03T02:49:39.062Z",
   "latest": {
-    "at": "2026-12-02T19:25:02.652Z",
+    "at": "2026-12-03T02:49:39.062Z",
     "stage": "error",
     "status": "failed",
     "command": "brief",
-    "error": "{\"error\":{\"code\":400,\"message\":\"Thinking level XHIGH is not supported for this model. Please retry with other thinking level.\",\"status\":\"INVALID_ARGUMENT\"}}"
+    "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
   },
   "history": [
+    {
+      "at": "2026-12-03T02:49:39.062Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "at": "2026-12-03T02:39:58.364Z",
+      "stage": "fetch",
+      "status": "ok",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "accounts_failed": [],
+      "source_posts": 262,
+      "fetched_at": "2026-12-03T02:39:19.611Z"
+    },
     {
       "at": "2026-12-02T19:25:02.652Z",
       "stage": "error",
