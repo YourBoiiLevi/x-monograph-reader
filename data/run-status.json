@@ -1,13 +1,42 @@
 {
-  "updated_at": "2026-12-03T02:49:39.062Z",
+  "updated_at": "2026-12-04T04:39:03.735Z",
   "latest": {
-    "at": "2026-12-03T02:49:39.062Z",
-    "stage": "error",
-    "status": "failed",
-    "command": "brief",
-    "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    "at": "2026-12-04T04:39:03.735Z",
+    "stage": "brief",
+    "status": "ok",
+    "model": "gemini-4-hydrogen",
+    "fallback_model": "gemini-3.8-flash",
+    "accounts_total": 19,
+    "accounts_ok": 19,
+    "source_posts": 280,
+    "source_posts_supplied": 280,
+    "cited_posts": 12,
+    "slug": "2026-12-04"
   },
   "history": [
+    {
+      "at": "2026-12-04T04:39:03.735Z",
+      "stage": "brief",
+      "status": "ok",
+      "model": "gemini-4-hydrogen",
+      "fallback_model": "gemini-3.8-flash",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "source_posts": 280,
+      "source_posts_supplied": 280,
+      "cited_posts": 12,
+      "slug": "2026-12-04"
+    },
+    {
+      "at": "2026-12-04T04:33:40.649Z",
+      "stage": "fetch",
+      "status": "ok",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "accounts_failed": [],
+      "source_posts": 280,
+      "fetched_at": "2026-12-04T04:32:19.429Z"
+    },
     {
       "at": "2026-12-03T02:49:39.062Z",
       "stage": "error",

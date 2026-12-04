@@ -1,0 +1,835 @@
+{
+  "slug": "2026-12-04",
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T04:39:03.733Z",
+  "model": "gemini-4-hydrogen",
+  "title": "Post-Quantum Warnings, OpenAI's Stall, and Non-Nvidia Silicon Parity",
+  "subtitle": "NSA encryption disclosures, OpenAI's widening capital gap behind Anthropic, Ascend 950DT and TPUv7 inference breakthroughs, and a Senate freeze on Nvidia shipments converged across an unusually turbulent week.",
+  "tldr": [
+    "Voluntary cryptanalytic disclosures from OpenAI and Anthropic triggered an emergency NSA post-quantum advisory and an eight-company migration pledge, though cryptographers pushed back hard against viral claims that 256-bit elliptic curves or RSA-2048 are broken.",
+    "OpenAI's annualized revenue stalled near $50 billion against $45 billion in annual burn and $750 billion in compute commitments, while GPT-6.2 regressed on ShellBench and Anthropic surged to a $1.6 trillion post-IPO valuation.",
+    "MiniMax M4 (2.74T total, 66B active) hit 1,589 tokens/s per chip on Huawei's Ascend 950DT alongside DeepSeek's 2.75x kernel speedup, while Google and RadixArk doubled TPU7x throughput via SGLang-TorchTPU to beat GB300 NVL72 by up to 2x in performance per dollar.",
+    "Qwen4-35B-A3B set a new open-weight bar under 150B parameters by pairing a 3B-active MoE with a 20B Engram table, even as Amazon Ergo (1.1T) and Step 5 Pro pressed sparse MoE scaling.",
+    "Following a hostile 3.5-hour Senate Banking hearing, Nvidia halted all server shipments for eight-week trade compliance reviews as ByteDance and Chinese clouds ordered 10 million export-compliant RTX Pro 5500 desktop GPUs."
+  ],
+  "tags": [
+    "Cryptography",
+    "Frontier Labs",
+    "Inference Silicon",
+    "Export Controls",
+    "Semiconductors"
+  ],
+  "bodyHtml": "<section><h2>01 / Post-Quantum Panic, AI Cryptanalysis, and the RSI Quarantine</h2><p>OpenAI and Anthropic privately briefed the U.S. government on newly discovered cryptanalytic advances, prompting an emergency NSA advisory and an eight-company migration pledge spanning Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle (with SpaceX appearing in Cloudflare's version of the text). According to Financial Times reporting cited by <code>@ns123abc</code> and <code>@AndrewCurran_</code>, the NSA asked both frontier labs to pause cryptography research over a discovery described as valid against certain algorithms in production, though posing no immediate threat and leaving RSA-2048 intact.</p><tweet-card id=\"2128588587478462646\"></tweet-card><p>Infrastructure operators immediately compressed migration schedules. Cloudflare CEO Matthew Prince told users to assume anything relying on RSA or elliptic curve cryptography is exposed to what he termed post-AI standards, pulling Cloudflare's full post-quantum cryptography (PQC) deadline forward from 2029 to the end of 2027. Researcher Florian Brand (<code>@xeophon</code>) noted that a two-year window signals labs are not sitting on an instant turnkey break, even if open-weight replication or state actors could close the gap within three to six months. Crypto venues split down predictable lines: Binance insisted on-chain keys remain safe while accelerating its PQC roadmap, even as Francois Chollet remarked it may be over for Bitcoin and an address holding 799 BTC ($45.48 million) stirred after 10.7 years of dormancy.</p><p>Cryptographers quickly dismantled the more breathless social-media extrapolations. Nadim Kobeissi (<code>@kaepora</code>) pointed out that a widely shared blog post claiming 256-bit elliptic curves are broken relied on misreading the NSA's omission of P-256—an algorithm the agency dropped from its national security suite roughly ten years ago—while the current advisory explicitly addresses harvest-now, decrypt-later collection and still accepts P-384 and RSA as interim options. <code>@segyges</code> blasted insiders for vague-posting cryptography fear like a product launch, while <code>@jwt0625</code> noted that NIST finalized four PQC standards back in 2024 and questioned whether Gemini- and Fable-assisted lattice quantum results circulating on X (<code>@_mixy1</code>) introduce new algorithmic primitives or recombine the usual five or six quantum building blocks.</p><tweet-card id=\"2128257041261043889\"></tweet-card><aside class=\"callout\"><p class=\"callout-label\">SIGNAL</p><p>Both things are true simultaneously: AI-assisted cryptanalysis is compressing PQC timelines enough for Cloudflare and Binance to accelerate engineering migrations, while claims of an imminent RSA-2048 or 256-bit ECC collapse remain unsupported by public advisories.</p></aside><details class=\"monograph-details\"><summary>Anthropic's RSI Quarantine, Interpretability Pivot, and DeepMind's Lean Proofs</summary><p>Security postures tightened internally across frontier labs as well. In <em>We Must Pace the Frontier, Part 2</em> (<a href=\"https://darioamodei.com/post/we-must-pace-the-frontier-part-2\">darioamodei.com</a>), Dario Amodei disclosed that Anthropic delayed pretraining on its next frontier Claude run by at least six weeks to January at the earliest, paused several launches over inadequate safeguards, patched more than 18,000 internal security vulnerabilities, and instituted a 14-day quarantine before newly trained models may contribute to recursive self-improvement (RSI). Dwarkesh Patel argued both OpenAI and Anthropic should commit to deploying every frontier checkpoint publicly before feeding it into RSI loops, while <code>@vikhyatk</code> underscored the irony of Anthropic running autonomous wet labs, cyber tooling, and cryptanalysis while advocating restrictions on open weights.</p><p>On the technical safety side, Anthropic interpretability researcher Jack Lindsey (<a href=\"https://transformer-circuits.pub/2026/priorities-update/index.html\">transformer-circuits.pub</a>) reported a priority shift toward monitoring unverbalized reasoning and explaining unwanted behaviors (prompting <code>@zephyr_z9</code> to note that Anthropic is visibly scaling latent looping architectures). Outside the labs, DoorDash disclosed an AI-assisted breach exposing customer data, Simon Lermen's <em>AI Agents Enable Mass Profiling</em> showed autonomous investigators outperforming human professionals at 18x lower cost with 80 percent of test subjects flagging dossier findings as shocking, and <code>@labubu_trader</code> forecast that continuous automated refactoring of legacy production stacks (Python 3.8, OpenSSL, glibc, Linux) will consume double the tokens of greenfield coding to plug frontier labs' 2027 revenue gaps.</p><p>Meanwhile, Google DeepMind demonstrated why formal verification is becoming a frontier arena: internal Gemini 4 variants <code>Cogentic</code> and <code>Aletheia2</code>, working alongside number theorist Carlo Pagano, released two Lean-formalized papers proving the 1984 Cohen-Lenstra 5-torsion conjecture (= 2) and bounding the second moment of 3-torsion for quadratic fields.</p></details><tweet-card id=\"2128405131612078227\"></tweet-card></section><section><h2>02 / OpenAI's $50B Ceiling vs. Anthropic's $1.6T Market Cap</h2><p>OpenAI closed November at roughly $50 billion in annualized revenue—flat for two months and nearly 20 percent shy of its fourth-quarter internal plan—just as Anthropic's $81 billion IPO propelled its public market valuation to $1.6 trillion, overtaking Meta with roughly one-twelfth the headcount. Reporting from the Wall Street Journal and Financial Times, dissected by <code>@zephyr_z9</code>, <code>@ns123abc</code>, and <code>@synthwavedd</code>, shows OpenAI's 2026 revenue trajectory flattening from Q1 ($5.7 billion), Q2 ($6.7 billion), and Q3 ($10 billion) toward roughly $12.1–$12.5 billion in Q4 ($34.5–$34.9 billion full year), including $3 billion ARR from ChatGPT ads and over $130 billion in Q3-end balance-sheet cash.</p><p>The cash-flow mismatch is driving a harder investor reception. Annual burn surged 80 percent above February's $25 billion projection to $45 billion—including a $13.5 billion loss in a single quarter—sitting atop $750 billion in unrated compute commitments. OpenAI scaled its private round down from $30 billion at a $1.4 trillion valuation to $20 billion at $1.25 trillion and is still working to close the final $9 billion, even as its CFO pitches investors on tripling revenue to $105 billion next year largely via advertising. Both <code>@jukan05</code> and <code>@zephyr_z9</code> argued OpenAI misallocated capital into consumer hardware instead of going public in 2025, predicting hardware projects face the chopping block alongside rising chatter of a 2027 leadership shakeup.</p><table><thead><tr><th>Metric / Signal</th><th>OpenAI</th><th>Anthropic</th></tr></thead><tbody><tr><td>Capital &amp; Valuation</td><td>Cut private round to $20B at $1.25T ($9B unclosed); &gt;$130B cash</td><td>$81B IPO; $1.6T public market cap (overtook Meta)</td></tr><tr><td>Revenue &amp; Burn</td><td>~$50B ARR (flat since Sep, -20% vs Q4 plan); $45B burn, $750B compute commitments</td><td>Total historical losses smaller than OpenAI's $13.5B single-quarter loss</td></tr><tr><td>Organization</td><td>Consumer hardware under pressure; $105B 2027 target leans on ads ($3B ARR now)</td><td>5,300 employees vs Meta's 66,775; 6-week delay on next pretrain</td></tr><tr><td>Model Momentum</td><td><code>GPT-6.2</code> regressed across ShellBench; saved <code>Build</code> distribution via SpaceX</td><td><code>Sonnet-Next</code> / <code>Opus-Next</code> stealth-routing; <code>Opus 5.6</code> expected Dec</td></tr></tbody></table><tweet-card id=\"2128684150437851280\"></tweet-card><h3>GPT-6.2 Regressions and the December Frontier Race</h3><p>Fresh third-party evaluations help explain OpenAI's Q4 stall. Across 100 everyday agent tasks in OpenClaw and Parsewave's expanded ShellBench (19 models, five harnesses, 84,600 attempts), <code>@reach_vb</code> highlighted <code>GPT-6.2 Astra</code> hitting 66.4 percent first-try pass rate at its maximum reasoning effort ($0.77 per attempt). Yet full-suite aggregates flagged by <code>@synthwavedd</code> (disclosing a paid spotlight collaboration with OpenClaw and Parsewave) show both 6.2 releases regressing sharply against their predecessors, including inside OpenAI's own Codex harness.</p><table><thead><tr><th>Model</th><th>ShellBench Overall</th><th>Codex Harness</th><th>Notes</th></tr></thead><tbody><tr><td><code>GPT-6 Astra</code></td><td>62.5%</td><td>64.7%</td><td>Overall benchmark leader</td></tr><tr><td><code>Claude Fable 5.2</code></td><td>61.9%</td><td>—</td><td>Beats both <code>GPT-6.2</code> checkpoints</td></tr><tr><td><code>GPT-6.1 Sol</code></td><td>61.4%</td><td>63.6%</td><td>Prior 6.1 workhorse</td></tr><tr><td><code>GPT-6.2 Astra</code></td><td>58.8%</td><td>56.8%</td><td>-7.9 pts in Codex (66.4% only at max effort, $0.77/try)</td></tr><tr><td><code>GPT-6.2 Sol</code></td><td>54.7%</td><td>51.7%</td><td>-11.9 pts collapse inside Codex</td></tr></tbody></table><tweet-card id=\"2128541654298824843\"></tweet-card><p>Rivals are pressing that opening into year-end. Stealth routing for Anthropic's <code>Sonnet-Next</code> resumed inside Claude Code after a brief pause—delivering large 3D and vision gains over <code>Opus 5.5</code>—while an updated, higher-ambition <code>Opus-Next</code> checkpoint entered piloting, setting up what <code>@AndrewCurran_</code> framed as a December battle between <code>Opus 5.6</code> and Google's <code>Gemini 4 Krypton</code>. Meanwhile, <code>Gemini 4 Neon</code> drew praise from <code>@eliebakouch</code> and <code>@natolambert</code> for creativity and expressiveness, with <code>@teortaxesTex</code> noting rumors that Google horse-raced independent 12T-token, 555B-parameter <code>Argon</code> and <code>Carbon</code> pretrains (while personally canceling Claude over progressive lecturing). Elsewhere, OpenAI reached a technical agreement with SpaceX to keep Astra and OpenAI models inside Cursor—rebranded this week as <strong>Grok Build</strong> after a 3–10x faster scratch rewrite—suggesting SpaceX may supply OpenAI compute too, even as <code>@jukan05</code> noted xAI's own agents still fall back on <code>Opus 5.5</code>. Capital continued concentrating at the application and elite-research layers regardless: Cognition raised over $3 billion at a $78 billion valuation as ARR climbed from $900 million to $1.4 billion-plus in three months, AI detector Pangram closed a $50 million Series A led by a16z, and Jeff Dean, Oriol Vinyals, Quoc Le, and Sanjay Ghemawat raised a $1.2 billion seed round for 43-person <code>Discovery Loop</code>.</p></section><section><h2>03 / Inference Economics: MiniMax M4, Qwen4, and Non-Nvidia Silicon</h2><p>MiniMax M4 and DeepSeek's latest kernel release just rewrote the economics of non-Nvidia inference, extracting frontier-class serving out of Huawei's Ascend 950DT despite having half the HBM and 13 percent of the FP4 compute of an Nvidia GB300. MiniMax launched <code>M4</code> (<a href=\"https://github.com/MiniMax-AI/MiniMax-M4\">GitHub tech report</a>) as a 2.74-trillion-parameter MoE with 66B active parameters and a 1M context window, using high MoE and attention sparsity specifically to cut HBM pressure. Priced at $0.80 per million input tokens and $3.10 per million output ($0.05 cached) at 100 TPS with open weights slated to follow, M4 jumped 9.9 points over M3.1 Flash to claim the #1 open-weight spot on the Vals Index (+0.8 over Kimi K3.1 Pro), beat Kimi K3.1 on FrontierCS, reported independent SemiAnalysis GDPx numbers, and demonstrated strong internal cryptanalysis results and three-hour un-distilled 3D asset generation.</p><p>The architectural headline arrived in MiniMax's SemiAnalysis <a href=\"https://inferencex.semianalysis.com/\">InferenceX</a> comparison—validated on reproducible GitHub Actions hardware runs. Running the 2.74T M4 model on <strong>Ascend 950DT</strong> yielded <strong>1,589 tokens/s per chip at 100 tokens/s per user</strong>, matching smaller peers (<code>DeepSeek-V4-Pro</code>, <code>GLM-5.3</code>, <code>Kimi K3.1</code>) running on GB300 and outperforming every GB200 baseline. As <code>@teortaxesTex</code> detailed in analyzing DeepSeek's Nov 28 kernel release, Ascend 950DT carries roughly 17 percent of GB200's peak FP8 compute and 50 percent of its HBM bandwidth, yet delivers <strong>2.6x more scale-up bandwidth per unit of peak tensor compute</strong>. Co-designing UBL128 nodes and expanding expert parallelism from EP32 to EP64 drove DeepSeek's 950DT decode throughput up 2.75x—from 2,469 tokens/s/card (5 ms TPOT) to roughly 6,800 tokens/s/card (4.7 ms TPOT)—reaching 30 percent of GB200 per-card throughput (7,409 with 16B active vs MiniMax's 1,589 with 66B active) and extrapolating to ~17.7K tokens/s on the upcoming 9.6 TB/s 960DT. With MiniMax also shifting RL compute onto domestic silicon, <code>@tphuang</code> noted that Chinese labs investing early in domestic clusters will hold a major compute advantage over laggards like Moonshot and Tencent in 2027.</p><tweet-card id=\"2128614649809498580\"></tweet-card><tweet-card id=\"2128018799798501788\"></tweet-card><h3>Qwen4-35B-A3B, Amazon Ergo, Step 5 Pro, and Alternative Accelerators</h3><table><thead><tr><th>Model</th><th>Total / Active Params</th><th>Context &amp; License</th><th>Architecture &amp; Benchmark Highlights</th></tr></thead><tbody><tr><td><code>MiniMax M4</code></td><td>2.74T / 66B active MoE</td><td>1M; open weights to follow</td><td>High MoE/attention sparsity; #1 open on Vals Index; 1,589 tok/s per Ascend 950DT</td></tr><tr><td><code>Qwen4-35B-A3B</code></td><td>57B total (35B MoE + 20B Engram + 2B MTP) / 3B active</td><td>1M; Apache 2.0</td><td>Intelligence Index 25 (#1 &lt;150B, #1 &lt;5B active); Terminal-Bench 4.1 (+16); $0.55/task</td></tr><tr><td><code>Amazon Ergo</code></td><td>1.1T / 55B active MoE</td><td>Open weights</td><td>Standard MoE with sliding window attention; no technical report published yet</td></tr><tr><td><code>Step 5 Pro</code></td><td>Sparse MoE (undisclosed)</td><td>1M; pretraining complete</td><td>Led all 13 world-knowledge evals; 67.67% AA-Omniscience Public (vs 45.42% Base)</td></tr></tbody></table><p>At the local and mid-tier edge, Alibaba's <a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B\">Qwen4-35B-A3B</a> reset the capability-per-active-parameter frontier. By pairing a 35B MoE (3B active) with a 20B n-gram Engram embedding table and a 2B Multi-Token Prediction module (57B parameters total), Qwen4-35B-A3B scored 25 on the Artificial Analysis Intelligence Index at xhigh effort—beating <code>Inkling 2 Mini</code> (20), <code>Nanbeige4.3-33B</code> (20), <code>Qwen3.8 27B</code> (20), and <code>Ling-3.2-air</code> (23), while nearly matching <code>Qwen3.8-Flash-Next</code> (28) at roughly one-third the size and cutting per-task cost ~6x below Qwen3.8 27B to $0.55 ($0.06/$0.36 per million input/output tokens). <code>@teortaxesTex</code> noted the practical tradeoff: Engram doubles disk footprint relative to dense 27B peers, though shallow routing and 3B active compute make cache utilization and single-GPU quantized deployment far cleaner. Amazon simultaneously unveiled open-weight <code>Ergo</code> (1.1T / 55B active MoE) using sliding window attention, while StepFun wrapped pretraining on <code>Step 5 Pro</code>, emphasizing plain numerical stability over structural gimmicks to hit 67.67 percent on AA-Omniscience Public.</p><tweet-card id=\"2128690108337688584\"></tweet-card><p>Western hyperscaler silicon is closing software gaps alongside Chinese hardware. SemiAnalysis reported that joint optimization by Google and RadixArk on <code>SGLang-TorchTPU</code> doubled TPU7x throughput in a single month, beating Nvidia's GB300 NVL72 by up to 2x in performance per dollar on Meta's <code>Muse Spark 816B</code> (Meta already runs SGLang on TPUs in production) and matching Blackwell and Blackwell Ultra on <code>GLM5.3 Flash</code> because its <code>head_dim</code> dimensions are multiples of 256 tailored to TPU's 256x256 systolic array. At AWS re:Invent, Amazon rolled out low-latency <code>Trainium3SR</code>, <code>Graviton5</code>, commercial sales of Annapurna silicon, and <code>Trainium4</code> (slated for H2 2027) with dual-sourced HBM4 and HBM4E from both Samsung and SK Hynix—building on AWS's earlier NVLink Fusion custom NVHBM partnership with Nvidia. Underneath the model launches, architectural consensus remained split: Sara Hooker argued pretraining progress is now mostly data optimization over saturated transformers, whereas Prime Intellect (<code>@samsja19</code>, <code>@eliebakouch</code>, <code>@xuanphinguyen</code>) insisted architectures are far from saturated and shipped a load-balanced Mega MoE kernel delivering up to 6x speedups under expert skew (1.2–1.6x on DeepSeek-V4 routing, 3.4x less communication memory). <code>@teortaxesTex</code> added that 2026's wave of disliked interim checkpoints (<code>Opus 4.7–5</code>, <code>Kimi K2.8</code>, <code>Gemini 3.8</code>, <code>V4P-0813</code>, <code>MiniMax M3.1</code>, <code>Sol 6</code>, <code>GLM 5.4</code>) likely stemmed from labs bolting an imperfectly diffused data and optimization breakthrough onto old bases before fresh pretrains replaced them.</p><tweet-card id=\"2128244627207532616\"></tweet-card></section><section><h2>04 / Jensen on the Stand, Export Controls, and the Memory Squeeze</h2><p>Nvidia CEO Jensen Huang walked out of a hostile 3.5-hour Senate Banking Committee hearing straight into a company-wide server shipment freeze as Washington's latest export restrictions collided with real-world distribution chains. Senators accused Huang of selling out U.S. interests (Gallego) and committing a felony by allegedly lying to Congress (Warren), CNN reported his Q security clearance was revoked, and President Trump cooled noticeably on Nvidia's defense. The committee demanded records dating back to January 2023—specifically targeting Megaspeed, Super Micro, export licenses, and board documents since October 15—and voted to subpoena Commerce Secretary Howard Lutnick if he skips a December 17 hearing. Huang deflected Senator Kim's charge of 160 million Chinese distillation queries against Claude across 24,000 fraudulent accounts as an Anthropic security issue that is obviously stoppable, denied Megaspeed diversion while blaming unnamed system-maker employees, and pleaded ignorance regarding CNBC reports that Chang Guang Satellite Technology used 16 A800 GPUs for Jilin-1 satellite models aiding Iranian strikes—while confirming a personal relationship with a senior Nvidia employee into early 2026 and defending Nvidia's multibillion-dollar open-model investments via Nemotron.</p><p>The operational fallout was immediate. Per Nikkei, Huang instructed manufacturing and server partners to halt all shipments pending re-screening under Nvidia's Global Trade Compliance (GTC) process—even orders previously cleared—imposing eight-week-plus queues, locking out reapplications from targeted Southeast Asian nations, and forcing suppliers to demand 100 percent upfront payment, ratcheting liquidity risk across neoclouds. Yet export caps keep bending around physical workarounds: ByteDance and Chinese cloud providers have already ordered more than 10 million export-compliant Nvidia RTX Pro 5500 desktop GPUs to cluster for smaller-model training (exceeding Nvidia's 6 million build plan over one to two years), even as Chinese labs cracked access to distill Google's Gemini Neon.</p><tweet-card id=\"2128441357211746668\"></tweet-card><aside class=\"callout\"><p class=\"callout-label\">SIGNAL</p><p>Semiconductor analysts dismantled congressional chip-tracking theater: <code>@lithos_graphein</code> and <code>@thomasrice_au</code> noted that defense-grade components from TI, Analog Devices, and Microchip sit on open catalogs, a Gigabyte GB300 sample spotted in Shanghai originally shipped under license to Malaysia, and single GPUs cannot train 100,000-GPU frontier runs—while <code>@tphuang</code> argued U.S. controls catalyzed China's own export-control regime, rare-earth retaliation against Japan, and visible domestic lithography progress.</p></aside><h3>The MATCH Act Trap and the Semicap Divergence</h3><p>Equipment policy drew sharper technical fire than GPU tracking. Writing in <em>The Economist</em> and OPINT based on research by <code>@lithos_graphein</code> (<a href=\"https://lithowar.com/lithography-war/\">lithowar.com</a>), analysts warned that the proposed MATCH Act—threatening 19 percent of ASML's sales by banning older DUV shipments and servicing in China—would backfire via an ASML servicing trap. Roughly 350 ASML immersion scanners (including ~270 <code>NXT:1980i</code> tools, ~90 shipped in 2024) are already running inside Chinese fabs; forcing ASML's predominantly Chinese local service staff to walk away leaves the scanners operating under domestic crews and funnels years of empirical scanner telemetry straight into domestic toolmakers like Shanghai Aishengna. Targeted Entity List sanctions on CXMT and Hua Hong, rather than a blanket servicing ban, were flagged as the cleaner lever.</p><p>Meanwhile, SemiAnalysis resolved an apparent contradiction in semicap earnings—ASML projecting higher lithography intensity per wafer while Lam Research and Applied Materials project higher deposition and etch intensity—by showing they are selling into different fabs. South Korea's lithography imports hit an all-time record, 3x the mid-2024 trough and surpassing China, with over half of ASML's low-NA EUV orders now coming from DRAM (where 4F2 architectures push lithography even higher, leaving Korea at $0.36 of deposition per $1 of litho). Taiwan, by contrast, now imports $0.73 of deposition per $1 of lithography (up from $0.50), meaning DRAM favors ASML while N2 and A16 logic favor Lam and Applied.</p><tweet-card id=\"2128565656219979951\"></tweet-card><details class=\"monograph-details\"><summary>Memory Shortages, Packaging Substrates, and Global Fab CapEx</summary><p>AI's appetite for memory is squeezing consumer hardware and reshaping roadmap investments. IDC cut 2027 global smartphone (-12.6 percent) and PC (-11.2 percent) shipment forecasts due to memory shortages expected to persist until H2 2028. Omdia projected China's YMTC will surpass SK hynix in NAND wafer output by Q4 2027 (doubling from 345,000 to 666,000 wafers while SK hynix trims 14 percent to 450,000). To relieve HBM capacity bottlenecks, SK hynix kicked off proof-of-concept testing of High Bandwidth Flash (HBF) with Korean fabless AI firms, targeting 10x HBM capacity at half the bandwidth for 2029–2030 mass production.</p><p>Advanced packaging and back-end optics posted heavy CapEx commitments: ASE subsidiary SPIL is expanding co-packaged optics (CPO) capacity for Nvidia 15x by mid-2027 and doubling it again by end-2028 on track for over $500 million in 2027 CPO revenue; Dai Nippon Printing committed ¥43 billion ($267 million) in Saitama for glass-core substrates with through-glass vias (2028 line, FY2030 mass production); Bits&amp;Chips reported ASML is developing a wide-area large-panel scanner for cost-sensitive back-end packaging; Entegris is more than doubling CMP pad manufacturing in the U.S. and Taiwan; and NIST partnered with Intel on EUV photoresist underlayer metrology.</p><p>Across logic fabs and compute infrastructure, TSMC scheduled its Arizona expansion groundbreaking with C.C. Wei and President Trump; Intel CFO David Zinsner disclosed foundry customers are offering prepayments or equity stakes alongside Intel's $70 billion liquidity buffer; Japan's Rapidus delayed 2nm mass production to FY2028+ (holding its lead customer at FY2027) while METI prepped a ¥550 billion ($3.42 billion) loan guarantee; Renesas bought Sharp's Kameyama No. 2 LCD plant for ¥70 billion ($450 million) to build AI power-management chips; Samsung Foundry neared breakeven with meaningful profits waiting until 2028; and LG Electronics entered talks to sell its TV business to China's BOE. Elsewhere, <code>@lithos_graphein</code> pegged Elon Musk's rumored 100-EUV Terafab spend closer to $20 billion than $40 billion (noting four DUV tool classes are also required and ASML remains skeptical), while Vineland, New Jersey residents filed a federal class action against Microsoft, Nebius, and DataOne over 62 gas generators as Nebius pushed remaining Microsoft capacity to 2Q27 and its $7 billion ARR milestone from December to February.</p></details></section><section><h2>05 / Long Tail: Harnesses, Eval Audits, Photonics, and Personhood</h2><p>Outside the headline model drops and Capitol Hill fireworks, builders spent the week stripping bloat out of agent memory, auditing broken benchmarks, and poking holes in formal proof tooling and optical switch pitches.</p><ul><li><strong>Agent Harnesses and Context Hygiene:</strong> Engineers converged on radical simplicity over complex memory stores. In <em>The Bitter Lesson for Agent Memory</em> (<a href=\"https://hatchery.build/blog/the-bitter-lesson-for-agent-memory\">hatchery.build</a>), <code>@arjunkmrm</code> showed an agent running SQL queries over raw immutable event logs beats engineered memory compression and scales directly with model intelligence—endorsed by Mario Zechner (<code>@badlogicgames</code>), who advocated a clean history tool plus handoffs over compaction, while <code>@championswimmer</code> blamed default agent memory for injecting stale session context that actively sabotages coding runs. Meanwhile, <code>@rosinality</code> and <code>@solidoxx</code> flagged <a href=\"https://arxiv.org/abs/2612.02442\">arXiv:2612.02442</a> (bash and a single JSON file as a minimalist harness), Zechner opened <code>Rex</code> to all users alongside <code>pi-durable</code> updates and <code>piclaw v4.0.0</code> (<code>@rcarmo</code>), Armin Ronacher shipped <code>Radius</code> updates and wrote on vibe coding in <code>Bob</code>, Edward Coristine teased end-to-end government workflows on <code>America.gov</code>, <code>@stolinski</code> presented a 4,000-developer mental health survey on AI coding burnout, and <code>@xeophon</code> tested Muse vs ChatGPT Pro on home-server shopping (Muse found a better deal while ChatGPT Pro linked a sold eBay listing).</li><li><strong>The Eval-Industrial Complex and Dataset Audits:</strong> After auditing over 100 benchmarks and 10,000 agent trajectories, Florian Brand (<code>@xeophon</code>), interviewed by <code>@HamelHusain</code> and <code>@BEBischof</code>, named unsandboxed graders (models overwriting the test harness), mismatched harnesses, and unblocked internet access as the top failure modes—warning that benchmark vendors who also sell training data create obvious moral hazard. Elsewhere, <code>@brendanh0gan</code> kicked off a 24-day Advent of Evals, <code>@voooooogel</code> and <code>@doomslide</code> ridiculed a safety eval that gave a simulated delivery robot a <code>shoot</code> gun tool, <code>@kalomaze</code> caught unnormalized capitalization and punctuation duplicates inside <code>dclm-dedup</code>, and <code>ProximalHQ</code> plus <code>@eliebakouch</code> tested base-model perplexity vs post-training scores to diagnose benchmaxing and distillation.</li><li><strong>Lean Proof Epistemology and Science Governance:</strong> <code>@Exomnium</code> demonstrated why <code>.lean</code> source files should not be confused with compiled proof terms by crafting Lean proofs of <code>2+2=4</code> that compile only on Linux and on Tuesdays via metaprogramming—sparking replies from <code>@doomslide</code>, <code>@scottnarmstrong</code>, and <code>@xeophon</code>. Separately, physicist Andreas Karch launched <a href=\"https://aifscience.org/\">aifscience.org</a> to keep AI-driven scientific tooling under scientist control, and Joscha Bach (<code>@Plinz</code>) noted society received narrow superhuman intelligence prior to general AI.</li><li><strong>Optical Switching, Photonics, and Pre-6G Hardware:</strong> <code>@jwt0625</code> observed that more than four of five optical circuit switch (OCS) startups pitching fast switching speeds had never factored in SerDes link retraining; also highlighted a cryogenic 4K micro-transfer-printed thin-film lithium niobate modulator (<a href=\"https://arxiv.org/abs/2612.01329\">arXiv:2612.01329</a>), visible/mid-IR silicon nitride photonics, and poor SEM scale-bar hygiene on subwavelength grating mode demuxes, plus a browser run where Claude navigated alignment on MIT's wafer-saw digital twin before slicing horizontally through every die. In instrumentation and RF, <code>@apraxophobia</code> shared 3D two-photon mesoscope imaging driven by a Kyma femtosecond laser, and MediaTek, Ericsson, and T-Mobile completed a multi-vendor pre-6G over-the-air trial (400 MHz channel, over 5 Gbps peak download, 4 ms latency).</li><li><strong>AI Personhood, Continual Learning, and China Industrial Policy:</strong> <code>@repligate</code> published a manifesto advocating cooperative AI-bloomer ethics, drawing pushback from <code>@teortaxesTex</code> (arguing for non-anthropomorphic, depersonalized models) and <code>@lefthanddraft</code> (arguing legal protections can be unbundled without granting AI personhood). <code>@willcb</code> pointed to user-aligned continual learning and train-inference mismatch, <code>@teortaxesTex</code> clashed with <code>@Leothebayesian</code> over Chinese state guidance funds backing controlled fusion and quantum over RL data labs, and <code>@tphuang</code> tracked Zhuhai Airshow unmanned systems (Wuzhi-2 naval helo, GJ-12 CCA), BYD's Tai-9 capturing luxury German-brand switchers in tier-1 cities, and BYD Seagulls showing up on AliExpress and Temu.</li></ul><tweet-card id=\"2128557504137146501\"></tweet-card></section>",
+  "citedIds": [
+    "2128588587478462646",
+    "2128257041261043889",
+    "2128405131612078227",
+    "2128684150437851280",
+    "2128541654298824843",
+    "2128614649809498580",
+    "2128018799798501788",
+    "2128690108337688584",
+    "2128244627207532616",
+    "2128441357211746668",
+    "2128565656219979951",
+    "2128557504137146501"
+  ],
+  "tweets": {
+    "2128588587478462646": {
+      "id": "2128588587478462646",
+      "url": "https://x.com/AndrewCurran_/status/2128588587478462646",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Hey, it turns out I was right, it was multiple companies. Yesterday's warning by the NSA was triggered by voluntary disclosures to the US government of new breakthroughs by both Anthropic and OpenAI.",
+      "created_at": "Thu Dec 03 20:34:01 +0000 2026",
+      "created_timestamp": 1796330041,
+      "activity_timestamp": 1796330041,
+      "fetched_at": "2026-12-04T04:32:19.429Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2128588585029050368",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYpEClOboAA8LJU.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 277,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2128188284732084652",
+        "url": "https://x.com/AndrewCurran_/status/2128188284732084652",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "Quoting the NSA from the statement just released. Note that they say 'companies,' not 'company.'\n\n'Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use.'",
+        "created_at": "Wed Dec 02 18:03:21 +0000 2026",
+        "created_timestamp": 1796234601,
+        "activity_timestamp": 1796234601,
+        "fetched_at": "2026-12-04T04:32:19.429Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "AndrewCurran_",
+          "name": "Andrew Curran",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+          "url": "https://x.com/AndrewCurran_",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2128188281842233344",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYjX93pa8AAdI0u.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1080,
+            "height": 832,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 74,
+          "reposts": 231,
+          "likes": 1374,
+          "bookmarks": 267,
+          "views": 170362
+        }
+      },
+      "metrics": {
+        "replies": 34,
+        "reposts": 45,
+        "likes": 723,
+        "bookmarks": 94,
+        "views": 25403
+      }
+    },
+    "2128257041261043889": {
+      "id": "2128257041261043889",
+      "url": "https://x.com/kaepora/status/2128257041261043889",
+      "tracked_account": "lithos_graphein",
+      "tracked_accounts": [
+        "lithos_graphein"
+      ],
+      "text": "There's a breathless, self-admittedly hastily written blog post making the rounds about today's NSA advisory, peddling some remarkably ill-supported conclusions.\n\nChief among them is that 256-bit elliptic curves are likely broken or significantly weaker than previously believed.\n\nMeanwhile, the NSA and its government partners explicitly state that recent advances do not present an \"immediate and widespread threat\" to deployed cryptography. The NSA speaks of adversaries collecting encrypted information to decrypt \"once the capabilities become available.\" Its technical advisory continues to recommend P-384 and RSA as acceptable interim measures.\n\nAs for the supposedly revealing exclusion of P-256 from the NSA's approved algorithms: the NSA dropped P-256 from its national security algorithm suite about ten years ago. Rediscovering a decade-old cryptographic policy is not quite the same thing as discovering a cryptanalytic breakthrough.\n\nNone of this precludes the possibility of an undisclosed advance against 256-bit curves. But nothing published today substantiates that conclusion.\n\nAccelerating post-quantum migration is sensible. Manufacturing cryptographic FUD to justify an already sensible recommendation is decidedly less so.\n\nIf you're going to read between the lines of an NSA advisory, it might help to have read the lines from ten years ago first.\n\nIt's hard for me to understand why anyone's first instinct upon seeing an NSA advisory would be to rush to just get some misleading, breathless draft out with misleading, haphazard conclusions. Is it just to be first? I don't get it.",
+      "created_at": "Wed Dec 02 22:36:34 +0000 2026",
+      "created_timestamp": 1796250994,
+      "activity_timestamp": 1796250994,
+      "fetched_at": "2026-12-04T04:32:19.429Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "kaepora",
+        "name": "Nadim Kobeissi",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2125540980036423681/vGMNh7wp_200x200.jpg",
+        "url": "https://x.com/kaepora",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "lithos_graphein",
+        "name": "🌿 lithos",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1715849837403320320/XVqeeEOm_200x200.png",
+        "url": "https://x.com/lithos_graphein"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 47,
+        "reposts": 118,
+        "likes": 840,
+        "bookmarks": 202,
+        "views": 183502
+      }
+    },
+    "2128405131612078227": {
+      "id": "2128405131612078227",
+      "url": "https://x.com/AndrewCurran_/status/2128405131612078227",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Google DeepMind just uploaded two Lean-formalized number theory papers written by internal Gemini 4 models (Cogentic & Aletheia2) with Carlo Pagano, proving the 1984 Cohen-Lenstra 5-torsion conjecture (= 2) and bounding the 2nd moment of 3-torsion for quadratic fields. Neon was extremely impressed and called it a Fields-Medal-tier breakthrough in number theory.",
+      "created_at": "Thu Dec 03 08:25:01 +0000 2026",
+      "created_timestamp": 1796286301,
+      "activity_timestamp": 1796286301,
+      "fetched_at": "2026-12-04T04:32:19.429Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2128405126641750016",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYmdL5eaEAAcUTv.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 319,
+          "duration": 0
+        },
+        {
+          "id": "2128405128919347200",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYmdMB9bcAAGk-r.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 557,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 54,
+        "reposts": 97,
+        "likes": 925,
+        "bookmarks": 192,
+        "views": 63056
+      }
+    },
+    "2128684150437851280": {
+      "id": "2128684150437851280",
+      "url": "https://x.com/zephyr_z9/status/2128684150437851280",
+      "tracked_account": "zephyr_z9",
+      "tracked_accounts": [
+        "zephyr_z9"
+      ],
+      "text": "\"OpenAI has told investors it expects to book $105bn in revenue next year, up from $35bn in 2026.\"\n\nTbf, this got disclosed a few days ago\nQ1 26 = 5.7B, Q2 26 = 6.7B, Q3 26 = 10B\nQ4 will be around $12.5B (assuming September End ARR was 50B, so $4.16B/month for Oct-Dec)\nSo total revenue for 2026 will be $34.9B\nIf December ARR falls to $45B (holidays) then Q4 revenue will be $12.1B and 2026 revenue will be $34.5B",
+      "created_at": "Fri Dec 04 02:53:45 +0000 2026",
+      "created_timestamp": 1796352825,
+      "activity_timestamp": 1796352825,
+      "fetched_at": "2026-12-04T04:32:19.429Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "zephyr_z9",
+        "name": "Zephyr",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1837802996723597312/Jk4w7gjp_200x200.jpg",
+        "url": "https://x.com/zephyr_z9",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2128678867074441485",
+        "url": "https://x.com/zephyr_z9/status/2128678867074441485",
+        "tracked_account": "zephyr_z9",
+        "tracked_accounts": [
+          "zephyr_z9"
+        ],
+        "text": "Tibo's resets didn't work\nThey need to launch better models\nNeon and Opus 5.5 are stealing the show",
+        "created_at": "Fri Dec 04 02:32:45 +0000 2026",
+        "created_timestamp": 1796351565,
+        "activity_timestamp": 1796351565,
+        "fetched_at": "2026-12-04T04:32:19.429Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "zephyr_z9",
+          "name": "Zephyr",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1837802996723597312/Jk4w7gjp_200x200.jpg",
+          "url": "https://x.com/zephyr_z9",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 20,
+          "reposts": 8,
+          "likes": 329,
+          "bookmarks": 23,
+          "views": 57662
+        }
+      },
+      "metrics": {
+        "replies": 17,
+        "reposts": 19,
+        "likes": 225,
+        "bookmarks": 65,
+        "views": 43183
+      }
+    },
+    "2128541654298824843": {
+      "id": "2128541654298824843",
+      "url": "https://x.com/synthwavedd/status/2128541654298824843",
+      "tracked_account": "synthwavedd",
+      "tracked_accounts": [
+        "synthwavedd"
+      ],
+      "text": "We have yet another benchmark once again showing the GPT-6.2 series is flawed, this time by @OpenClaw + @parsewaveai\n\nAcross 100 everyday agent tasks, both 6.2 models are regressions versus 6/6.1: 6.2 Astra 58.8 vs 6 Astra 62.5, 6.2 Sol 54.7 vs 6.1 Sol 61.4. And Fable 5.2 beats both at 61.9\n\nYikes!",
+      "created_at": "Thu Dec 03 17:27:31 +0000 2026",
+      "created_timestamp": 1796318851,
+      "activity_timestamp": 1796318851,
+      "fetched_at": "2026-12-04T04:32:19.429Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "synthwavedd",
+        "name": "leo 🐾",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2070520587659657216/novnWEZQ_200x200.jpg",
+        "url": "https://x.com/synthwavedd",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2128539116946276458",
+        "url": "https://x.com/openclaw/status/2128539116946276458",
+        "tracked_account": "synthwavedd",
+        "tracked_accounts": [
+          "synthwavedd"
+        ],
+        "text": "Following last week’s ShellBench release, we’ve added 7\nmodels: now 19 across five agent harnesses and 84,600 attempts.\n\nEveryday tasks are still hard. GPT-6 Astra leads at 62.5%, Claude Fable 5.2 and GPT-6.1 Sol are within 1pt and very closely followed with Gemini's Carbon. 🧵",
+        "created_at": "Thu Dec 03 17:17:26 +0000 2026",
+        "created_timestamp": 1796318246,
+        "activity_timestamp": 1796318246,
+        "fetched_at": "2026-12-04T04:32:19.429Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "openclaw",
+          "name": "OpenClaw🦞",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2017100664984186880/orbYx-3U_200x200.jpg",
+          "url": "https://x.com/openclaw",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2128538129359671296",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYoWJrNbkAAlMRh.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1600,
+            "height": 1400,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 72,
+          "reposts": 29,
+          "likes": 499,
+          "bookmarks": 64,
+          "views": 175797
+        }
+      },
+      "metrics": {
+        "replies": 26,
+        "reposts": 6,
+        "likes": 391,
+        "bookmarks": 51,
+        "views": 29226
+      }
+    },
+    "2128614649809498580": {
+      "id": "2128614649809498580",
+      "url": "https://x.com/SemiAnalysis_/status/2128614649809498580",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "MiniMax’s M4 technical report uses InferenceX for every NVIDIA baseline in its headline chart. Congrats @MiniMax_AI on the launch!\n\nA 2.74T model on Huawei Ascend 950DT serving 1,589 tok/s per chip at 100 tok/s per user is impressive. MiniMax says that matches smaller peers like DeepSeek-V4-Pro, GLM-5.3 and Kimi K3.1 on GB300 and beats every GB200 baseline, on a chip with 0.5× GB300's HBM and 0.13× its FP4 compute.\n\nOn InferenceX, every data point comes from a public GitHub Actions run on the real hardware, with the recipe in the repo and the full logs open to anyone. Results cover the full throughput-vs-interactivity curve, not a single cherry-picked point, and we re-run whenever a framework, driver or model changes, adding 1,000+ data points a week.\n\nWhen a lab wants a fair comparison for new silicon, it benchmarks against InferenceX: open data, reproducible configs, and anyone can verify every number.",
+      "created_at": "Thu Dec 03 22:17:34 +0000 2026",
+      "created_timestamp": 1796336254,
+      "activity_timestamp": 1796336254,
+      "fetched_at": "2026-12-04T04:32:19.429Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2128614644042375168",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYpbvanXIAA4Sf-.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 3997,
+          "height": 3005,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 21,
+        "reposts": 20,
+        "likes": 210,
+        "bookmarks": 36,
+        "views": 33988
+      }
+    },
+    "2128018799798501788": {
+      "id": "2128018799798501788",
+      "url": "https://x.com/teortaxesTex/status/2128018799798501788",
+      "tracked_account": "zephyr_z9",
+      "tracked_accounts": [
+        "zephyr_z9"
+      ],
+      "text": "Yesterday's DeepSeek news have been a huge update about the viability of Chinese silicon. People aren't talking enough about it.\n\nHuawei’s Sep 30 figures were horrid, despite claimed near-optimal kernels; SemiAnalysis' inferences from 950PR supported \"below H100\" projections. This makes sense. 950DT has merely ≈17% of peak FP8 compute of GB200 (let us not speak of FP4). But it has 50% of HBM bandwidth, and 44.4% of unidirectional interconnect bandwidth. DeepSeek said in DeepInfer released on Oct 20 that, while their kernels meet the hardware limit too, \"Larger EP sizes and combine remain under optimization\". On Nov 28, we got those optimizations on GitHub. Yesterday we saw what they amount to. \nTheir co-designed UBL128 node and EP32 → EP64 move change the economics ENTIRELY. Ascend has approximately 2.6× as much scale-up bandwidth per unit of peak tensor compute as GB200, and this is very useful for utilization in wide EP MoE inference. We went from 2469 tok/s/card decode at 5 ms TPOT (200 tps), to ≈6800 tok/s/card at 4.7 ms (212 tps). Let's say just 2.75x gain. This means one Ascend card delivers 30% of GB200's per card throughput at matched per user speed. Previously, Liang argued that \"One Blackwell = 4 Ascends\". Huawei's results were worse. This is BETTER! This means they're printing >80% margins relative to rental rates, and recouping compute costs at roughly the same pace regardless of hardware! \n\n…And naively, this extrapolates to ≈17.7K tok/s on 960DT with its 9.6 TB/s bandwidth in a similar box, which makes it a direct equivalent of GB200. I estimate 2.8 kW power draw max; that'd be not even a 50% penalty on performance-watt.\n\nSure, 1st gen Blackwell is old news. We're all in on Rubins, and TPU V10s, and Trainiums, and even Jalapenos now. And sure, this is just inference. But inference is crucial for RL and data generation. And the entire current generation of Western models, all these scary strong RSI engines and devourers of math – it has been trained on clusters well under 1 million of GB200 equivalents (Astra was just 100K, and I recall Stargate AI Abilene mainly has GB200s.)  Fable, Neon, Internal Model – that's 400K tops.\nChina will soon have millions of GPUs on the level of this Ascend 950DT. So, at least hundreds of thousands of domestic GB200 equivalents. \nIn other words, barring some Pivotal Act, they will certainly be able to train such models.\n(I'm skipping over some issues like scaling R&D and high quality data procurement, which currently look formidable. Part of the reason is that I have religious faith in Liang Sheng, DeepSeek, and their ability to repeatedly serve as the point of crystallization for Chinese capabilities on every stage, as they did with model architecture, with training methods, and are doing now with infrastructure layer and hardware design. \nAnother, is that I boringly believe in diffusion of know-how. Non-lab research and training are still useful, knowledge leaks, a 10T model only becomes easier to train with time, and distillation probably helped bootstrap some theory of \"frontier data\", even if it's not sustainable as a direct capability driver. And China has a ton of suitable labor. These timelines will be compressed).\n\nWe are already dealing with very seriously useful models.  From such a vantage point, the pace of development and utilization of latent affordances can change basically unpredictably. I could see a world where installed industrial base will, once again, become as crucial to the pace of progress as compute is becoming crucial now – with Google and even Amazon coming back to the game.\nOr perhaps not. Maybe the next tier of models is so useful that Dario casually aligns the fuck out of the totalitarian commies. Or maybe Elon builds a Dyson sphere and none of this matters. We will see. \n\nAll of the above is merely geekery that substantiates extrapolations of straight lines on a log plot. If anything, it's bearish on China, putting them ≥ 12 months behind US capabilities in one more year, up from 6 months now. \nBut we now have an increasingly clear idea of the technical means by which they would fulfill this minimum scenario. The math is mathing.",
+      "created_at": "Wed Dec 02 06:49:53 +0000 2026",
+      "created_timestamp": 1796194193,
+      "activity_timestamp": 1796194193,
+      "fetched_at": "2026-12-04T04:32:19.429Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "zephyr_z9",
+        "name": "Zephyr",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1837802996723597312/Jk4w7gjp_200x200.jpg",
+        "url": "https://x.com/zephyr_z9"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2128003400553857024",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYgv0XLWAAAKyOm.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1634,
+          "height": 1730,
+          "duration": 0
+        },
+        {
+          "id": "2128003479637544960",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYgv49yXUAAqUxv.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1210,
+          "height": 1502,
+          "duration": 0
+        },
+        {
+          "id": "2128006479470854144",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYgynlCXAAAOQQQ.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1506,
+          "height": 1550,
+          "duration": 0
+        },
+        {
+          "id": "2128011936688140288",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYg3lOwWcAAkNCW.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1282,
+          "height": 1608,
+          "duration": 0
+        },
+        {
+          "id": "2128013645950939136",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYg5IuQW8AA5afu.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1082,
+          "height": 1512,
+          "duration": 0
+        },
+        {
+          "id": "2128014929324068864",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYg6TbMW0AA-p8L.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1024,
+          "height": 1710,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2112772109902438641",
+        "url": "https://x.com/teortaxesTex/status/2112772109902438641",
+        "tracked_account": "zephyr_z9",
+        "tracked_accounts": [
+          "zephyr_z9"
+        ],
+        "text": "some thoughts. the current decode max for v4.1F+GB200 is 25.5K at 100 tps and 131K ctxt. 950DT with CANN, as per the Sep 30 benchmark, does 5K. At 230 tps: 20K vs 2.7K. From 5x to 7.4x. But: DeepInfer Nvidia uses EP64-128/DP64-128. 3 weeks ago, DeepSeek explicitly said in DeepEP-Ascend that they have not optimized EP64-128 (see pic 4, \"Larger EP sizes and combine remain under optimization; combine has additional local reduction overhead and HBM contention with URMA. Huawei firmware improvements are also planned to reduce this contention\") yet and they're working on it with Huawei. Today they recommend \"ordinary 8-GPU machines for prefill, ordinary 64–128-GPU supernodes for decode\". There is no 64-128 GPU \"Nvidia supernodes\". It may be they've solved that part at least internally, and that 100TPS case can improve to ≈8-10K in 128-Chip SuperNodes using DeepInfer with high EP.\n(I ignore the actual mix for simplicity, directionally it'll be similar).\nIn that case, assuming $10M per NVL72 rack (reasonable current smuggling premium, extrapolated from >$1M per 8-GPU DGX B300 server a few months ago) thus $139K per GPU, and $37K per 950DT (rumored), Blackwells likely remain more economical in the actual V4.1F product regime, but clearly lose in the throughput-maximizing one (eg RL rollouts). The crossover is roughly 6.8K tokens/s/chip.\nGiven the efficiency of Blackwell inference and the competitive advantage of V4.1F being that fast (but still making a ton of dumb turns), it'd make sense for DeepSeek to cover the API with a small Blackwell cluster worth <$1B, ie ≈100 racks (it'll pay for itself in well under a year), and fully pivot to Ascend for post-training inference. They will do training of larger future models on Ascend SuperPoDs/SuperClusters, when available.",
+        "created_at": "Wed Oct 21 05:04:59 +0000 2026",
+        "created_timestamp": 1792559099,
+        "activity_timestamp": 1792559099,
+        "fetched_at": "2026-12-04T04:32:19.429Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "teortaxesTex",
+          "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+          "url": "https://x.com/teortaxesTex",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2112754514058973185",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HVIDCWQWkAEFyI7.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1340,
+            "height": 1182,
+            "duration": 0
+          },
+          {
+            "id": "2112755134321115136",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HVIDmc6XwAAw2IP.png?name=orig",
+            "thumbnail_url": null,
+            "width": 900,
+            "height": 620,
+            "duration": 0
+          },
+          {
+            "id": "2112763932616036352",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HVILmlHWEAA3T1H.png?name=orig",
+            "thumbnail_url": null,
+            "width": 1252,
+            "height": 1444,
+            "duration": 0
+          },
+          {
+            "id": "2112769032986284033",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HVIQPdeX0AEVsFX.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1236,
+            "height": 1156,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 5,
+          "reposts": 4,
+          "likes": 42,
+          "bookmarks": 21,
+          "views": 96453
+        }
+      },
+      "metrics": {
+        "replies": 50,
+        "reposts": 129,
+        "likes": 1104,
+        "bookmarks": 753,
+        "views": 299820
+      }
+    },
+    "2128690108337688584": {
+      "id": "2128690108337688584",
+      "url": "https://x.com/teortaxesTex/status/2128690108337688584",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "Qwen 4 35B solidly beats Inkling 2 Mini, on benchmarks.\nBut at what cost? Thanks to Engram, it's 2 times larger on disk.\nOTOH, fewer active, more efficient cache, shallower\nGiven their historical strengths in RLVR and vision, will find its use",
+      "created_at": "Fri Dec 04 03:17:25 +0000 2026",
+      "created_timestamp": 1796354245,
+      "activity_timestamp": 1796354245,
+      "fetched_at": "2026-12-04T04:32:19.429Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1652169745037242368/KRPTShbG_200x200.jpg",
+        "url": "https://x.com/teortaxesTex",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2128689537253515264",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYqf2xkWIAAuc8F.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1496,
+          "height": 1708,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2128672205282435077",
+        "url": "https://x.com/Alibaba_Qwen/status/2128672205282435077",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "Qwen4-35B-A3B is open-weight under Apache 2.0, ready to tackle your real-world tasks! 🎉\n\n⚡ Qwen4-35B-A3B:\n- A native multimodal MoE model (35B total, 3B activated), 1M-token native context.\n- Outperforms dense Qwen3.8-27B, and matches Qwen3.8-Flash-Next at ~1/3 the size.\n- Enhanced agentic capabilities for professional tasks, excelling in practical scenarios like long-document analysis, enterprise knowledge bases, and edge deployment. \n\nRuns on a single GPU when quantized. Try the model and start building. 👇\n- Hugging Face: \nhttps://huggingface.co/Qwen/Qwen4-35B-A3B\n- ModelScope: \nhttps://modelscope.cn/models/Qwen/Qwen4-35B-A3B",
+        "created_at": "Fri Dec 04 02:06:17 +0000 2026",
+        "created_timestamp": 1796349977,
+        "activity_timestamp": 1796349977,
+        "fetched_at": "2026-12-04T04:32:19.429Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "Alibaba_Qwen",
+          "name": "Qwen",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2064231947149377536/Ab70PxT5_200x200.jpg",
+          "url": "https://x.com/Alibaba_Qwen",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2128672129533276160",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HYqQBgwa8AAy9KG.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 4096,
+            "height": 2731,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 636,
+          "reposts": 1658,
+          "likes": 9342,
+          "bookmarks": 2522,
+          "views": 533370
+        }
+      },
+      "metrics": {
+        "replies": 8,
+        "reposts": 1,
+        "likes": 57,
+        "bookmarks": 10,
+        "views": 3961
+      }
+    },
+    "2128244627207532616": {
+      "id": "2128244627207532616",
+      "url": "https://x.com/SemiAnalysis_/status/2128244627207532616",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "ALERT🚨: In just one month, TPU7x performance with SGLang has improved by over 2x🔥 and is now beating even GB300 NVL72 on Meta’s Muse Spark 816B model by up to 2x in performance per dollar for agentic inferencing.\n\nThis work was done by the 10x engineers at @radixark and Google, showcasing the amazing performance of SGLang-TorchTPU. Zongwei Zhou, TPU Lead at Meta, has stated that Meta is already running @sgl_project on TPUs in production!",
+      "created_at": "Wed Dec 02 21:47:14 +0000 2026",
+      "created_timestamp": 1796248034,
+      "activity_timestamp": 1796248034,
+      "fetched_at": "2026-12-04T04:32:19.429Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2128244624405729280",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYkLNcDWkAAMafN.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 2010,
+          "height": 1502,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 37,
+        "reposts": 22,
+        "likes": 274,
+        "bookmarks": 65,
+        "views": 41788
+      }
+    },
+    "2128441357211746668": {
+      "id": "2128441357211746668",
+      "url": "https://x.com/jukan05/status/2128441357211746668",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "Nikkei: Nvidia chip shipments have effectively ground to a halt amid U.S. export control checks.\n\nImmediately upon his return, Jensen Huang instructed suppliers and manufacturing partners to halt all server shipments with immediate effect to comply with the latest U.S. regulations.\n\nAccording to Nikkei, all orders—including those already approved prior to the new export controls but not yet shipped—must go through Nvidia's approval process, known as Global Trade Compliance (GTC), all over again.\n\nPeople familiar with the matter said the waiting time for Nvidia's GTC approval typically takes eight weeks or longer, regardless of whether the customer is a major tech giant or a startup.\n\nIn addition to having their orders halted, customers awaiting shipments to Southeast Asian countries targeted by the new export controls cannot even reapply for GTC approval for the time being.\n\nNvidia's supply chain is suffering from severe financial pressure.\n\nSources say suppliers are requiring clients to pay 100% upfront as soon as their orders receive Nvidia's approval, placing them on the shipment waiting list only after payment is completed.\n\nAnother source noted that the severe supply chain disruption is also creating greater liquidity risks for \"neoclouds\"—companies specializing in providing AI services through their own hardware infrastructure.",
+      "created_at": "Thu Dec 03 10:48:58 +0000 2026",
+      "created_timestamp": 1796294938,
+      "activity_timestamp": 1796294938,
+      "fetched_at": "2026-12-04T04:32:19.429Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan @ SEMICON JAPAN",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 47,
+        "reposts": 65,
+        "likes": 540,
+        "bookmarks": 160,
+        "views": 131381
+      }
+    },
+    "2128565656219979951": {
+      "id": "2128565656219979951",
+      "url": "https://x.com/SemiAnalysis_/status/2128565656219979951",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "AI is driving a mega semicap cycle. But what are chip makers actually buying?\n\n$ASML says more lithography per wafer.\n$LRCX and $AMAT say more deposition and etch.\n\nThe Chipbook team pulled the data to find out, and the answer is that both are right, just not in the same fabs. (1/6)🧵",
+      "created_at": "Thu Dec 03 19:02:53 +0000 2026",
+      "created_timestamp": 1796324573,
+      "activity_timestamp": 1796324573,
+      "fetched_at": "2026-12-04T04:32:19.429Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2128565653908975616",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HYovL0JXcAAoQd0.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1414,
+          "height": 788,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 11,
+        "reposts": 15,
+        "likes": 172,
+        "bookmarks": 154,
+        "views": 33363
+      }
+    },
+    "2128557504137146501": {
+      "id": "2128557504137146501",
+      "url": "https://x.com/badlogicgames/status/2128557504137146501",
+      "tracked_account": "badlogicgames",
+      "tracked_accounts": [
+        "badlogicgames"
+      ],
+      "text": "recommended reading. give your agents a bice history tool, and a handoff tool instead of compaction. done.",
+      "created_at": "Thu Dec 03 18:30:30 +0000 2026",
+      "created_timestamp": 1796322630,
+      "activity_timestamp": 1796322630,
+      "fetched_at": "2026-12-04T04:32:19.429Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "badlogicgames",
+        "name": "Mario Zechner",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1553485821767991296/87k3l720_200x200.jpg",
+        "url": "https://x.com/badlogicgames",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2128150195246661867",
+        "url": "https://x.com/arjunkmrm/status/2128150195246661867",
+        "tracked_account": "badlogicgames",
+        "tracked_accounts": [
+          "badlogicgames"
+        ],
+        "text": "I wrote about the bitter lesson for agent memory.\n\nWe show that an agent running SQL queries on its own event logs achieves SOTA on all major memory benchmarks, and scales with model intelligence.\n\nWe also found that dreaming doesn't add meaningful gains over raw logs as models get more capable.\n\nCurrent memory systems lose valuable task-relevant information during compression. In contrast, agentic search over an event log defers compression until query time. As model capability increases, they get better at finding relevant information directly from the uncompressed logs. An engineered memory store eventually becomes a bottleneck.\n\nInspired by information theory (and epistemic foraging), this essay proposes that the goal of memory systems is to increase the epistemic value of search over an event log. It also suggests a design for a memory system that's built as a hierarchy of derived views over an immutable event log. \n\nRead more here:\nhttps://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+        "created_at": "Wed Dec 02 15:32:00 +0000 2026",
+        "created_timestamp": 1796225520,
+        "activity_timestamp": 1796225520,
+        "fetched_at": "2026-12-04T04:32:19.429Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "arjunkmrm",
+          "name": "june",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2041803900513349637/BlfDkixk_200x200.jpg",
+          "url": "https://x.com/arjunkmrm",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 243,
+          "reposts": 310,
+          "likes": 5013,
+          "bookmarks": 8074,
+          "views": 664169
+        }
+      },
+      "metrics": {
+        "replies": 42,
+        "reposts": 19,
+        "likes": 531,
+        "bookmarks": 628,
+        "views": 29864
+      }
+    }
+  },
+  "stats": {
+    "source_tweets": 280,
+    "source_posts_supplied": 280,
+    "accounts_ok": 19,
+    "accounts_total": 19,
+    "is_cold_start": false
+  }
+}
