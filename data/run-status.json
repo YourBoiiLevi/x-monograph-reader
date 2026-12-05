@@ -1,19 +1,32 @@
 {
-  "updated_at": "2026-12-04T04:39:03.735Z",
+  "updated_at": "2026-12-05T12:16:47.038Z",
   "latest": {
-    "at": "2026-12-04T04:39:03.735Z",
-    "stage": "brief",
-    "status": "ok",
-    "model": "gemini-4-hydrogen",
-    "fallback_model": "gemini-3.8-flash",
-    "accounts_total": 19,
-    "accounts_ok": 19,
-    "source_posts": 280,
-    "source_posts_supplied": 280,
-    "cited_posts": 12,
-    "slug": "2026-12-04"
+    "at": "2026-12-05T12:16:47.038Z",
+    "stage": "error",
+    "status": "failed",
+    "command": "brief",
+    "error": "Only 18/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-05T12:16:47.038Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 18/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-05T12:16:46.871Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 18,
+      "accounts_failed": [
+        "zephyr_z9"
+      ],
+      "source_posts": 194,
+      "fetched_at": "2026-12-05T12:14:26.777Z"
+    },
     {
       "at": "2026-12-04T04:39:03.735Z",
       "stage": "brief",
