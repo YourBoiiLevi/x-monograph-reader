@@ -1,19 +1,42 @@
 {
-  "updated_at": "2026-12-05T13:03:21.271Z",
+  "updated_at": "2026-12-06T12:25:14.545Z",
   "latest": {
-    "at": "2026-12-05T13:03:21.271Z",
+    "at": "2026-12-06T12:25:14.545Z",
     "stage": "brief",
     "status": "ok",
     "model": "gemini-4-hydrogen",
     "fallback_model": "gemini-3.8-flash",
     "accounts_total": 19,
     "accounts_ok": 19,
-    "source_posts": 204,
-    "source_posts_supplied": 204,
+    "source_posts": 132,
+    "source_posts_supplied": 132,
     "cited_posts": 12,
-    "slug": "2026-12-05"
+    "slug": "2026-12-06"
   },
   "history": [
+    {
+      "at": "2026-12-06T12:25:14.545Z",
+      "stage": "brief",
+      "status": "ok",
+      "model": "gemini-4-hydrogen",
+      "fallback_model": "gemini-3.8-flash",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "source_posts": 132,
+      "source_posts_supplied": 132,
+      "cited_posts": 12,
+      "slug": "2026-12-06"
+    },
+    {
+      "at": "2026-12-06T12:13:24.376Z",
+      "stage": "fetch",
+      "status": "ok",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "accounts_failed": [],
+      "source_posts": 132,
+      "fetched_at": "2026-12-06T12:12:01.783Z"
+    },
     {
       "at": "2026-12-05T13:03:21.271Z",
       "stage": "brief",
