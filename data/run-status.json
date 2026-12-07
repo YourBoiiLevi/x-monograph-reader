@@ -1,13 +1,34 @@
 {
-  "updated_at": "2026-12-07T14:21:18.466Z",
+  "updated_at": "2026-12-07T15:22:17.964Z",
   "latest": {
-    "at": "2026-12-07T14:21:18.466Z",
+    "at": "2026-12-07T15:22:17.964Z",
     "stage": "error",
     "status": "failed",
     "command": "brief",
-    "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    "error": "Only 16/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-07T15:22:17.964Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 16/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-07T15:22:17.755Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 16,
+      "accounts_failed": [
+        "lithos_graphein",
+        "willcb",
+        "dnystedt"
+      ],
+      "source_posts": 116,
+      "fetched_at": "2026-12-07T15:19:54.423Z"
+    },
     {
       "at": "2026-12-07T14:21:18.466Z",
       "stage": "error",
