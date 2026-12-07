@@ -1,13 +1,30 @@
 {
-  "updated_at": "2026-12-07T13:59:03.553Z",
+  "updated_at": "2026-12-07T14:21:18.466Z",
   "latest": {
-    "at": "2026-12-07T13:59:03.553Z",
+    "at": "2026-12-07T14:21:18.466Z",
     "stage": "error",
     "status": "failed",
     "command": "brief",
     "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
   },
   "history": [
+    {
+      "at": "2026-12-07T14:21:18.466Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "at": "2026-12-07T14:16:12.742Z",
+      "stage": "fetch",
+      "status": "ok",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "accounts_failed": [],
+      "source_posts": 129,
+      "fetched_at": "2026-12-07T14:14:06.218Z"
+    },
     {
       "at": "2026-12-07T13:59:03.553Z",
       "stage": "error",
