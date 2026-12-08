@@ -1,13 +1,30 @@
 {
-  "updated_at": "2026-12-07T15:22:17.964Z",
+  "updated_at": "2026-12-08T14:45:49.116Z",
   "latest": {
-    "at": "2026-12-07T15:22:17.964Z",
+    "at": "2026-12-08T14:45:49.116Z",
     "stage": "error",
     "status": "failed",
     "command": "brief",
-    "error": "Only 16/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
   },
   "history": [
+    {
+      "at": "2026-12-08T14:45:49.116Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+      "at": "2026-12-08T14:40:30.723Z",
+      "stage": "fetch",
+      "status": "ok",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "accounts_failed": [],
+      "source_posts": 199,
+      "fetched_at": "2026-12-08T14:39:56.139Z"
+    },
     {
       "at": "2026-12-07T15:22:17.964Z",
       "stage": "error",
