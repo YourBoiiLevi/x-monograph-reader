@@ -1,13 +1,42 @@
 {
-  "updated_at": "2026-12-09T17:01:28.509Z",
+  "updated_at": "2026-12-09T17:40:43.845Z",
   "latest": {
-    "at": "2026-12-09T17:01:28.509Z",
-    "stage": "error",
-    "status": "failed",
-    "command": "brief",
-    "error": "Only 18/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    "at": "2026-12-09T17:40:43.845Z",
+    "stage": "brief",
+    "status": "ok",
+    "model": "gemini-3.8-flash",
+    "fallback_model": "gemini-3.8-flash",
+    "accounts_total": 19,
+    "accounts_ok": 19,
+    "source_posts": 126,
+    "source_posts_supplied": 126,
+    "cited_posts": 13,
+    "slug": "2026-12-09"
   },
   "history": [
+    {
+      "at": "2026-12-09T17:40:43.845Z",
+      "stage": "brief",
+      "status": "ok",
+      "model": "gemini-3.8-flash",
+      "fallback_model": "gemini-3.8-flash",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "source_posts": 126,
+      "source_posts_supplied": 126,
+      "cited_posts": 13,
+      "slug": "2026-12-09"
+    },
+    {
+      "at": "2026-12-09T17:23:43.898Z",
+      "stage": "fetch",
+      "status": "ok",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "accounts_failed": [],
+      "source_posts": 126,
+      "fetched_at": "2026-12-09T17:23:03.164Z"
+    },
     {
       "at": "2026-12-09T17:01:28.509Z",
       "stage": "error",
@@ -285,24 +314,6 @@
       "cited_posts": 4,
       "slug": "2026-12-02",
       "note": "Historical run before strict complete-account gating was introduced."
-    },
-    {
-      "at": "2026-12-02T16:15:56.581Z",
-      "stage": "brief",
-      "status": "failed",
-      "accounts_total": 19,
-      "accounts_ok": 18,
-      "source_posts": 237,
-      "error": "gemini-4-hydrogen returned 503 UNAVAILABLE after four attempts."
-    },
-    {
-      "at": "2026-12-01T21:34:28.754Z",
-      "stage": "brief",
-      "status": "failed",
-      "accounts_total": 19,
-      "accounts_ok": 16,
-      "source_posts": 179,
-      "error": "gemini-4-hydrogen returned 503 UNAVAILABLE after four attempts."
     }
   ]
 }
