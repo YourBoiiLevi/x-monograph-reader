@@ -1,13 +1,32 @@
 {
-  "updated_at": "2026-12-10T18:35:13.393Z",
+  "updated_at": "2026-12-10T18:58:23.158Z",
   "latest": {
-    "at": "2026-12-10T18:35:13.393Z",
+    "at": "2026-12-10T18:58:23.158Z",
     "stage": "error",
     "status": "failed",
     "command": "brief",
     "error": "Only 18/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-10T18:58:23.158Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 18/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-10T18:58:22.913Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 18,
+      "accounts_failed": [
+        "synthwavedd"
+      ],
+      "source_posts": 144,
+      "fetched_at": "2026-12-10T18:56:29.377Z"
+    },
     {
       "at": "2026-12-10T18:35:13.393Z",
       "stage": "error",
@@ -285,26 +304,6 @@
       "accounts_failed": [],
       "source_posts": 248,
       "fetched_at": "2026-12-02T19:16:29.022Z"
-    },
-    {
-      "at": "2026-12-02T18:50:43.539Z",
-      "stage": "error",
-      "status": "failed",
-      "command": "backfill",
-      "error": "{\"error\":{\"code\":400,\"message\":\"Thinking level XHIGH is not supported for this model. Please retry with other thinking level.\",\"status\":\"INVALID_ARGUMENT\"}}"
-    },
-    {
-      "at": "2026-12-02T18:44:09.475Z",
-      "stage": "brief",
-      "status": "ok",
-      "model": "gemini-4-hydrogen",
-      "fallback_model": "gemini-3.8-flash",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "source_posts": 247,
-      "source_posts_supplied": 111,
-      "cited_posts": 11,
-      "slug": "2026-12-01"
     }
   ]
 }
