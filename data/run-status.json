@@ -1,19 +1,32 @@
 {
-  "updated_at": "2026-12-09T17:40:43.845Z",
+  "updated_at": "2026-12-10T18:35:13.393Z",
   "latest": {
-    "at": "2026-12-09T17:40:43.845Z",
-    "stage": "brief",
-    "status": "ok",
-    "model": "gemini-3.8-flash",
-    "fallback_model": "gemini-3.8-flash",
-    "accounts_total": 19,
-    "accounts_ok": 19,
-    "source_posts": 126,
-    "source_posts_supplied": 126,
-    "cited_posts": 13,
-    "slug": "2026-12-09"
+    "at": "2026-12-10T18:35:13.393Z",
+    "stage": "error",
+    "status": "failed",
+    "command": "brief",
+    "error": "Only 18/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-10T18:35:13.393Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 18/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-10T18:35:13.137Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 18,
+      "accounts_failed": [
+        "lithos_graphein"
+      ],
+      "source_posts": 145,
+      "fetched_at": "2026-12-10T18:33:27.997Z"
+    },
     {
       "at": "2026-12-09T17:40:43.845Z",
       "stage": "brief",
@@ -292,28 +305,6 @@
       "source_posts_supplied": 111,
       "cited_posts": 11,
       "slug": "2026-12-01"
-    },
-    {
-      "at": "2026-12-02T18:26:44.243Z",
-      "stage": "fetch",
-      "status": "ok",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "accounts_failed": [],
-      "source_posts": 247,
-      "fetched_at": "2026-12-02T18:26:13.392Z"
-    },
-    {
-      "at": "2026-12-02T17:10:07.693Z",
-      "stage": "brief",
-      "status": "degraded-success",
-      "model": "gemini-4-hydrogen",
-      "accounts_total": 19,
-      "accounts_ok": 17,
-      "source_posts": 219,
-      "cited_posts": 4,
-      "slug": "2026-12-02",
-      "note": "Historical run before strict complete-account gating was introduced."
     }
   ]
 }
