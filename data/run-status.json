@@ -1,13 +1,35 @@
 {
-  "updated_at": "2026-12-11T20:10:21.383Z",
+  "updated_at": "2026-12-11T20:55:25.124Z",
   "latest": {
-    "at": "2026-12-11T20:10:21.383Z",
+    "at": "2026-12-11T20:55:25.124Z",
     "stage": "error",
     "status": "failed",
     "command": "brief",
-    "error": "Only 16/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    "error": "Only 15/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-11T20:55:25.124Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 15/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-11T20:55:24.858Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 15,
+      "accounts_failed": [
+        "teortaxesTex",
+        "SemiAnalysis_",
+        "kalomaze",
+        "xeophon"
+      ],
+      "source_posts": 205,
+      "fetched_at": "2026-12-11T20:52:42.804Z"
+    },
     {
       "at": "2026-12-11T20:10:21.383Z",
       "stage": "error",
@@ -292,25 +314,6 @@
       "accounts_failed": [],
       "source_posts": 204,
       "fetched_at": "2026-12-05T12:38:38.199Z"
-    },
-    {
-      "at": "2026-12-05T12:16:47.038Z",
-      "stage": "error",
-      "status": "failed",
-      "command": "brief",
-      "error": "Only 18/19 accounts fetched; waiting for a complete source window (minimum 19)."
-    },
-    {
-      "at": "2026-12-05T12:16:46.871Z",
-      "stage": "fetch",
-      "status": "degraded",
-      "accounts_total": 19,
-      "accounts_ok": 18,
-      "accounts_failed": [
-        "zephyr_z9"
-      ],
-      "source_posts": 194,
-      "fetched_at": "2026-12-05T12:14:26.777Z"
     }
   ]
 }
