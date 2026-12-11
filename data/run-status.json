@@ -1,13 +1,37 @@
 {
-  "updated_at": "2026-12-10T19:43:26.990Z",
+  "updated_at": "2026-12-11T19:54:02.812Z",
   "latest": {
-    "at": "2026-12-10T19:43:26.990Z",
+    "at": "2026-12-11T19:54:02.812Z",
     "stage": "error",
     "status": "failed",
     "command": "brief",
-    "error": "Only 18/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    "error": "Only 13/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-11T19:54:02.812Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 13/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-11T19:54:02.605Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 13,
+      "accounts_failed": [
+        "teortaxesTex",
+        "SemiAnalysis_",
+        "lithos_graphein",
+        "Presidentlin",
+        "AndrewCurran_",
+        "tphuang"
+      ],
+      "source_posts": 155,
+      "fetched_at": "2026-12-11T19:50:19.459Z"
+    },
     {
       "at": "2026-12-10T19:43:26.990Z",
       "stage": "error",
@@ -289,23 +313,6 @@
       "accounts_failed": [],
       "source_posts": 280,
       "fetched_at": "2026-12-04T04:32:19.429Z"
-    },
-    {
-      "at": "2026-12-03T02:49:39.062Z",
-      "stage": "error",
-      "status": "failed",
-      "command": "brief",
-      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
-    },
-    {
-      "at": "2026-12-03T02:39:58.364Z",
-      "stage": "fetch",
-      "status": "ok",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "accounts_failed": [],
-      "source_posts": 262,
-      "fetched_at": "2026-12-03T02:39:19.611Z"
     }
   ]
 }
