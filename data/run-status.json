@@ -1,13 +1,44 @@
 {
-  "updated_at": "2026-12-12T08:34:04.493Z",
+  "updated_at": "2026-12-12T09:33:34.750Z",
   "latest": {
-    "at": "2026-12-12T08:34:04.493Z",
+    "at": "2026-12-12T09:33:34.750Z",
     "stage": "error",
     "status": "failed",
     "command": "backfill",
-    "error": "Only 4/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    "error": "Only 6/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-12T09:33:34.750Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "backfill",
+      "error": "Only 6/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-12T09:33:34.748Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 6,
+      "accounts_failed": [
+        "teortaxesTex",
+        "SemiAnalysis_",
+        "lithos_graphein",
+        "Presidentlin",
+        "zephyr_z9",
+        "ns123abc",
+        "synthwavedd",
+        "eliebakouch",
+        "doomslide",
+        "badlogicgames",
+        "jwt0625",
+        "Lentils80",
+        "dnystedt"
+      ],
+      "source_posts": 76,
+      "fetched_at": "2026-12-12T09:26:53.433Z"
+    },
     {
       "at": "2026-12-12T08:34:04.493Z",
       "stage": "error",
@@ -301,29 +332,6 @@
       "accounts_failed": [],
       "source_posts": 128,
       "fetched_at": "2026-12-07T13:49:06.838Z"
-    },
-    {
-      "at": "2026-12-06T12:25:14.545Z",
-      "stage": "brief",
-      "status": "ok",
-      "model": "gemini-4-hydrogen",
-      "fallback_model": "gemini-3.8-flash",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "source_posts": 132,
-      "source_posts_supplied": 132,
-      "cited_posts": 12,
-      "slug": "2026-12-06"
-    },
-    {
-      "at": "2026-12-06T12:13:24.376Z",
-      "stage": "fetch",
-      "status": "ok",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "accounts_failed": [],
-      "source_posts": 132,
-      "fetched_at": "2026-12-06T12:12:01.783Z"
     }
   ]
 }
