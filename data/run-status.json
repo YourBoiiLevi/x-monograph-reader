@@ -1,13 +1,42 @@
 {
-  "updated_at": "2026-12-12T19:01:46.616Z",
+  "updated_at": "2026-12-12T19:41:55.431Z",
   "latest": {
-    "at": "2026-12-12T19:01:46.616Z",
-    "stage": "error",
-    "status": "failed",
-    "command": "brief",
-    "error": "Only 10/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    "at": "2026-12-12T19:41:55.431Z",
+    "stage": "brief",
+    "status": "ok",
+    "model": "gemini-4-hydrogen",
+    "fallback_model": "gemini-3.8-flash",
+    "accounts_total": 19,
+    "accounts_ok": 19,
+    "source_posts": 283,
+    "source_posts_supplied": 283,
+    "cited_posts": 4,
+    "slug": "2026-12-12"
   },
   "history": [
+    {
+      "at": "2026-12-12T19:41:55.431Z",
+      "stage": "brief",
+      "status": "ok",
+      "model": "gemini-4-hydrogen",
+      "fallback_model": "gemini-3.8-flash",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "source_posts": 283,
+      "source_posts_supplied": 283,
+      "cited_posts": 4,
+      "slug": "2026-12-12"
+    },
+    {
+      "at": "2026-12-12T19:40:19.172Z",
+      "stage": "fetch",
+      "status": "ok",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "accounts_failed": [],
+      "source_posts": 283,
+      "fetched_at": "2026-12-12T19:39:49.889Z"
+    },
     {
       "at": "2026-12-12T19:01:46.616Z",
       "stage": "error",
@@ -328,27 +357,6 @@
       "accounts_failed": [],
       "source_posts": 199,
       "fetched_at": "2026-12-08T14:39:56.139Z"
-    },
-    {
-      "at": "2026-12-07T15:22:17.964Z",
-      "stage": "error",
-      "status": "failed",
-      "command": "brief",
-      "error": "Only 16/19 accounts fetched; waiting for a complete source window (minimum 19)."
-    },
-    {
-      "at": "2026-12-07T15:22:17.755Z",
-      "stage": "fetch",
-      "status": "degraded",
-      "accounts_total": 19,
-      "accounts_ok": 16,
-      "accounts_failed": [
-        "lithos_graphein",
-        "willcb",
-        "dnystedt"
-      ],
-      "source_posts": 116,
-      "fetched_at": "2026-12-07T15:19:54.423Z"
     }
   ]
 }

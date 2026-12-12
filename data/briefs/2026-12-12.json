@@ -1,0 +1,260 @@
+{
+  "slug": "2026-12-12",
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T19:41:55.429Z",
+  "model": "gemini-4-hydrogen",
+  "title": "Looped Transformers, Decoupled Fabs, and the Token-Revenue Trap",
+  "subtitle": "OpenAI's GPT-6.3 Astra and Anthropic's latent-reasoning Model 7 expose a revenue paradox for AI labs just as U.S. export rules target the sub-2nm and cryo-quantum stack.",
+  "tldr": [
+    "GPT-6.3 Astra posts 97.7% on MathArena and cuts nanoGPT training to ~30 seconds, yet remains behind Claude Fable 5.2 on the Intelligence Index while persistent reasoning doubles output tokens (83k vs. 45k) for a 1-point lower score.",
+    "Anthropic's internal Model 7 solved 14k-token reasoning tasks with zero CoT tokens, pointing to looped transformers that boost efficiency—a shift Zephyr links to OpenAI's 42% Q4 enterprise revenue miss as token spend per task drops.",
+    "Effective Dec. 15, Commerce locks down helium cryo-plants (>=1,500 W @ 4.5 K), Cryo-ECAD, optical resonators, and Backside Power Delivery worldwide without exceptions for Taiwan, Israel, or Singapore, as analysts split over whether the MATCH Act hands ASML IP to Shanghai Aishengna.",
+    "Meta and NVIDIA accelerated Vera Rubin NVL72 inference 1.89x in five weeks to 10M tokens/sec per rack on Muse Spark Open, while Moonshot migrated Kimi K3.1 Pro onto a 128-card Huawei Atlas-950 SuperPoD backed by OceanStor M900's 13.8 PB KV-cache racks.",
+    "DRAM export ASPs hit record highs as South Korean chip exports jumped 243.8% YoY in early December, but NAND demand softness pushed SK Hynix to cut equipment orders and freeze fab expansions."
+  ],
+  "tags": [
+    "Frontier Models",
+    "Semiconductors",
+    "Export Controls",
+    "AI Infrastructure",
+    "Robotics & Photonics"
+  ],
+  "bodyHtml": "<section><h2>01 / GPT-6.3 Astra, Looped Reasoning, and the Token-Revenue Trap</h2><p>OpenAI shipped GPT-6.3 Astra to rescue its fourth quarter, only to run straight into the weirdest economic paradox in frontier AI: models that think in latent space instead of English tokens win benchmarks and break revenue forecasts at the same time. Deployed via Azure and priced on third-party surfaces like Grok Build at $8/M input and $40/M output tokens, GPT-6.3 Astra landed alongside a 3x usage bump for ChatGPT Plus, Pro, and Business plans. Traffic surged past historical peaks so quickly that OpenAI had to shuffle compute mid-rollout as default and fast plan tiers slowed down (API latency held steady).</p><p>On technical capability, Astra 6.3 is a decisive step forward over the widely panned 6.2 release, though not an undisputed crown-taker. On MathArena, expected performance jumped to 97.7%, clearing second-place GPT-6.2 Astra (86.4%) by over 11 points, while ArXivLean 11/26 scores doubled Gemini 4 Neon at lower cost. On the nanoGPT speedrun benchmark starting from @KoszarskyB's 5.03-minute baseline to 3.28 loss, Astra trimmed 4.49 minutes off the schedule—hitting target loss in slightly over 30 seconds, effectively tying top human records. It also joined Gemini in native audio and video comprehension and sparked immediate enthusiasm for interactive <code>three.js</code> and Blender 3D workflows (even if Teortaxes and @yacineMTB tore into viral one-shotted physics demos for prioritizing Twitter cosmetics over actual simulation engines). Yet on Artificial Analysis' Intelligence Index, Astra still finished narrowly behind Anthropic's Claude Fable 5.2.</p><p>The architectural headline is OpenAI's new persistent reasoning mode, which replaces discrete effort tiers and lets the model work autonomously on a task for up to 24 hours. The trade-off shows up cleanly in telemetry: Artificial Analysis measured persistent reasoning consuming roughly 83k output tokens per Intelligence Index task versus ~45k at max effort, while scoring one point lower (63 vs. 64). Autonomous stamina and single-shot test-taking are no longer the same axis.</p><tweet-card id=\"2131480908494741941\"></tweet-card><p>That tension between latent depth and visible output tokens widened sharply after Anthropic published its December Risk Report updates on internal Model 7. On the No-CoT Reasoning Index, Model 7 broke off the historical trendline, solving problems without emitting a single token that previously required around 14,000 chain-of-thought tokens on Sonnet 5.5. Both Hugging Face co-founder Thomas Wolf and SemiAnalysis flagged the jump as the unmistakable signature of looped (recurrent) transformers scaling computation inside forward-pass latent space rather than narrating English words. As Wolf noted, chasing lower base-model perplexity and non-verbal scientific domains—from DNA (Evo 2, Carbon-X) to atmospheric grids and Lean proofs—naturally pushes reasoning out of English token streams, raising obvious monitorability headaches before anyone hands these models autonomous R&amp;D loops.</p><tweet-card id=\"2131329946765201627\"></tweet-card><p>Meanwhile, Zephyr argues OpenAI has already been running looped architectures since Astra 6—explaining how GPT-6.3 Astra on Low undercuts DeepSeek 4.1 Flash on price—and connected that efficiency directly to OpenAI's newly leaked Q4 numbers. Per the Wall Street Journal, November overall revenue grew just 3% month-over-month (enterprise +1%, consumer +6%), with enterprise product revenue trailing Q4 targets by 42% and ads missing by 20% after GPT-6.2 Astra flopped hard enough that GitHub, Jane Street, and OpenRouter cut spend by 95% in favor of Gemini 4 Neon. Lower tokens per task plus earlier price cuts starved ARR faster than Jevons' Paradox could refill it—an awkward backdrop for a company reportedly targeting a 1H 2027 IPO while pushing its first hardware reveal out of 2026 into 2027 despite incorporating a China hardware and supply-chain subsidiary.</p><tweet-card id=\"2131644752919675278\"></tweet-card><aside class=\"callout\"><p class=\"callout-label\">SIGNAL</p><p>Distribution moats in AI are looking remarkably thin. Meta just severed $10B-valued agent startup Instinct from WhatsApp, while Google quietly opened its AI Ultra plans to third-party coding harnesses (OpenCode, Amp, Pi) with a hard twist: SemiAnalysis found the third-party pool caps out at ~$100 in API-equivalent Gemini 4 Neon tokens on the $99.99 tier and ~$200 on the $199.99 tier, compared with ~$2,600 and ~$10,400 inside Google's own Antigravity environment. Subsidies now stop cleanly at the first-party harness wall.</p></aside><tweet-card id=\"2131419553854865842\"></tweet-card><table><thead><tr><th>Model / Tier</th><th>Architecture &amp; Mode Signal</th><th>Reported Benchmark / Economics</th><th>Commercial &amp; Harness Posture</th></tr></thead><tbody><tr><td>GPT-6.3 Astra</td><td>Persistent reasoning (up to 24h); rumored looper since Astra 6</td><td>97.7% MathArena; ~30s nanoGPT; 83k vs. 45k tok (63 vs. 64 AA)</td><td>$8/M in, $40/M out (Grok Build); 3x ChatGPT quotas; compute-strained</td></tr><tr><td>Anthropic Model 7 / Next</td><td>First Anthropic looper; zero-CoT jump on 14k-tok tasks</td><td>Opus Next-d92 reported 5M context compaction in ~0.3s</td><td>Internal Risk Report evals; Opus/Sonnet Next testing in routing</td></tr><tr><td>Claude Fable 5.2</td><td>Pre-looper frontier anchor</td><td>Still #1 on AA Intelligence Index ahead of Astra 6.3</td><td>10x cost premium claimed vs. Astra on agentic coding</td></tr><tr><td>Gemini 4 Neon</td><td>Raw CoT + audiovisual multimodality</td><td>Gained share from Astra 6.2; Google added implicit cache-write fees</td><td>$2.6k-$10.4k value inside Antigravity vs. $100-$200 in 3rd-party tools</td></tr></tbody></table></section><section><h2>02 / Frontier Math, Attribution Laundering, and the Policy Squeeze</h2><p>On December 12, OpenAI pushed an update to its <code>openai/math</code> repository that triggered instant chatter across the timeline about recursive self-improvement conquering number theory—prompting Nuño Sempere to joke about editing Wikipedia's Riemann Hypothesis entry to past tense while Elliot Glazer documented Astra 6.3 unpromptedly separating Zorn's lemma from the Axiom of Choice over <code>ZF^-</code>. Yet the triumphalism landed directly into a brewing academic attribution fight.</p><p>Two mathematics PhD students at Poland's Jagiellonian University launched a public misconduct ledger accusing OpenAI and Anthropic of uncredited data laundering: researchers feed unpublished proof drafts to frontier chatbots for checking, those chats enter future training sets, and newer models regurgitate the proof strategies for internal lab researchers to polish and announce as autonomous AI breakthroughs without citing the original authors. The registry opened with four named allegations (two targeting OpenAI over Navier-Stokes and tensor geometry preprints; two targeting Anthropic over the Jacobian conjecture and high-rank elliptic curves), immediately joined by @Gooodluckin noting OpenAI's derived gluing theory closely mirrors his June 2026 <code>Derived skein module</code> paper (arXiv:2606.11122) without citation.</p><p>At the same time, closer inspection of Anthropic's automated AI R&amp;D risk update poured cold water on immediate intelligence-explosion claims. Ramez Naam ran the paper's own best-fit curve against actual R&amp;D spending and found steep diminishing returns rather than vertical takeoff—implying Anthropic would need $15 trillion in annual R&amp;D by 2030 merely to preserve today's progress rate. Elie Bakouch highlighted a parallel methodological trap in Anthropic's internal",
+  "citedIds": [
+    "2131480908494741941",
+    "2131329946765201627",
+    "2131644752919675278",
+    "2131419553854865842"
+  ],
+  "tweets": {
+    "2131480908494741941": {
+      "id": "2131480908494741941",
+      "url": "https://x.com/badlogicgames/status/2131480908494741941",
+      "tracked_account": "badlogicgames",
+      "tracked_accounts": [
+        "badlogicgames"
+      ],
+      "text": "omg they did it. the mad people at oai managed to add another thinking level AND it's nothing like what we had before. them mad gals and lads and inbetweens over there.\n\nhttps://developers.openai.com/api/docs/guides/persistent-reasoning",
+      "created_at": "Fri Dec 11 20:07:04 +0000 2026",
+      "created_timestamp": 1797019624,
+      "activity_timestamp": 1797019624,
+      "fetched_at": "2026-12-12T19:39:49.889Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "badlogicgames",
+        "name": "Mario Zechner",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1553485821767991296/87k3l720_200x200.jpg",
+        "url": "https://x.com/badlogicgames",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 57,
+        "reposts": 82,
+        "likes": 1950,
+        "bookmarks": 1660,
+        "views": 316938
+      }
+    },
+    "2131329946765201627": {
+      "id": "2131329946765201627",
+      "url": "https://x.com/Thom_Wolf/status/2131329946765201627",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "People act surprised by this but clearly all the tailwinds in AI are pushing in the same direction right now: away from chain of thought and natural language as the primary substrate for reasoning.\n\nThe new Alignment Risk Update from Anthropic is just the latest signal, in which internal Model 7 basically blows past all ceilings on the No-CoT Reasoning Index (solving problems that would have taken Sonnet 5.5 around 14k reasoning tokens, without generating a single token).\n\nThere are at least three main driving forces pushing for reasoning to happen in the forward pass instead of CoT:\n\n1. Focusing on perplexity as a metric. As OpenAI recently disclosed in their perplexity measurements, model capabilities climb smoothly as base-model perplexity drops. Short reminder: perplexity is basically the measure of how much a model can directly predict about the world in a single forward pass. Now you make the conclusion of what this metric optimize for...\n\n2 Computation: from a fundamental point of view, generating an English token is a clumsy way to create test-time depth. There has been so much work on how recurrent models can scale computation directly in latent space before emitting a single word, like Geiping et al. or Ouro.\n\n3. Possibly even the most important futuristic one: scientific breakthroughs and the limits of English word representations for modeling the world in science. AGI goals are progressively leaving English/Code behind and moving to science breaktrough: DNA (Evo 2, our own Carbon-X at Hugging Face), atmospheric grids (Aurora), video latents (V-JEPA 2), and formal math proofs. Overall, it's going to become clear at some point that natural language is just a very lossy projection of reality, and not the best medium to compute and predict the future state of the world which is the goal of AGI as a giant predictor/compression algo. Basically, even in our own brains work human language is a tool for communication but fundamental Nobel-price-level discoveries seem to happen in non-verbalized thought (Fedorenko et al., Nature 2024). English reasoning was an almost magical bootloader for reasoning but it's clearly not the optimal endgame.\n\nThe final word here is that the real end-game question here is obviously is steerability and safety. As we start to see models incorporate extremely complex reasoning at the pretraining stage (cf Model 7 above). We'll need way more transparency on how the labs expect to monitor and steer reasoning outside of CoT before we feel comfortable deploying widely the next generation of models or using them autonomously for RSI. Dropping the requirement to narrate every step in English can be a massive unlock, if and only if we're able to understand what's happening inside the model. And here again transparency and open-science on the practical methods implementations that are used for this is severely lacking.\n\nFor better or worse, language will still remain the main interface human use to communicate and understand these models for now.",
+      "created_at": "Fri Dec 11 10:07:12 +0000 2026",
+      "created_timestamp": 1796983632,
+      "activity_timestamp": 1796983632,
+      "fetched_at": "2026-12-12T19:39:49.889Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "Thom_Wolf",
+        "name": "Thomas Wolf",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2068682157451571200/_ZNKM_5E_200x200.jpg",
+        "url": "https://x.com/Thom_Wolf",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2131188177478001111",
+        "url": "https://x.com/scaling01/status/2131188177478001111",
+        "tracked_account": "jukan05",
+        "tracked_accounts": [
+          "jukan05"
+        ],
+        "text": "HOLY SHIT\n\nANTHROPIC STARTED LOOPING",
+        "created_at": "Fri Dec 11 00:43:51 +0000 2026",
+        "created_timestamp": 1796949831,
+        "activity_timestamp": 1796949831,
+        "fetched_at": "2026-12-12T19:39:49.889Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "scaling01",
+          "name": "Lisan al Gaib",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1831493788679761920/-q9w6dzd_200x200.jpg",
+          "url": "https://x.com/scaling01",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2131187819951407104",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HZOAB93XwAAHZvT.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1910,
+            "height": 1061,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 93,
+          "reposts": 157,
+          "likes": 3510,
+          "bookmarks": 1179,
+          "views": 817384
+        }
+      },
+      "metrics": {
+        "replies": 79,
+        "reposts": 218,
+        "likes": 2000,
+        "bookmarks": 1554,
+        "views": 191579
+      }
+    },
+    "2131644752919675278": {
+      "id": "2131644752919675278",
+      "url": "https://x.com/zephyr_z9/status/2131644752919675278",
+      "tracked_account": "zephyr_z9",
+      "tracked_accounts": [
+        "zephyr_z9"
+      ],
+      "text": "WSJ: \"Price cuts introduced earlier in the year slowed revenue growth. Enterprise Product Revenue Missed Target by 42%\"\n\nLooping models turned out to be a double-edged sword for OpenAI (good for performance but bad for revenue)\nOpenAI's management ODed on Jevons' Paradox pills\nToken usage per task and price per task plummeted due to the introduction of looping models, which severely affected their ARR growth in Q4\n\nOAI bros love to boast about their model efficiency against Claude\nAnthropic may also face a revenue growth slowdown as they start rolling out looping models in Q1 unless they increase API costs to offset it",
+      "created_at": "Sat Dec 12 06:58:07 +0000 2026",
+      "created_timestamp": 1797058687,
+      "activity_timestamp": 1797058687,
+      "fetched_at": "2026-12-12T19:39:49.889Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "zephyr_z9",
+        "name": "Zephyr",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1837802996723597312/Jk4w7gjp_200x200.jpg",
+        "url": "https://x.com/zephyr_z9",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "zephyr_z9",
+        "name": "Zephyr",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1837802996723597312/Jk4w7gjp_200x200.jpg",
+        "url": "https://x.com/zephyr_z9"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2131640901353304064",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZUcGxnbcAAzSnz.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1432,
+          "height": 617,
+          "duration": 0
+        },
+        {
+          "id": "2131642681189351424",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZUduYBaQAAO845.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1824,
+          "height": 1272,
+          "duration": 0
+        },
+        {
+          "id": "2131643755094736896",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZUes4oaAAAPJHJ.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1024,
+          "height": 568,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 17,
+        "reposts": 23,
+        "likes": 333,
+        "bookmarks": 140,
+        "views": 61131
+      }
+    },
+    "2131419553854865842": {
+      "id": "2131419553854865842",
+      "url": "https://x.com/SemiAnalysis_/status/2131419553854865842",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "ALERT🚨: Google AI Ultra now works in third-party coding agents like OpenCode, Amp and Pi, but it's a separate pool, and it's small. We used it up on both Ultra plans: about $100 of Gemini 4 Neon at API prices on the $99.99 plan, and about $200 on the $199.99 plan.\n\nInside Antigravity, the same plans buy about $2,600 and $10,400 a month. And the $200 plan gets only 2x the third-party pool of the $100 plan, vs 4x in Antigravity.",
+      "created_at": "Fri Dec 11 16:03:16 +0000 2026",
+      "created_timestamp": 1797004996,
+      "activity_timestamp": 1797004996,
+      "fetched_at": "2026-12-12T19:39:49.889Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2131419542341533697",
+          "type": "video",
+          "url": "https://video.twimg.com/ext_tw_video/2131419542341533697/pu/vid/avc1/720x900/pYeirH7Q_iML3NR-.mp4?tag=12",
+          "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/2131419542341533697/pu/img/fRYr2eJWYS-yYLdd.jpg",
+          "width": 1080,
+          "height": 1350,
+          "duration": 9.033
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 41,
+        "reposts": 12,
+        "likes": 266,
+        "bookmarks": 71,
+        "views": 39195
+      }
+    }
+  },
+  "stats": {
+    "source_tweets": 283,
+    "source_posts_supplied": 283,
+    "accounts_ok": 19,
+    "accounts_total": 19,
+    "is_cold_start": false
+  }
+}
