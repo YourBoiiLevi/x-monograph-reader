@@ -1,13 +1,37 @@
 {
-  "updated_at": "2026-12-12T09:33:34.750Z",
+  "updated_at": "2026-12-12T18:36:12.396Z",
   "latest": {
-    "at": "2026-12-12T09:33:34.750Z",
+    "at": "2026-12-12T18:36:12.396Z",
     "stage": "error",
     "status": "failed",
-    "command": "backfill",
-    "error": "Only 6/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    "command": "brief",
+    "error": "Only 13/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-12T18:36:12.396Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 13/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-12T18:36:12.214Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 13,
+      "accounts_failed": [
+        "teortaxesTex",
+        "SemiAnalysis_",
+        "lithos_graphein",
+        "Presidentlin",
+        "Lentils80",
+        "dnystedt"
+      ],
+      "source_posts": 201,
+      "fetched_at": "2026-12-12T18:32:11.730Z"
+    },
     {
       "at": "2026-12-12T09:33:34.750Z",
       "stage": "error",
@@ -315,23 +339,6 @@
       "accounts_failed": [],
       "source_posts": 129,
       "fetched_at": "2026-12-07T14:14:06.218Z"
-    },
-    {
-      "at": "2026-12-07T13:59:03.553Z",
-      "stage": "error",
-      "status": "failed",
-      "command": "brief",
-      "error": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
-    },
-    {
-      "at": "2026-12-07T13:50:39.694Z",
-      "stage": "fetch",
-      "status": "ok",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "accounts_failed": [],
-      "source_posts": 128,
-      "fetched_at": "2026-12-07T13:49:06.838Z"
     }
   ]
 }
