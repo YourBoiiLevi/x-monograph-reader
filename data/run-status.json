@@ -1,13 +1,40 @@
 {
-  "updated_at": "2026-12-13T18:04:43.913Z",
+  "updated_at": "2026-12-13T18:34:43.232Z",
   "latest": {
-    "at": "2026-12-13T18:04:43.913Z",
+    "at": "2026-12-13T18:34:43.232Z",
     "stage": "error",
     "status": "failed",
     "command": "brief",
-    "error": "Only 9/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    "error": "Only 10/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-13T18:34:43.232Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 10/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-13T18:34:43.026Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 10,
+      "accounts_failed": [
+        "teortaxesTex",
+        "SemiAnalysis_",
+        "lithos_graphein",
+        "jukan05",
+        "zephyr_z9",
+        "ns123abc",
+        "synthwavedd",
+        "eliebakouch",
+        "kalomaze"
+      ],
+      "source_posts": 60,
+      "fetched_at": "2026-12-13T18:29:08.059Z"
+    },
     {
       "at": "2026-12-13T18:04:43.913Z",
       "stage": "error",
@@ -339,25 +366,6 @@
       "accounts_failed": [],
       "source_posts": 126,
       "fetched_at": "2026-12-09T17:23:03.164Z"
-    },
-    {
-      "at": "2026-12-09T17:01:28.509Z",
-      "stage": "error",
-      "status": "failed",
-      "command": "brief",
-      "error": "Only 18/19 accounts fetched; waiting for a complete source window (minimum 19)."
-    },
-    {
-      "at": "2026-12-09T17:01:28.243Z",
-      "stage": "fetch",
-      "status": "degraded",
-      "accounts_total": 19,
-      "accounts_ok": 18,
-      "accounts_failed": [
-        "Lentils80"
-      ],
-      "source_posts": 126,
-      "fetched_at": "2026-12-09T16:59:32.057Z"
     }
   ]
 }
