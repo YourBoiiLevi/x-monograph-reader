@@ -1,13 +1,41 @@
 {
-  "updated_at": "2026-12-12T19:53:40.626Z",
+  "updated_at": "2026-12-13T18:04:43.913Z",
   "latest": {
-    "at": "2026-12-12T19:53:40.626Z",
-    "stage": "backfill",
-    "status": "ok",
-    "processed_posts": 0,
-    "deferred_posts": 1
+    "at": "2026-12-13T18:04:43.913Z",
+    "stage": "error",
+    "status": "failed",
+    "command": "brief",
+    "error": "Only 9/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-13T18:04:43.913Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 9/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-13T18:04:43.737Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 9,
+      "accounts_failed": [
+        "teortaxesTex",
+        "SemiAnalysis_",
+        "lithos_graphein",
+        "Presidentlin",
+        "AndrewCurran_",
+        "tphuang",
+        "jukan05",
+        "zephyr_z9",
+        "ns123abc",
+        "synthwavedd"
+      ],
+      "source_posts": 30,
+      "fetched_at": "2026-12-13T17:59:51.044Z"
+    },
     {
       "at": "2026-12-12T19:53:40.626Z",
       "stage": "backfill",
@@ -330,29 +358,6 @@
       ],
       "source_posts": 126,
       "fetched_at": "2026-12-09T16:59:32.057Z"
-    },
-    {
-      "at": "2026-12-08T14:58:35.262Z",
-      "stage": "brief",
-      "status": "ok",
-      "model": "gemini-4-hydrogen",
-      "fallback_model": "gemini-3.8-flash",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "source_posts": 198,
-      "source_posts_supplied": 198,
-      "cited_posts": 12,
-      "slug": "2026-12-08"
-    },
-    {
-      "at": "2026-12-08T14:56:28.058Z",
-      "stage": "fetch",
-      "status": "ok",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "accounts_failed": [],
-      "source_posts": 198,
-      "fetched_at": "2026-12-08T14:55:40.871Z"
     }
   ]
 }
