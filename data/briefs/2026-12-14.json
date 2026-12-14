@@ -1,0 +1,972 @@
+{
+  "slug": "2026-12-14",
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T19:48:25.827Z",
+  "model": "gemini-3.8-flash",
+  "title": "Ascend-Trained Open Weights, Desktop Agent Telemetry, and the Disaggregated Memory Frontier",
+  "subtitle": "DeepSeek discloses Huawei Ascend co-training alongside recursive self-improvement targets as OpenAI deploys desktop GUI automation under punitive quota structures.",
+  "tldr": [
+    "DeepSeek releases V4.1-Flash-1214, formally confirming joint pre-training on Nvidia clusters and Huawei Ascend 950DT accelerators alongside explicit Ascend kernel-level recursive self-improvement (RSI) benchmarks.",
+    "OpenAI ships macOS desktop agent 'Skydive' on GPT-6.1 Terra, integrating continuous audio telemetry into shared reasoning token meters that burn weekly allowances during ambient listening.",
+    "Hardware architecture pivots from uniform memory to localized compute-memory slices: SemiAnalysis breaks down Vera Rubin NUMA kernel rewrites, Trainium3 SEngine tile dimensions, and Google TPU v9 EMIB-T packaging delays into 2028.",
+    "Engineering teams abandon line-by-line inspection of agentic PRs, establishing deterministic test harnesses and architectural boundary primitives to constrain compounding context rot."
+  ],
+  "tags": [
+    "AI Hardware",
+    "LLMs",
+    "Agentic Systems",
+    "Semiconductors",
+    "Systems Architecture"
+  ],
+  "bodyHtml": "<section><h2>01 / The Ascend Pivot: DeepSeek-V4.1-Flash and Hardware Independence</h2><p>DeepSeek released <code>DeepSeek-V4.1-Flash-1214</code>, marking the first time the lab has explicitly documented joint pre-training across a heterogeneous accelerator fleet composed of Nvidia silicon and Huawei Ascend 950DT hardware. The release represents a material inflection point in Chinese compute autonomy, arriving accompanied by disclosures of internal Ascend software optimization routines designed to target recursive self-improvement (RSI) on non-CUDA infrastructure.</p><p>Hardware telemetry disclosures indicate that DeepSeek's Ascend software kernel efficiency bench escalated from 6.7% to 65% over the past three model iterations, representing an approximate 10x lift in compiler and kernel execution performance on native Ascend stacks. This architectural decoupling directly challenges prevailing Washington export restriction assumptions, which anticipated a widening capability chasm in frontier pre-training.</p><tweet-card id=\"2132452693746864478\"></tweet-card><tweet-card id=\"2132478868946558988\"></tweet-card><p>Third-party evaluation suites confirm that the efficiency gains achieved via Flash-1214 do not rely on brute-force parameter scaling. In independent software engineering verification tests measuring automated bug detection across production codebases (105 planted defects across two enterprise repositories), Flash-1214 matched the performance ceiling of high-budget proprietary models at an order-of-magnitude lower cost profile:</p><ul><li><strong>DeepSeek V4.1 Flash 1214 (max):</strong> Score 49 ($3.25 total inference cost)</li><li><strong>GPT-6.2 Sol (xhigh):</strong> Score 49 ($3.89)</li><li><strong>Claude Fable 5.2 (xhigh):</strong> Score 49 ($61.01)</li><li><strong>Opus 5.5 (max):</strong> Score 41.7 ($58.53)</li><li><strong>GPT-6.3 Astra (max):</strong> Score 64.7 ($27.16)</li></ul><tweet-card id=\"2132538527346983102\"></tweet-card><tweet-card id=\"2132513131700085175\"></tweet-card><p>On dedicated low-level systems workloads like the GPU Kernel Bench, Flash-1214 improved output quality by 12 points over the 1017 checkpoint while consuming 32% fewer tokens, reducing compute billing by 32%, and accelerating time-to-completion by 45%. While observers have noted persistent stylistic convergence with Anthropic and OpenAI outputs (prompting familiar distillation debates), the underlying throughput metrics demonstrate that open-weights labs are achieving production parity on severely constrained per-token budgets.</p><aside class=\"callout\"><p class=\"callout-label\">SIGNAL</p><p>The structural milestone in Flash-1214 is architectural, not algorithmic: DeepSeek is deliberately hill-climbing an Ascend-specific software kernel compiler stack, neutralizing domestic reliance on smuggled Hopper and Blackwell allocations ahead of their anticipated V5 cluster bring-up.</p></aside></section><section><h2>02 / Real-Time Desktop Control: Skydive and the Token Meter Squeeze</h2><p>OpenAI launched 'Skydive', a desktop human-computer interaction layer natively embedded in the macOS ChatGPT client for Pro and Business tiers outside the European Economic Area. Backed by <code>GPT-6.1 Terra</code>, the system pairs low-latency audio streaming with real-time screen parsing, executing deterministic mouse, keyboard, and application states concurrently while the user continues to vocalize operational intent.</p><p>However, the execution speed of the model is counterbalanced by an aggressive usage metering structure. Rather than provisioning a dedicated agent runtime quota, OpenAI unified Skydive into the existing shared ChatGPT and Codex consumption bucket. Crucially, the metering engine draws down allocated compute not merely during active operating-system mutations, but continuously while the system's ambient audio listener remains active.</p><tweet-card id=\"2132557796185141422\"></tweet-card><tweet-card id=\"2132554942694953008\"></tweet-card><p>Under the tiered pricing schedules, user allowances degrade rapidly under sustained workloads:</p><ul><li><strong>Pro $100/mo:</strong> 5 hours of total execution per week.</li><li><strong>Pro $200/mo:</strong> 10 hours per week.</li><li><strong>Pro $500/mo (Default Mode):</strong> 25 hours per week.</li><li><strong>Pro $500/mo (Fastest Latency Tier):</strong> 2.7 hours per week (equivalent to ~23 minutes per calendar day).</li></ul><p>Simultaneously, OpenAI collapsed the product division between its 'Chat' and 'Work' interfaces, folding Astra-class reasoning directly into single-thread chats equipped with automated step-up sliders. While this simplifies desktop UX, power users note that high-complexity background executions now systematically exhaust the token budgets previously isolated to coding sessions.</p><tweet-card id=\"2132309660434571639\"></tweet-card><p>Even with these quota throttles, the wholesale value arbitrage remains massive. Benchmark evaluations from SemiAnalysis indicate that a fully utilized ChatGPT Pro 200 subscription ($200/month) yields $10,474 per month worth of equivalent API token volume on GPT-6.3 Astra—a 52x pricing multiple that directly mirrors subscription subsidies observed in Claude Ultra on Opus 5.5 ($11,726 equivalent) and Google AI Ultra on Gemini 4 Neon ($10,436 equivalent).</p></section><section><h2>03 / Silicon Topology: NUMA GPUs, EMIB-T Packaging, and TPU Realignment</h2><p>As single-die reticle limits hard-cap monolithic scaling, frontier silicon has decisively fractured into tightly coupled compute-memory pairs. The performance bottleneck of modern inference engines has moved entirely from arithmetic density to non-uniform memory access (NUMA) traversal across high-bandwidth memory (HBM) partitions.</p><p>Analysis of Nvidia's Vera Rubin (VR200) architecture demonstrates the software penalty of this split: the accelerator divides into two distinct compute dies, each tethered to its own local HBM pool. While a Streaming Multiprocessor (SM) accesses its local die's memory at 8.6 TB/s, accessing memory located on the opposing die collapses throughput to 3.6 TB/s. Production profiling from infrastructure providers like Modal highlights that treating the package as uniform memory degrades execution; manually pinning each SM's data structures to local HBM drove cross-die traffic below 5%, boosting Mixture-of-Experts (MoE) kernel throughput from 12.5 TB/s to 15.2 TB/s.</p><tweet-card id=\"2132264647877087368\"></tweet-card><tweet-card id=\"2132264645205340265\"></tweet-card><p>This compute-memory pairing is mirrored across competing custom ASICs. OpenAI's Jalapeño pairs 64 core slices 1:1 with 64 discrete HBM slices over a specialized on-chip collective fabric. Amazon's Trainium3 implements an identical philosophy via its SEngine primitive, isolating two NeuronCores with one dedicated HBM stack to eliminate inter-core memory bus contention. On Trainium3, an intra-SEngine 512-byte core-to-core transfer completes in 2,252 cycles, whereas diagonal traversal to the opposing die requires two hops and incurs 3,128 to 3,129 cycles.</p><table class=\"monograph-table\"><thead><tr><th>Architecture</th><th>Compute / Memory Topology</th><th>Local Bandwidth / Latency</th><th>Remote Die Penalty</th><th>Packaging Fabric</th></tr></thead><tbody><tr><td><strong>Nvidia Vera Rubin (VR200)</strong></td><td>2 Compute Dies, split HBM</td><td>8.6 TB/s per die</td><td>3.6 TB/s (cross-die link)</td><td>TSMC CoWoS-L</td></tr><tr><td><strong>OpenAI Jalapeño</strong></td><td>64 Core Slices / 64 HBM Slices</td><td>Uniform local slice view</td><td>Dedicated collective network sync</td><td>Advanced 2.5D Interposer</td></tr><tr><td><strong>AWS Trainium3</strong></td><td>SEngine (2 NeuronCores per HBM stack)</td><td>2,252 cycles (512B intra-pair)</td><td>3,128 cycles (2-hop diagonal die)</td><td>Multi-Die Bridge</td></tr><tr><td><strong>Google TPU v9</strong></td><td>4x TSMC N2P dies, 288–384GB HBM4E</td><td>Proprietary MediaTek I/O bus</td><td>Intel EMIB-T substrate bridge</td><td>Intel EMIB-T Packaging</td></tr></tbody></table><p>Advanced packaging roadmaps are shifting in tandem. TSMC's legacy CoWoS-S, which commanded 98% of high-end packaging capacity in 2023, is modeled by SemiAnalysis to plunge below 3% by 2030 as thermal and reticle requirements mandate molded interposers with local silicon bridges. CoWoS-L is projected to capture 77% of the 2030 accelerator volume, with Intel's EMIB-T capturing 17%.</p><tweet-card id=\"2132246616216424590\"></tweet-card><p>Packaging friction is already disrupting product cadences. Supply chain reporting reveals that Google's upcoming TPU v9 has suffered production slippage into Q1 2028 due to packaging integration complexities associated with Intel's EMIB-T process. Consequently, Google has altered allocation policies: TPU v9 capacity will be reserved exclusively for internal Gemini cluster expansions to defend against competitor model scale, forcing external enterprise cloud consumers (including Anthropic and OpenAI) to remain on legacy 8th-generation hardware.</p><tweet-card id=\"2132394492359815274\"></tweet-card><details class=\"monograph-details\"><summary>Memory Subsystem Upgrades: Samsung HBM4E Schedule</summary><p>To support next-generation compute densities, Samsung Electronics has officially pulled forward mass production of 12-high HBM4E to March 2027—three months ahead of its initial roadmap. The modules deliver 48GB capacity per stack (a 33% increase over standard HBM4) with per-pin transfer speeds reaching 16 Gbps, commanding a 15% average selling price (ASP) bit premium.</p></details></section><section><h2>04 / Engineering Rigor vs. CUDA Hallucinations: Verification Over Prompting</h2><p>A consensus is solidifying among systems engineers running high-volume autonomous workflows: prompting optimization and agent skill-packs (e.g., fine-tuned <code>agent.md</code> guidelines) have hit diminishing marginal returns. With current frontier models easily generating tens of thousands of lines of locally plausible software, context degradation routinely leads models into architectural self-entanglement—producing vast, unmaintainable dependency webs.</p><tweet-card id=\"2132482217590821188\"></tweet-card><tweet-card id=\"2131839867407483295\"></tweet-card><p>Practitioners including Mario Zechner, Geoffrey Huntley, and Dex Horvath are shifting focus entirely from agent prompt guidance to automated boundary enforcement: fuzzed test suites, invariant checks, strict typing, and golden integration harnesses. The objective is no longer to persuade the agent to write clean abstractions, but to construct a compiler and runtime harness that makes invalid execution physically repulsive to the model.</p><p>This tension between empirical systems engineering and post-trained abstraction reached peak absurdity in the formal mathematics space. OpenAI published a suite of 12 preprints claiming machine-discovered resolutions to long-standing conjectures (including Schanuel, Vojta, and Zilber-Pink) through a framework termed 'Euclidean Tensor Geometry'. The drop sparked immediate controversy with Anthropic researcher Levent Alpöge, who noted that formal Lean formulations had been established offline weeks prior, but held back under alignment verification protocols.</p><tweet-card id=\"2132042622860431714\"></tweet-card><tweet-card id=\"2132200937767010437\"></tweet-card><p>Mathematicians reviewing the formal OpenAI output noted an intriguing cognitive artifact: the reasoning traces appear heavily biased by reinforcement learning from systems and CUDA engineering rollouts. Rather than operating within purely classical number theory conventions, the model frequently constructs formal proofs by analogizing algebraic structures to SIMD hardware registers and computing inequality bounds via communication fault rates across network topologies. Whether this represents a breakthrough in cross-domain mathematical reasoning or an artifact of RL-induced distribution distortion remains an active debate.</p></section><section><h2>05 / Long Tail Signals</h2><p>Key peripheral data points spanning hardware capital expenditures, cybersecurity, and model releases across the monitoring window:</p><ul><li><strong>xAI Model Training Metrics:</strong> Elon Musk disclosed internal loss trajectories indicating that a 1.7T parameter pre-training run outperformed the prior 2.5T model checkpoint, with an iterated 'looped' 1.8T architecture crossing the 1.7T final loss barrier roughly 50% into its training budget to settle at 0.398 negative log-likelihood (NLL).</li><li><strong>Perplexity Financial Scaling:</strong> Perplexity closed its latest financing round at a $35B valuation backed heavily by Nvidia, recording an ARR run-rate passing $1B (up 4.5x YoY) while cutting operational burn by 47% and driving usage-based revenue past 50% of its customer mix.</li><li><strong>Enterprise Cyber Token Spend:</strong> Channel analysis by FundaAI projects enterprise token consumption on automated cybersecurity workflows to touch $42B in CY2027, with Anthropic and OpenAI capturing ~$29B of the total value pool following massive Q4 2026 enterprise contract expansions.</li><li><strong>Critical Infrastructure Breach:</strong> Attackers exploited an undisclosed Microsoft enterprise vulnerability to compromise networks across NASA, the US Department of Energy, the US Patent Office, and over 80 state and federal agencies, underscoring systemic perimeter vulnerabilities in centralized cloud tenants.</li><li><strong>Foundry Pricing Power:</strong> TSMC notified fabless designers of an across-the-board 10% price increase for mature wafer nodes starting in Q1 2027, confirming persistent tight supply across automotive and industrial controller lines despite high-end AI capacity shifts.</li><li><strong>TSMC Arizona Deployment Incentives:</strong> Contractors for TSMC's Fab 2 in Phoenix are offering Taiwanese piping and tool-installation technicians NT$150,000–$250,000 ($4,530–$7,550) monthly—nearly 3x standard domestic compensation—alongside fully subsidized housing and airfare to accelerate 3nm cleanroom readiness.</li><li><strong>Samsung NAND Capex Retreat:</strong> Facing soft market conditions and Chinese fab equipment embargoes, Samsung postponed commercial capex on 430-layer V10 3D NAND at its Pyeongtaek P5 facility to late 2027. The company is actively migrating equipment procurement away from US suppliers (Lam Research) to Japan's Tokyo Electron to deploy performance-boosted V8/V9 high-speed iterations within its Xi'an, China fabrication lines.</li><li><strong>Substrate Pilot Integration:</strong> Broadcom partnered with Japan's Toppan to construct a 15,000 panel-per-month pilot manufacturing line for advanced glass core substrates in Singapore, establishing direct supply competition against Samsung Electro-Mechanics for next-generation packaging interconnects.</li><li><strong>Steam Catalog Inflation:</strong> Game development automation driven by Astra and Claude coding harnesses caused monthly Steam releases to surge from 1,600 in January to over 6,000 in November 2026. However, games achieving commercial traction (&gt;500 user reviews) remained dead flat year-over-year at ~1,490 titles, while unreviewed catalog releases (&lt;50 reviews) nearly doubled to 27,831.</li><li><strong>OpenAI Hardware Supply Chain Entity:</strong> OpenAI formally established a dedicated Chinese supply chain subsidiary, Aolian (Shanghai) Supply Chain Management Co., designed to manage physical component sourcing, engineering manufacturing, and logistics for upcoming Jony Ive-designed consumer hardware scheduled for 2027 rollout.</li></ul></section>",
+  "citedIds": [
+    "2132452693746864478",
+    "2132478868946558988",
+    "2132538527346983102",
+    "2132513131700085175",
+    "2132557796185141422",
+    "2132554942694953008",
+    "2132309660434571639",
+    "2132264647877087368",
+    "2132264645205340265",
+    "2132246616216424590",
+    "2132394492359815274",
+    "2132482217590821188",
+    "2131839867407483295",
+    "2132042622860431714",
+    "2132200937767010437"
+  ],
+  "tweets": {
+    "2132452693746864478": {
+      "id": "2132452693746864478",
+      "url": "https://x.com/deepseek_ai/status/2132452693746864478",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "🚀 DeepSeek-V4.1-Flash-1214 is here! More autonomy. Less effort.\n\nNow live across Web, App & API, with stronger agentic capabilities and faster task completion. API calls remain unchanged.\n\nV4.1-Flash-1214 systematically addresses key limitations of its predecessor and dramatically reduces end-to-end task time through parallel tool calls at comparable output lengths. On benchmarks, it now rivals open-source models several times its size in overall performance, though a gap remains with leading proprietary models.\n\n1/5",
+      "created_at": "Mon Dec 14 12:28:35 +0000 2026",
+      "created_timestamp": 1797251315,
+      "activity_timestamp": 1797251315,
+      "fetched_at": "2026-12-14T19:38:19.647Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "deepseek_ai",
+        "name": "DeepSeek",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1717417613775757312/Uk1zNOj4_200x200.jpg",
+        "url": "https://x.com/deepseek_ai",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2132451187660328960",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZf9DpVakAADeK4.png?name=orig",
+          "thumbnail_url": null,
+          "width": 3209,
+          "height": 1361,
+          "duration": 0
+        },
+        {
+          "id": "2132451203443511296",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZf9EkIa0AAoWRk.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 3279,
+          "height": 1380,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 2096,
+        "reposts": 4373,
+        "likes": 38888,
+        "bookmarks": 5583,
+        "views": 3012346
+      }
+    },
+    "2132478868946558988": {
+      "id": "2132478868946558988",
+      "url": "https://x.com/GavinSBaker/status/2132478868946558988",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "Notable that Deepseek uses Huawei Ascend accelerators instead of American GPUs and is starting to pull away from the other Chinese labs who are more American GPU centric.\n\nDeepseek’s new model shows a massive improvement from two months ago, continued improvement in their Huawei Ascend software kernel and they are now “building towards RSI.” Kinda wild that it is comparable to Kimi K3.1 at roughly 20% of its parameter count.\n\nTheir Huawei Ascend kernel-bench has gone from 6.7% to 65% over the last 3 models; i.e. their Huawei software has gotten 10x better, and now Huawei is projected to have $45 billion in 2027 AI chip profit.\n\nThis means the China Hawks in DC have likely done immeasurable damage to American national security and taken a guaranteed AI win vs. China under the old GPU export policy to a potential loss.\n\nProbably too late to undo the negative impact but all just so unnecessary. So much damage for no reason given the old policy was working in every measurable way and effectively guaranteed an American win.",
+      "created_at": "Mon Dec 14 14:12:36 +0000 2026",
+      "created_timestamp": 1797257556,
+      "activity_timestamp": 1797257556,
+      "fetched_at": "2026-12-14T19:38:19.647Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "GavinSBaker",
+        "name": "Gavin Baker",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2121420454007287808/qfwPVEKD_200x200.jpg",
+        "url": "https://x.com/GavinSBaker",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2132473002071580672",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZgQ5aWWYAA4RUM.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1200,
+          "height": 509,
+          "duration": 0
+        },
+        {
+          "id": "2132473002059038721",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZgQ5aTXAAEebCa.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1200,
+          "height": 645,
+          "duration": 0
+        },
+        {
+          "id": "2132478865310162945",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZgWOsnXIAEqpQm.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 943,
+          "height": 2048,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 153,
+        "reposts": 213,
+        "likes": 1691,
+        "bookmarks": 274,
+        "views": 131700
+      }
+    },
+    "2132538527346983102": {
+      "id": "2132538527346983102",
+      "url": "https://x.com/tphuang/status/2132538527346983102",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "I found Pawel's test to be good proxy for cyber security & 1017 performed really well here just as it did in AA's cyber attack measurement. So continued gains here putting it in 6.2 Sol & Sonnet 5.5 ballpark.\n\nDS Flash is SOTA for flash models \nhttps://x.com/PawelHuryn/status/2132501380984086887",
+      "created_at": "Mon Dec 14 18:09:40 +0000 2026",
+      "created_timestamp": 1797271780,
+      "activity_timestamp": 1797271780,
+      "fetched_at": "2026-12-14T19:38:19.647Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_200x200.jpg",
+        "url": "https://x.com/tphuang",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "tphuang",
+        "status": "2132493010743054365",
+        "url": "https://x.com/tphuang/status/2132493010743054365"
+      },
+      "media": [],
+      "quote": {
+        "id": "2132501380984086887",
+        "url": "https://x.com/PawelHuryn/status/2132501380984086887",
+        "tracked_account": "tphuang",
+        "tracked_accounts": [
+          "tphuang"
+        ],
+        "text": "So I tested DeepSeek V4.1 Flash 1214 on real work. 2 repos, 105 replanted bugs. Find and fix what you can.\n\nA big jump from 1017. At max it scores 49 for $3.25, ties GPT-6.2 Sol (xhigh) and Fable 5.2 (xhigh). It's now the best open-weights model I've tested. The results:\n\n- GPT-6.3 Astra (max): 64.7 for $27.16\n- Fable 5.2 (xhigh): 49 for $61.01\n- GPT-6.2 Sol (xhigh): 49 for $3.89\n- DeepSeek V4.1 Flash 1214 (max): 49 for $3.25 🟣\n- DeepSeek V4.1 Flash 1214 (high): 47.3 for $2.44 🟣\n- Opus 5.5 (max): 41.7 for $58.53\n\nOpen weights, already on Hugging Face.\n\nLow effort and more data in the thread 🧵",
+        "created_at": "Mon Dec 14 15:42:03 +0000 2026",
+        "created_timestamp": 1797262923,
+        "activity_timestamp": 1797262923,
+        "fetched_at": "2026-12-14T19:38:19.647Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "PawelHuryn",
+          "name": "Paweł Huryn",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2121503788787695616/efwATacq_200x200.jpg",
+          "url": "https://x.com/PawelHuryn",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2132501244014997504",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HZgqlTyXsAAzwbx.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 2480,
+            "height": 2596,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 95,
+          "reposts": 76,
+          "likes": 1411,
+          "bookmarks": 226,
+          "views": 82306
+        }
+      },
+      "metrics": {
+        "replies": 1,
+        "reposts": 0,
+        "likes": 1,
+        "bookmarks": 0,
+        "views": 574
+      }
+    },
+    "2132513131700085175": {
+      "id": "2132513131700085175",
+      "url": "https://x.com/Presidentlin/status/2132513131700085175",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "At max level, 1214 scores 12 points higher while using 32% fewer output tokens, costing 32% less and answering 45% faster.\n\nPlus, DeepSeek doesn't sabotage your work.\nOr try to send you to jail.",
+      "created_at": "Mon Dec 14 16:28:45 +0000 2026",
+      "created_timestamp": 1797265725,
+      "activity_timestamp": 1797265725,
+      "fetched_at": "2026-12-14T19:38:19.647Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2130238603196235776/D_Ihj15z_200x200.jpg",
+        "url": "https://x.com/Presidentlin",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2132512561530548224",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZg04E0WMAAdtok.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 2644,
+          "height": 1254,
+          "duration": 0
+        },
+        {
+          "id": "2132512877873356800",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZg1KfSWYAAIKS-.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1128,
+          "height": 1142,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2132509037342445624",
+        "url": "https://x.com/bruce_x_offi/status/2132509037342445624",
+        "tracked_account": "Presidentlin",
+        "tracked_accounts": [
+          "Presidentlin"
+        ],
+        "text": "@deepseek_ai GPU Kernel Bench, visible improvement not only in score but in time, cost and output tokens.\n\n@teortaxesTex @Presidentlin @ivanfioravanti @scaling01 @LottoLabs",
+        "created_at": "Mon Dec 14 16:12:29 +0000 2026",
+        "created_timestamp": 1797264749,
+        "activity_timestamp": 1797264749,
+        "fetched_at": "2026-12-14T19:38:19.647Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "bruce_x_offi",
+          "name": "bruce",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1918891312776167424/6AmOurU6_200x200.jpg",
+          "url": "https://x.com/bruce_x_offi",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2132508734958219264",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HZgxZVuaMAAqdWi.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1128,
+            "height": 1142,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 1,
+          "reposts": 0,
+          "likes": 21,
+          "bookmarks": 1,
+          "views": 3407
+        }
+      },
+      "metrics": {
+        "replies": 3,
+        "reposts": 4,
+        "likes": 77,
+        "bookmarks": 5,
+        "views": 2083
+      }
+    },
+    "2132557796185141422": {
+      "id": "2132557796185141422",
+      "url": "https://x.com/ns123abc/status/2132557796185141422",
+      "tracked_account": "ns123abc",
+      "tracked_accounts": [
+        "ns123abc"
+      ],
+      "text": "BREAKING: OPENAI JUST DROPPED “SKYDIVE” (\"Use your computer at the speed of thought\")\n\n>pulls from your EXISTING shared ChatGPT + Codex allowance \"when taking an action OR WHILE IT'S LISTENING\"\n\n>Pro $100: 5 hrs/wk | Pro $200: 10 hrs/wk | Pro $500 Default ($500/mo): 25 hrs/wk >Pro $500 Fastest: 2.7 HOURS PER WEEK (23 minutes/day!)\n\nif you forget to mute Skydive while walking to the fridge, your entire codex allowance evaporates into thin air!",
+      "created_at": "Mon Dec 14 19:26:14 +0000 2026",
+      "created_timestamp": 1797276374,
+      "activity_timestamp": 1797276374,
+      "fetched_at": "2026-12-14T19:38:19.647Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "ns123abc",
+        "name": "NIK",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2048822563821035520/7nxCFEnk_200x200.jpg",
+        "url": "https://x.com/ns123abc",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2132557360635740160",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZhdnufWgAA9EFm.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 2048,
+          "height": 1184,
+          "duration": 0
+        },
+        {
+          "id": "2132557791415930880",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZheAzRWkAAsjTT.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1536,
+          "height": 1024,
+          "duration": 0
+        },
+        {
+          "id": "2132557791445327872",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZheAzYXIAAVQJP.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 808,
+          "height": 599,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 7,
+        "reposts": 1,
+        "likes": 51,
+        "bookmarks": 10,
+        "views": 2049
+      }
+    },
+    "2132554942694953008": {
+      "id": "2132554942694953008",
+      "url": "https://x.com/synthwavedd/status/2132554942694953008",
+      "tracked_account": "synthwavedd",
+      "tracked_accounts": [
+        "synthwavedd"
+      ],
+      "text": "Skydive is based on GPT-6.1 Terra, rolling out today with some rather rough rate limits\n\nMac-only, unsupported in the EU",
+      "created_at": "Mon Dec 14 19:14:53 +0000 2026",
+      "created_timestamp": 1797275693,
+      "activity_timestamp": 1797275693,
+      "fetched_at": "2026-12-14T19:38:19.647Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "synthwavedd",
+        "name": "leo 🐾",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2070520587659657216/novnWEZQ_200x200.jpg",
+        "url": "https://x.com/synthwavedd",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2132554938672615424",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZhbav-WEAA2vFC.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 572,
+          "height": 354,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2132551650619400603",
+        "url": "https://x.com/synthwavedd/status/2132551650619400603",
+        "tracked_account": "synthwavedd",
+        "tracked_accounts": [
+          "synthwavedd"
+        ],
+        "text": "Skydive, OpenAI’s new Computer Use system, is “over 10x faster and much smarter” compared to the previous system, according to Sam\n\nWow",
+        "created_at": "Mon Dec 14 19:01:49 +0000 2026",
+        "created_timestamp": 1797274909,
+        "activity_timestamp": 1797274909,
+        "fetched_at": "2026-12-14T19:38:19.647Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "synthwavedd",
+          "name": "leo 🐾",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2070520587659657216/novnWEZQ_200x200.jpg",
+          "url": "https://x.com/synthwavedd",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2132551646043316224",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HZhYbF-WIAAX_l-.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 2048,
+            "height": 1176,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 31,
+          "reposts": 23,
+          "likes": 856,
+          "bookmarks": 73,
+          "views": 53902
+        }
+      },
+      "metrics": {
+        "replies": 35,
+        "reposts": 8,
+        "likes": 367,
+        "bookmarks": 36,
+        "views": 13778
+      }
+    },
+    "2132309660434571639": {
+      "id": "2132309660434571639",
+      "url": "https://x.com/SemiAnalysis_/status/2132309660434571639",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "OpenAI said GPT-6.3 Astra comes with 3x the usage of earlier Astra models. We measured it, and it's 3x.\n\nChatGPT Pro 200's usage limit is now worth $10,474 a month of GPT-6.3 Astra at API prices, 52x the price. On GPT-6.2 Astra it was $3,538. That puts it level with Google AI Ultra on Gemini 4 Neon ($10,436), and close to Claude Ultra on Opus 5.5 ($11,726). \nhttps://x.com/thsottiaux/status/2131473806346813510",
+      "created_at": "Mon Dec 14 03:00:14 +0000 2026",
+      "created_timestamp": 1797217214,
+      "activity_timestamp": 1797217214,
+      "fetched_at": "2026-12-14T19:38:19.647Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2132309649466515456",
+          "type": "video",
+          "url": "https://video.twimg.com/ext_tw_video/2132309649466515456/pu/vid/avc1/720x900/KkP-ItncGCHBSpCo.mp4?tag=12",
+          "thumbnail_url": "https://pbs.twimg.com/ext_tw_video_thumb/2132309649466515456/pu/img/EEB7IAVaAot87hsV.jpg",
+          "width": 1080,
+          "height": 1350,
+          "duration": 13.033
+        }
+      ],
+      "quote": {
+        "id": "2131473806346813510",
+        "url": "https://x.com/thsottiaux/status/2131473806346813510",
+        "tracked_account": "SemiAnalysis_",
+        "tracked_accounts": [
+          "SemiAnalysis_"
+        ],
+        "text": "We are launching GPT-6.3 Astra with 3X the usage on paid plans compared to prior Astra models.\n\nUpdate the desktop app or CLI to get access. Also comes with new persistent mode, where GPT-6.3 Astra will go further, explore more and potentially work for days on your hardest tasks.",
+        "created_at": "Fri Dec 11 19:38:50 +0000 2026",
+        "created_timestamp": 1797017930,
+        "activity_timestamp": 1797017930,
+        "fetched_at": "2026-12-14T19:38:19.647Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "thsottiaux",
+          "name": "Tibo",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2093807917833281537/2yBgpwVV_200x200.jpg",
+          "url": "https://x.com/thsottiaux",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 1004,
+          "reposts": 637,
+          "likes": 11487,
+          "bookmarks": 1068,
+          "views": 1001955
+        }
+      },
+      "metrics": {
+        "replies": 151,
+        "reposts": 136,
+        "likes": 2018,
+        "bookmarks": 580,
+        "views": 333238
+      }
+    },
+    "2132264647877087368": {
+      "id": "2132264647877087368",
+      "url": "https://x.com/SemiAnalysis_/status/2132264647877087368",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "Nvidia’s Vera Rubin is two compute dies, and each die has its own HBM. Modal’s W blog talks about how they rewrote their kernels around that split.\n\nA VR200 reads its own die’s HBM at 8.6 TB/s and the other die’s at 3.6 TB/s. Modal kept each SM’s data in its own die’s HBM. Cross-die traffic fell under 5%, and their mixture-of-experts kernel went from 12.5 TB/s to 15.2 TB/s. Source👇️ (3/3) https://modal.com/blog/reprogramming-rubin",
+      "created_at": "Mon Dec 14 00:01:22 +0000 2026",
+      "created_timestamp": 1797206482,
+      "activity_timestamp": 1797206482,
+      "fetched_at": "2026-12-14T19:38:19.647Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "SemiAnalysis_",
+        "status": "2132264646572663123",
+        "url": "https://x.com/SemiAnalysis_/status/2132264646572663123"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 1,
+        "reposts": 0,
+        "likes": 48,
+        "bookmarks": 18,
+        "views": 11911
+      }
+    },
+    "2132264645205340265": {
+      "id": "2132264645205340265",
+      "url": "https://x.com/SemiAnalysis_/status/2132264645205340265",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "OpenAI’s Jalapeño and Amazon’s Trainium3 both split the chip into compute-memory pairs, with each group of cores tightly coupled to its own HBM.\n\nJalapeño pairs 64 core slices with 64 HBM slices. Each core slice gets a low-latency local view of its own HBM slice, and the slices sync over a dedicated collective network. (1/3)🧵",
+      "created_at": "Mon Dec 14 00:01:21 +0000 2026",
+      "created_timestamp": 1797206481,
+      "activity_timestamp": 1797206481,
+      "fetched_at": "2026-12-14T19:38:19.647Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2132264642781093889",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZdTZTgXoAETio2.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1024,
+          "height": 576,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 30,
+        "reposts": 34,
+        "likes": 375,
+        "bookmarks": 201,
+        "views": 48089
+      }
+    },
+    "2132246616216424590": {
+      "id": "2132246616216424590",
+      "url": "https://x.com/jukan05/status/2132246616216424590",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "Taiwanese media report:\n\nTo narrow the compute gap between its Gemini models and competitors, Google plans to make TPU v9 the primary chip for its internal data center buildouts starting in 2028.\n\nAs a result, shipments to external customers such as OpenAI and Anthropic will continue to consist primarily of the 8th-generation series.\n\nAdditionally, with TPU v9 adopting Intel’s EMIB-T advanced packaging technology, mass production and shipments have been delayed to Q1 2028.\n\nhttps://www.ctee.com.tw/news/20261214700060-430501",
+      "created_at": "Sun Dec 13 22:49:43 +0000 2026",
+      "created_timestamp": 1797202183,
+      "activity_timestamp": 1797202183,
+      "fetched_at": "2026-12-14T19:38:19.647Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 30,
+        "reposts": 43,
+        "likes": 459,
+        "bookmarks": 109,
+        "views": 150195
+      }
+    },
+    "2132394492359815274": {
+      "id": "2132394492359815274",
+      "url": "https://x.com/jukan05/status/2132394492359815274",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "Samsung is set to become the world’s first chipmaker to mass-produce HBM4E, with production slated to begin in March 2027, according to Korean media reports.\n\nThis would bring mass production forward by roughly three months from Samsung’s previous target of the first half of 2027.\n\nSamsung’s 12-high HBM4E offers 48GB of capacity, a 33% increase over HBM4, and delivers an industry-leading data rate of up to 16 Gbps per pin.\n\nThe average selling price (ASP) per bit is also reportedly around 15% higher than that of HBM4.\n\nhttps://www.sedaily.com/article/20126467",
+      "created_at": "Mon Dec 14 08:37:19 +0000 2026",
+      "created_timestamp": 1797237439,
+      "activity_timestamp": 1797237439,
+      "fetched_at": "2026-12-14T19:38:19.647Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 21,
+        "reposts": 45,
+        "likes": 393,
+        "bookmarks": 61,
+        "views": 77969
+      }
+    },
+    "2132482217590821188": {
+      "id": "2132482217590821188",
+      "url": "https://x.com/seanxin6/status/2132482217590821188",
+      "tracked_account": "badlogicgames",
+      "tracked_accounts": [
+        "badlogicgames"
+      ],
+      "text": "别再死磕 skill 包了？几位 agent 老手说的是同一件事：把精力花在验证上\n\n这两天几位做 agent 的老手，不约而同地说了一件事：让 AI 写代码之后，人的精力该花在哪？答案不是写更花哨的提示词，而是验证和护栏。\n这篇把 Geoffrey Huntley（@GeoffreyHuntley）、dex（@dexhorthy）转引的几条观点合在一起，用中文转述一遍，最后说说我的看法。观点都是原作者的，我只做整理。\n一、@zack_overflow：读代码越来越不划算\n起点是 @zack_overflow 的一条帖子，话说得很冲：到现在这个阶段，逐行读 AI 写的代码可能是在浪费时间。建立对新代码的信心，有十来种更好的办法；前沿模型加上各种验证工具，能覆盖绝大多数情况。\n他的逻辑是机会成本：你的注意力花在读代码上，就没花在管理更多 agent 上。他也留了例外——顶尖开发者，或者在做非常关键的软件。\n二、Geoffrey Huntley：重点放在验证层\nGeoffrey Huntley 引用这条表示赞同。他说上周一直在对各种东西做 fuzz（模糊测试），从数据库到 Rust 都有，之后打算公开写写。\n他的结论很短：把重点放在验证层，用确定性的检查去约束输出；别再死磕 skill 包和 agent.md 的极致调优（工作流类的除外）。最后一句是：engineer the machine——去设计这台机器本身。\n三、@badlogicgames：再好的模型也会堆出意大利面\ndex 用一句“this guy gets it”转了 @badlogicgames 的帖子。大意是：最强的模型依然会用“乍看还行”的设计把你骗进去，只要不是简单的增删改查应用，这些设计都撑不住。\n模型会很乐意写出几十万行互相缠绕的模块：因为上下文有限，它只能局部打补丁，结果把全局搞坏，滚成一个越来越大的意大利面球。不管你用什么技巧，包括多 agent 集群，这个问题都在。\n他找到的唯一办法：在系统原语（最底层的基础构件）上花大量心思，强制模型去用它们。用他的话说，最后还是意大利面，但至少是“手工意大利面”。\n四、Kent C. Dodds：人也会写垃圾代码\nhttp://AI.Engineer（@aiDotEngineer）同一天发了 Kent C. Dodds 的一段工作坊：人也会写出垃圾代码。判断一份工作，看它有没有达到预期结果；清晰的意图加上验证结果的办法，比“代码是谁敲的”重要得多。\n我的看法\n我自己在分享 skill，所以先说清楚：我不觉得这些观点是在说 skill 没用。Huntley 自己也说了，工作流类的除外。\n我的理解是分工不同：\n- skill 管的是“怎么做”：把一套流程讲清楚，让 agent 每次按同样的步骤干活。\n- 验证管的是“做对没有”：测试、类型检查、fuzz、回放，这些不靠模型自觉的东西，才是底线。\n- 原语和护栏管的是“别越界”：给模型划好能用的积木和不能碰的地方，比在提示词里反复叮嘱管用。\n我带着几个 AI bot 一起干活，越来越觉得：提示词写得再漂亮，也比不上一条能自动跑的检查。至于“完全不读代码”，我会保守一点——关键路径还是值得看一眼，其余的交给验证。\n一句话：skill 是工作流，验证是底线。两样都要，但如果只能多花一小时，花在验证上。\n原帖\n以上是我对几位作者观点的中文转述和点评，主要原帖在这里：\n原帖链接：https://x.com/GeoffreyHuntley/status/2132059635146441077\n原帖链接：https://x.com/dexhorthy/status/2131953025732444669",
+      "created_at": "Mon Dec 14 14:25:54 +0000 2026",
+      "created_timestamp": 1797258354,
+      "activity_timestamp": 1797258354,
+      "fetched_at": "2026-12-14T19:38:19.647Z",
+      "lang": "zh",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "seanxin6",
+        "name": "Un😄cle🐒Dio👨de🌞",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1982646861652504576/Hn5HB5c4_200x200.jpg",
+        "url": "https://x.com/seanxin6",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "badlogicgames",
+        "name": "Mario Zechner",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1553485821767991296/87k3l720_200x200.jpg",
+        "url": "https://x.com/badlogicgames"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2131953025732444669",
+        "url": "https://x.com/dexhorthy/status/2131953025732444669",
+        "tracked_account": "badlogicgames",
+        "tracked_accounts": [
+          "badlogicgames"
+        ],
+        "text": "this guy gets it",
+        "created_at": "Sun Dec 13 03:23:05 +0000 2026",
+        "created_timestamp": 1797132185,
+        "activity_timestamp": 1797132185,
+        "fetched_at": "2026-12-14T19:38:19.647Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "dexhorthy",
+          "name": "dex",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1936650128518938624/tCFV_MZO_200x200.jpg",
+          "url": "https://x.com/dexhorthy",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 10,
+          "reposts": 2,
+          "likes": 196,
+          "bookmarks": 67,
+          "views": 24599
+        }
+      },
+      "metrics": {
+        "replies": 3,
+        "reposts": 4,
+        "likes": 7,
+        "bookmarks": 10,
+        "views": 1213
+      }
+    },
+    "2131839867407483295": {
+      "id": "2131839867407483295",
+      "url": "https://x.com/badlogicgames/status/2131839867407483295",
+      "tracked_account": "badlogicgames",
+      "tracked_accounts": [
+        "badlogicgames"
+      ],
+      "text": "\"make it repulsive for agents to do the wrong thing\"\n\nwhat a great quote.",
+      "created_at": "Sat Dec 12 19:53:26 +0000 2026",
+      "created_timestamp": 1797105206,
+      "activity_timestamp": 1797105206,
+      "fetched_at": "2026-12-14T19:38:19.647Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "badlogicgames",
+        "name": "Mario Zechner",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1553485821767991296/87k3l720_200x200.jpg",
+        "url": "https://x.com/badlogicgames",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2131838057813098647",
+        "url": "https://x.com/holomer_/status/2131838057813098647",
+        "tracked_account": "badlogicgames",
+        "tracked_accounts": [
+          "badlogicgames"
+        ],
+        "text": "Yeah I really think the only option atm are bumpers on a bowling lane. Had to convert a prototype personal rust server to something scalable and stateless - only way I could trust the execution would stay on course was writing goldens and forcing a rewrite to workers. Seems like the job is to make it either impossible or at least repulsive for agents to do the wrong thing.",
+        "created_at": "Sat Dec 12 19:46:15 +0000 2026",
+        "created_timestamp": 1797104775,
+        "activity_timestamp": 1797104775,
+        "fetched_at": "2026-12-14T19:38:19.647Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "holomer_",
+          "name": "holomer",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2030870246714933248/UYs0-e2b_200x200.jpg",
+          "url": "https://x.com/holomer_",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 3,
+          "reposts": 3,
+          "likes": 132,
+          "bookmarks": 87,
+          "views": 22115
+        }
+      },
+      "metrics": {
+        "replies": 21,
+        "reposts": 14,
+        "likes": 364,
+        "bookmarks": 164,
+        "views": 19746
+      }
+    },
+    "2132042622860431714": {
+      "id": "2132042622860431714",
+      "url": "https://x.com/ns123abc/status/2132042622860431714",
+      "tracked_account": "ns123abc",
+      "tracked_accounts": [
+        "ns123abc"
+      ],
+      "text": "The lab war right now is genuinely insane:\n\n>openai drops 12 papers nuking abc, vojta, schanuel, zilber–pink & erh\n>sam altman qts it with just \"enjoy!\"\n>section 1.5 drags alpöge: his dec 7 lean files \"state the results without proofs\"\n>alpöge fires back\n>confirms he ALREADY had expert-compiled Lean proofs for a month\n>\"yes same, strassen\"\n>anthropic is sitting on it for \"the safe development of artificial intelligence\"",
+      "created_at": "Sun Dec 13 09:19:07 +0000 2026",
+      "created_timestamp": 1797153547,
+      "activity_timestamp": 1797153547,
+      "fetched_at": "2026-12-14T19:38:19.647Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "ns123abc",
+        "name": "NIK",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2048822563821035520/7nxCFEnk_200x200.jpg",
+        "url": "https://x.com/ns123abc",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2132042619660169216",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZaJd27WcAABRJ3.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1156,
+          "height": 638,
+          "duration": 0
+        },
+        {
+          "id": "2132042619664392192",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZaJd28W4AAIZUd.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 2210,
+          "height": 422,
+          "duration": 0
+        },
+        {
+          "id": "2132042619668627456",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZaJd29XgAAizrW.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1206,
+          "height": 838,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 28,
+        "reposts": 22,
+        "likes": 431,
+        "bookmarks": 95,
+        "views": 51928
+      }
+    },
+    "2132200937767010437": {
+      "id": "2132200937767010437",
+      "url": "https://x.com/doomslide/status/2132200937767010437",
+      "tracked_account": "doomslide",
+      "tracked_accounts": [
+        "doomslide"
+      ],
+      "text": "My reading too suggests that this model was RL-fried on CUDA and simply adopted it as a language for talking about everything. I've yet to be convinced that this is actually the crux in any of these proofs as opposed to simply a distribution that's closer to the RL rollouts.",
+      "created_at": "Sun Dec 13 19:48:12 +0000 2026",
+      "created_timestamp": 1797191292,
+      "activity_timestamp": 1797191292,
+      "fetched_at": "2026-12-14T19:38:19.647Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "doomslide",
+        "name": "doomslide",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2119431682709204992/fuAJ4SRZ_200x200.jpg",
+        "url": "https://x.com/doomslide",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2132154882245140558",
+        "url": "https://x.com/Rafi3AK/status/2132154882245140558",
+        "tracked_account": "doomslide",
+        "tracked_accounts": [
+          "doomslide"
+        ],
+        "text": "@GuillimanJaw At some point in the arithmetic tensor geometry paper, the model starts talking about SIMD while sketching the proof of an inequality. Feels like a fever dream.",
+        "created_at": "Sun Dec 13 16:45:12 +0000 2026",
+        "created_timestamp": 1797180312,
+        "activity_timestamp": 1797180312,
+        "fetched_at": "2026-12-14T19:38:19.647Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "Rafi3AK",
+          "name": "Rafi (رافع)",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2039166936722857984/L89NUsGx_200x200.jpg",
+          "url": "https://x.com/Rafi3AK",
+          "verified": false
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 6,
+          "reposts": 9,
+          "likes": 217,
+          "bookmarks": 35,
+          "views": 30619
+        }
+      },
+      "metrics": {
+        "replies": 15,
+        "reposts": 10,
+        "likes": 293,
+        "bookmarks": 61,
+        "views": 28325
+      }
+    }
+  },
+  "stats": {
+    "source_tweets": 206,
+    "source_posts_supplied": 206,
+    "accounts_ok": 19,
+    "accounts_total": 19,
+    "is_cold_start": false
+  }
+}
