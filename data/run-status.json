@@ -1,13 +1,40 @@
 {
-  "updated_at": "2026-12-18T10:12:36.669Z",
+  "updated_at": "2026-12-18T10:37:55.390Z",
   "latest": {
-    "at": "2026-12-18T10:12:36.669Z",
+    "at": "2026-12-18T10:37:55.390Z",
     "stage": "error",
     "status": "failed",
     "command": "brief",
-    "error": "Only 3/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    "error": "Only 10/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-18T10:37:55.390Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 10/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-18T10:37:55.190Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 10,
+      "accounts_failed": [
+        "eliebakouch",
+        "kalomaze",
+        "xeophon",
+        "willcb",
+        "doomslide",
+        "badlogicgames",
+        "jwt0625",
+        "Lentils80",
+        "dnystedt"
+      ],
+      "source_posts": 103,
+      "fetched_at": "2026-12-18T10:32:42.364Z"
+    },
     {
       "at": "2026-12-18T10:12:36.669Z",
       "stage": "error",
@@ -347,29 +374,6 @@
       ],
       "source_posts": 1,
       "fetched_at": "2026-12-12T19:52:27.429Z"
-    },
-    {
-      "at": "2026-12-12T19:41:55.431Z",
-      "stage": "brief",
-      "status": "ok",
-      "model": "gemini-4-hydrogen",
-      "fallback_model": "gemini-3.8-flash",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "source_posts": 283,
-      "source_posts_supplied": 283,
-      "cited_posts": 4,
-      "slug": "2026-12-12"
-    },
-    {
-      "at": "2026-12-12T19:40:19.172Z",
-      "stage": "fetch",
-      "status": "ok",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "accounts_failed": [],
-      "source_posts": 283,
-      "fetched_at": "2026-12-12T19:39:49.889Z"
     }
   ]
 }
