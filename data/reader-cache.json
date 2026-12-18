@@ -1,8 +1,232 @@
 {
-  "updated_at": "2026-12-18T09:50:26.237Z",
+  "updated_at": "2026-12-18T10:03:31.313Z",
   "retention_days": 7,
-  "count": 1174,
+  "count": 1200,
   "tweets": [
+    {
+      "id": "2133608176989987235",
+      "url": "https://x.com/semidoped/status/2133608176989987235",
+      "tracked_account": "lithos_graphein",
+      "tracked_accounts": [
+        "lithos_graphein"
+      ],
+      "text": "You cannot design the next scanner in a lab. It takes the data stream off a running fab, across millions of production wafers, to know what to build next. \"It's literally millions of wafers because you have to understand D RAM use cases, logic use cases, all sorts of... this stream of data from a production fab is in my opinion the holy grail of lithography.\" (@lithos_graphein ). A domestic vendor has no install base, so handing it the service contract hands it that data.",
+      "created_at": "Thu Dec 17 17:00:04 +0000 2026",
+      "created_timestamp": 1797526804,
+      "activity_timestamp": 1797588211,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "semidoped",
+        "name": "Semi Doped",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2078487165185486848/S73FzrFG_200x200.jpg",
+        "url": "https://x.com/semidoped",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "lithos_graphein",
+        "name": "🌿 lithos",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2129468229428862976/G6M07w17_200x200.png",
+        "url": "https://x.com/lithos_graphein"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2132509848117850112",
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2132509848117850112/vid/avc1/1080x1920/OIclmTXdoRlRnsRv.mp4?tag=29",
+          "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2132509848117850112/img/Qntl589qxYKIk7My.jpg",
+          "width": 1080,
+          "height": 1920,
+          "duration": 200.125
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 2,
+        "reposts": 3,
+        "likes": 14,
+        "bookmarks": 10,
+        "views": 1811
+      }
+    },
+    {
+      "id": "2133543654060876188",
+      "url": "https://x.com/jv3sund/status/2133543654060876188",
+      "tracked_account": "lithos_graphein",
+      "tracked_accounts": [
+        "lithos_graphein"
+      ],
+      "text": "AlixLabs has used Atomic Pitch Splitting (APS™) to pattern holes below 10 nm on a regular square lattice with a pitch of 50.8 × 46.9 nm. This is the layout 4F² DRAM requires: each capacitor sits on its own vertical transistor, so the capacitors must be patterned at the full cell pitch.\n\nThe incoming lithography pattern was sparse, so not every lattice site carries a hole. Fully populated, the lattice corresponds to 42.0 billion sites per square centimeter, about 39 percent higher than the cell density of the functional 4F² DRAM array Kioxia and Nanya Technology presented at IEDM 2024. The comparison is geometric only. This is a patterning result, not a working memory device.\n\nProduction DRAM already places its capacitors closer together. Tokyo Electron's roadmap puts the capacitor pitch of current 6F² DRAM at 33–36 nm and projects 30, 27 and 24 nm for future 4F² generations. Pitch scaling is our next step.\n\nThe arrays were patterned on EUV wafers from NY Creates' Albany NanoTech Complex.\n\nOur CTO and co-founder Amin Karimi will present the work in an invited talk at SEMICON Korea 2027, February 17–19 in Seoul. \n\nFull announcement including more data: https://alixlabs.com/2026/12/17/alixlabs-demonstrates-square-hole-array-patterning-for-4f%C2%B2-dram-capacitors/\n@OigerNews @DrFrederickChen @lithos_graphein @F_Boesenberg",
+      "created_at": "Thu Dec 17 12:43:41 +0000 2026",
+      "created_timestamp": 1797511421,
+      "activity_timestamp": 1797588211,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "jv3sund",
+        "name": "Jonas Sundqvist 🐳",
+        "avatar_url": "https://pbs.twimg.com/profile_images/806595201385037824/ZPqh9mNs_200x200.jpg",
+        "url": "https://x.com/jv3sund",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "lithos_graphein",
+        "name": "🌿 lithos",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2129468229428862976/G6M07w17_200x200.png",
+        "url": "https://x.com/lithos_graphein"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2133542475973156864",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZvdk_GWYAAFGaE.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1440,
+          "height": 625,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 1,
+        "reposts": 4,
+        "likes": 5,
+        "bookmarks": 1,
+        "views": 986
+      }
+    },
+    {
+      "id": "2133582032429002943",
+      "url": "https://x.com/FakePsyho/status/2133582032429002943",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Another data point showing how crazy AI progress has been over the past few months.\n\nI'm currently revisiting the AWTF2026 contest (you might be able to guess why), the one where I went to Japan and liveblogged/commentated on the match. The same one where OpenAI participated with their custom agent and obliterated every human competitor.\n\nOriginally, the contest lasted for 34h and humans were allowed to use AI models. The best public models at the time were gpt 5.5 and opus 4.8. That was July.\n\nI tested Astra 6.3 xhigh running for 12h with only 4 CPUs for local testing:\n- it passed the best solution from that contest (both human and OpenAI's) after 13 minutes\n- it passed the best post-contest solution (from Rafbill) after 25 minutes\n- it ended with ~100x better score than OpenAI's \n- it was clear that it still had significant room for improvement if it had more time\n\nRemember, the contest was only 5 months ago and OpenAI had developed a custom system specifically for this contest. Today, your publicly available model completely crushes it for a tiny fraction of that cost.",
+      "created_at": "Thu Dec 17 15:16:11 +0000 2026",
+      "created_timestamp": 1797520571,
+      "activity_timestamp": 1797588211,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "FakePsyho",
+        "name": "Psyho",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1091236147622174720/Jo7EI_4A_200x200.jpg",
+        "url": "https://x.com/FakePsyho",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2133579247440551937",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZv_BXfW4AEIbFj.png?name=orig",
+          "thumbnail_url": null,
+          "width": 1057,
+          "height": 732,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 27,
+        "reposts": 128,
+        "likes": 1156,
+        "bookmarks": 282,
+        "views": 110546
+      }
+    },
+    {
+      "id": "2133643997147255160",
+      "url": "https://x.com/Noahpinion/status/2133643997147255160",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Golden age of science, in progress.",
+      "created_at": "Thu Dec 17 19:22:24 +0000 2026",
+      "created_timestamp": 1797535344,
+      "activity_timestamp": 1797588211,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Noahpinion",
+        "name": "Noah Smith 🐇🇺🇸🇺🇦🇹🇼",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1900075477999763456/8nSaoQcX_200x200.jpg",
+        "url": "https://x.com/Noahpinion",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2133637559091912753",
+        "url": "https://x.com/AndrewCurran_/status/2133637559091912753",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "Oh wow, this was Model 7.\n\n​During the final four weeks of this project, Anthropic switched from Model 4 to Model 7, and top-rated leads per billion output tokens jumped about 10x. Roughly 75% of all 270 curated conjectures, including all six highlighted untested discoveries, were found after the switch to Model 7 in just those final four weeks.\n\n​Look at this curve: top-rated leads per token rose roughly exponentially with model capability, jumping about 50x across six models! And it scales with team size on top of that!\n\n​This is what Dario saw. This is the country of geniuses in a datacenter.\n\n​Quoting from the paper:\n\n​'We found that model capability is a major driver of both the number and the quality of leads. With 30 agents, Model 7 produced the most leads, and its margin was even larger for top-rated leads, where it led in all three datasets and at every team size. Notably, top-rated leads per token rose roughly exponentially with model capability, increasing about 50-fold across six models. We also found that larger teams produced top-rated leads faster, as a single agent would need an estimated two months to match 24 hours of 100 agents. Large teams also recovered most top-rated leads of small ones. Together, these results suggest that agentic discovery scales with both model capability and team size.'\n\n​'Methodological advances have repeatedly transformed biology, but in recent years our ability to collect data has outstripped the capacity to fully utilize it. AI agents are reversing that trend, and they are able to prioritize and analyze extremely rich datasets. They are not limited to predefined analyses, as they can run existing tools and build new ones when these fall short. Above all else, they demonstrate an ability to reason over raw and synthesized data alike, much like a scientist, and to connect it with established knowledge. \n\nDeploying these agents at scale allowed us to generate biological hypotheses that are plausible, impactful, and abundant.\n\n​The value of any hypothesis depends on its novelty, its impact, and the likelihood that it is true. Purely computational systems can increasingly establish the first two, but the third often depends on causative experimental validation. To that end, our verification of four examples demonstrates that agents can accurately predict biological phenomena and, critically, advise on the experiments that confirm them. Agents speed discovery not only by reading more data, but also by producing predictions precise enough to be tested in a single experiment. For example, AI agents deduced the RNA, the guides, and the targeting rules of FRIDGE before we ran any pilot experiments, enabling us to successfully verify its mechanism in our very first experiment. Agents could thus greatly accelerate experimental biology as well, replacing rounds of exploratory work with precise validation.\n\n​What makes these results even more exciting is that our experimental validation lags substantially behind the frontier of our AI-directed research campaigns. Three of the four conjectures that we validated came from older models that performed significantly below the current frontier. As we deployed more agents and more capable models, leads accumulated faster, and their evidence and predictions became ever more compelling. As an example, all of the six untested conjectures we highlight in this study were developed after the switch to Model 7. Most leads that Claude rated highly on our significance scale also came from this period, and their number per token rises exponentially with model capability. In sum, we see evidence that, if given sufficient biological data, future models will uncover new findings at an accelerated rate.'",
+        "created_at": "Thu Dec 17 18:56:49 +0000 2026",
+        "created_timestamp": 1797533809,
+        "activity_timestamp": 1797533809,
+        "fetched_at": "2026-12-18T10:03:31.313Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "AndrewCurran_",
+          "name": "Andrew Curran",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+          "url": "https://x.com/AndrewCurran_",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2133637555967193088",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HZw0DXrbcAAwAtI.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 856,
+            "height": 522,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 76,
+          "reposts": 183,
+          "likes": 2057,
+          "bookmarks": 761,
+          "views": 154676
+        }
+      },
+      "metrics": {
+        "replies": 5,
+        "reposts": 18,
+        "likes": 283,
+        "bookmarks": 37,
+        "views": 21570
+      }
+    },
     {
       "id": "2133828499521864020",
       "url": "https://x.com/zephyr_z9/status/2133828499521864020",
@@ -127,17 +351,97 @@
       }
     },
     {
+      "id": "2133738131312853400",
+      "url": "https://x.com/AndrewCurran_/status/2133738131312853400",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "I'm starting to lose track of all the abilities, some of which border on the mystical, that Astra has displayed over the last 72 hours. So, I'm going to start adding them to this thread when I see them. \n\nAstra can make a working key from an image of that key.",
+      "created_at": "Fri Dec 18 01:36:28 +0000 2026",
+      "created_timestamp": 1797557788,
+      "activity_timestamp": 1797557788,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "AndrewCurran_",
+        "status": "2133590286588866991",
+        "url": "https://x.com/AndrewCurran_/status/2133590286588866991"
+      },
+      "media": [],
+      "quote": {
+        "id": "2133621869232160816",
+        "url": "https://x.com/skalskip92/status/2133621869232160816",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "yeah, I’m never posting a photo of my keys on the internet again\n\nI gave Astra 6.3 photos of my key and asked it to recreate it in Blender\n\nI 3D printed it and tried it in the lock\n\nit fucking worked",
+        "created_at": "Thu Dec 17 17:54:29 +0000 2026",
+        "created_timestamp": 1797530069,
+        "activity_timestamp": 1797530069,
+        "fetched_at": "2026-12-18T10:03:31.313Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "skalskip92",
+          "name": "SkalskiP",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1557421659925237763/RzJu2YI3_200x200.jpg",
+          "url": "https://x.com/skalskip92",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2133621462372065280",
+            "type": "video",
+            "url": "https://video.twimg.com/amplify_video/2133621462372065280/vid/avc1/1080x1350/xYZuRp9QWluus_aa.mp4?tag=29",
+            "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2133621462372065280/img/YAth9mLzB6ZLVI4x.jpg",
+            "width": 1080,
+            "height": 1350,
+            "duration": 16
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 238,
+          "reposts": 481,
+          "likes": 6570,
+          "bookmarks": 2783,
+          "views": 764067
+        }
+      },
+      "metrics": {
+        "replies": 2,
+        "reposts": 1,
+        "likes": 27,
+        "bookmarks": 22,
+        "views": 4049
+      }
+    },
+    {
       "id": "2133711562158317880",
       "url": "https://x.com/eliebakouch/status/2133711562158317880",
-      "tracked_account": "eliebakouch",
+      "tracked_account": "AndrewCurran_",
       "tracked_accounts": [
-        "eliebakouch"
+        "eliebakouch",
+        "AndrewCurran_"
       ],
       "text": "mistral 5 is very interesting and novel architecture wise, let's do a deep dive into the architecture and the weights 👁️ \n\nbig change from mistral large 4: hybrid linear attention (GDP) + sparse full attention, and NoPE everywhere. global layers are sparse MQA with 1 KV head and an FP8 DSA indexer, so the KV cache is much smaller than ML4\n\nthey also make the residual bigger with 3 parallel streams (in fp32!) with static learned read/write/forget weights (not input dependent like gated residuals, probably for infra reason but i still think this is worth it!). in the weights, the streams split into two fast scratchpads (early layers vs late layers) and one long range highway that the mixers mostly ignore but the routed MoE reads a lot\n\nlinear attention is gated deltaproduct (GDP), so basically GDN with 3 sequential updates per token on the same memory state\n- update step is capped below 1 (no sign flips, more stable), and 3 is the minimum that still allows small rotations, while mostly adding write capacity per token\n- in the conv layer, the query stays on the current token while kv look back a bit more, and each of the 3 updates focuses more on the current token than the previous one. nano also learns slower memory decay than flash, probably to compensate for having fewer global attention layers?\n\nin ML4, sharing indexers and KV caches made the indexer and full attention maps quite different, which imo is not super healthy. they solved it by giving every sparse attention layer its own indexer, and alignment is back to deepseek v3.2 levels\n\nfor the MoE they use a compressed latent space with clamped ReLU^2 (the later causing a few dead neuron in the first layers, probably something to improve for ML6? 👀), plus shortcut MoE where routed experts read from the pre-mixer state and the shared one reads the current state. this means routed experts run in parallel with the mixer and shared expert, which hides MoE latency, it's what longcat flash did with their first model ~1y ago, very cool to see adopted now! they also changed the way to do routing from score space to logit space between nano and flash (logit space beeing the right way to do it imo!)\n\nwas really fun to deep dive into this model, congrats to both nvidia and mistral teams on this great model!! :)",
       "created_at": "Thu Dec 17 23:50:53 +0000 2026",
       "created_timestamp": 1797551453,
       "activity_timestamp": 1797551453,
-      "fetched_at": "2026-12-18T09:50:26.237Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -147,7 +451,12 @@
         "url": "https://x.com/eliebakouch",
         "verified": true
       },
-      "reposted_by": null,
+      "reposted_by": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_"
+      },
       "replying_to": null,
       "media": [
         {
@@ -163,15 +472,15 @@
       "quote": {
         "id": "2133629913743663493",
         "url": "https://x.com/MistralAI/status/2133629913743663493",
-        "tracked_account": "eliebakouch",
+        "tracked_account": "AndrewCurran_",
         "tracked_accounts": [
-          "eliebakouch"
+          "AndrewCurran_"
         ],
         "text": "As the world debates\nthe fate of open weights,\nwe’re running back the 7B…\nand setting the NemoChonks free.\n\nHello from Mistral 5 Nano and Flash, aka the NemoChonks.\n\nPound for pound (weight-for-weight?), they are the best open models ever released. They might even be the best open OR proprietary models in their weight-class.\n\nNemoChonk Nano (95B / 7B Active) delivers frontier-class intelligence at ~1/10th the size of the average frontier model, with higher intelligence-per-dollar output than any model today, open or closed.\n\nThe larger NemoChonk Flash (422B / 24B Active) matches the performance of the latest models from DeepSeek, GLM, and Qwen while being roughly 33% smaller, and handily outperforms every US-built open model.\n\nThe NemoChonks are jointly pretrained with @NVIDIAAI  as part of the Nemotron Coalition. Together, we’re bringing Europe and the US back to the open frontier.",
         "created_at": "Thu Dec 17 18:26:27 +0000 2026",
         "created_timestamp": 1797531987,
         "activity_timestamp": 1797531987,
-        "fetched_at": "2026-12-18T09:50:26.237Z",
+        "fetched_at": "2026-12-18T10:03:31.313Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -196,19 +505,900 @@
         ],
         "quote": null,
         "metrics": {
-          "replies": 474,
-          "reposts": 1612,
-          "likes": 13735,
-          "bookmarks": 2569,
-          "views": 980186
+          "replies": 476,
+          "reposts": 1619,
+          "likes": 13793,
+          "bookmarks": 2577,
+          "views": 990576
         }
       },
       "metrics": {
         "replies": 20,
-        "reposts": 78,
-        "likes": 762,
-        "bookmarks": 520,
-        "views": 39355
+        "reposts": 79,
+        "likes": 769,
+        "bookmarks": 525,
+        "views": 39865
+      }
+    },
+    {
+      "id": "2133706245789868403",
+      "url": "https://x.com/UnderSecE/status/2133706245789868403",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "On January 5, I will step down as Under Secretary of State for Economic Affairs to spend more time with my family. Our children are five, and I want to be there for the ordinary days that make up a childhood.\n\nOf all that we have accomplished, I am proudest of Pax Silica.\n\nFor generations, America has rallied its allies around what we must defend together. With Pax Silica, we rallied them around what we must build together.\n\nWe brought the principle of collective security into the age of Super Intelligence, forging a global coalition to secure the minerals, manufacture the chips, and generate the power that will determine who wins the race for Super Intelligence.\n\nI am profoundly grateful to President Trump, Secretary Rubio, and Deputy Secretary Landau for their historic leadership and the trust they placed in me.\n\nTo my extraordinary team at the State Department, you turned an idea into a global alliance and helped write a new chapter in American diplomacy. I will forever be proud to have served alongside you.\n\nServing the United States of America has been the honor of a lifetime.",
+      "created_at": "Thu Dec 17 23:29:45 +0000 2026",
+      "created_timestamp": 1797550185,
+      "activity_timestamp": 1797550185,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "UnderSecE",
+        "name": "Under Secretary of State Jacob S. Helberg",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2085859169148575744/1scREHCV_200x200.jpg",
+        "url": "https://x.com/UnderSecE",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2133705005806830034",
+        "url": "https://x.com/shannonkreports/status/2133705005806830034",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "Exclusive: The Trump administration is losing its top economic diplomat & a key player in the push to technologically outcompete China. Under Sec for Economic Affairs Jacob Helberg is leaving the State Department in early January. https://abcnews.com/Politics/trump-administrations-top-economic-diplomat-jacob-helberg-stepping/story?id=139020827",
+        "created_at": "Thu Dec 17 23:24:50 +0000 2026",
+        "created_timestamp": 1797549890,
+        "activity_timestamp": 1797549890,
+        "fetched_at": "2026-12-18T10:03:31.313Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "shannonkreports",
+          "name": "Shannon Kate Kingston",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1197524454211018752/ky6LWSG4_200x200.jpg",
+          "url": "https://x.com/shannonkreports",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 30,
+          "reposts": 52,
+          "likes": 207,
+          "bookmarks": 78,
+          "views": 379240
+        }
+      },
+      "metrics": {
+        "replies": 277,
+        "reposts": 187,
+        "likes": 1336,
+        "bookmarks": 210,
+        "views": 378816
+      }
+    },
+    {
+      "id": "2133695887037628894",
+      "url": "https://x.com/lithos_graphein/status/2133695887037628894",
+      "tracked_account": "lithos_graphein",
+      "tracked_accounts": [
+        "lithos_graphein"
+      ],
+      "text": "ASML should cancel their orders. Ship them to TeraFab instead.",
+      "created_at": "Thu Dec 17 22:48:36 +0000 2026",
+      "created_timestamp": 1797547716,
+      "activity_timestamp": 1797547716,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "lithos_graphein",
+        "name": "🌿 lithos",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2129468229428862976/G6M07w17_200x200.png",
+        "url": "https://x.com/lithos_graphein",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2133681948728143978",
+        "url": "https://x.com/wallstengine/status/2133681948728143978",
+        "tracked_account": "lithos_graphein",
+        "tracked_accounts": [
+          "lithos_graphein"
+        ],
+        "text": "Micron $MU says it has secured DUV and EUV chipmaking machines from $ASML through the end of the decade, making advance payments to lock in EUV capacity.\n\nMicron says strong demand is pushing out delivery times for chipmaking equipment.",
+        "created_at": "Thu Dec 17 21:53:13 +0000 2026",
+        "created_timestamp": 1797544393,
+        "activity_timestamp": 1797544393,
+        "fetched_at": "2026-12-18T10:03:31.313Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "wallstengine",
+          "name": "Wall St Engine",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_200x200.jpg",
+          "url": "https://x.com/wallstengine",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 7,
+          "reposts": 33,
+          "likes": 415,
+          "bookmarks": 39,
+          "views": 48175
+        }
+      },
+      "metrics": {
+        "replies": 13,
+        "reposts": 5,
+        "likes": 113,
+        "bookmarks": 27,
+        "views": 11977
+      }
+    },
+    {
+      "id": "2133691178877059277",
+      "url": "https://x.com/AndrewCurran_/status/2133691178877059277",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "https://x.com/AcerFur/status/2133063409172402235",
+      "created_at": "Thu Dec 17 22:29:53 +0000 2026",
+      "created_timestamp": 1797546593,
+      "activity_timestamp": 1797546593,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": null,
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "AndrewCurran_",
+        "status": "2133690959590539744",
+        "url": "https://x.com/AndrewCurran_/status/2133690959590539744"
+      },
+      "media": [],
+      "quote": {
+        "id": "2133063409172402235",
+        "url": "https://x.com/AcerFur/status/2133063409172402235",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "Any critical software still using ECC, needs to at least use isogeny-based schemes basically immediately. Looks like DLP is climbable.",
+        "created_at": "Wed Dec 16 04:55:21 +0000 2026",
+        "created_timestamp": 1797396921,
+        "activity_timestamp": 1797396921,
+        "fetched_at": "2026-12-18T10:03:31.313Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "AcerFur",
+          "name": "Acer",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2046782031732842496/JFO-eylY_200x200.jpg",
+          "url": "https://x.com/AcerFur",
+          "verified": false
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 20,
+          "reposts": 17,
+          "likes": 477,
+          "bookmarks": 156,
+          "views": 76543
+        }
+      },
+      "metrics": {
+        "replies": 1,
+        "reposts": 0,
+        "likes": 27,
+        "bookmarks": 3,
+        "views": 5814
+      }
+    },
+    {
+      "id": "2133690959590539744",
+      "url": "https://x.com/AndrewCurran_/status/2133690959590539744",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "https://x.com/crypto_theory/status/2133297832375541942",
+      "created_at": "Thu Dec 17 22:29:01 +0000 2026",
+      "created_timestamp": 1797546541,
+      "activity_timestamp": 1797546541,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": null,
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "AndrewCurran_",
+        "status": "2133689703337742514",
+        "url": "https://x.com/AndrewCurran_/status/2133689703337742514"
+      },
+      "media": [],
+      "quote": {
+        "id": "2133297832375541942",
+        "url": "https://x.com/crypto_theory/status/2133297832375541942",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "Elliptic curve discrete logarithms in L[1/2,2] time!\nThis improves the constant from Kaiyi Zhang's recent sub-exponential time algorithm from \\sqrt{12}=3.464 to 2.\n\nJoint with GPT Astra 6.3. No practical implications (huge constants).\n\nhttps://hexagonmath.org/2612.03048v1",
+        "created_at": "Wed Dec 16 20:26:52 +0000 2026",
+        "created_timestamp": 1797452812,
+        "activity_timestamp": 1797452812,
+        "fetched_at": "2026-12-18T10:03:31.313Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "crypto_theory",
+          "name": "Eike Kiltz",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1890936344/sec_200x200.png",
+          "url": "https://x.com/crypto_theory",
+          "verified": false
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 14,
+          "reposts": 31,
+          "likes": 261,
+          "bookmarks": 103,
+          "views": 50717
+        }
+      },
+      "metrics": {
+        "replies": 1,
+        "reposts": 0,
+        "likes": 19,
+        "bookmarks": 1,
+        "views": 6501
+      }
+    },
+    {
+      "id": "2133686827546792325",
+      "url": "https://x.com/AndrewCurran_/status/2133686827546792325",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Update: second incident.",
+      "created_at": "Thu Dec 17 22:12:36 +0000 2026",
+      "created_timestamp": 1797545556,
+      "activity_timestamp": 1797545556,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2133686825143418880",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZxg3NqawAAHw3z.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 371,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2130085190714437951",
+        "url": "https://x.com/AndrewCurran_/status/2130085190714437951",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "The U.S. Department of State has been hacked.",
+        "created_at": "Mon Dec 07 23:40:59 +0000 2026",
+        "created_timestamp": 1796686859,
+        "activity_timestamp": 1796686859,
+        "fetched_at": "2026-12-18T10:03:31.313Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "AndrewCurran_",
+          "name": "Andrew Curran",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+          "url": "https://x.com/AndrewCurran_",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2130085187778445312",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HY-VMU7bAAAWZEw.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1080,
+            "height": 1205,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 38,
+          "reposts": 85,
+          "likes": 541,
+          "bookmarks": 55,
+          "views": 48596
+        }
+      },
+      "metrics": {
+        "replies": 16,
+        "reposts": 34,
+        "likes": 329,
+        "bookmarks": 27,
+        "views": 16677
+      }
+    },
+    {
+      "id": "2133686829715210648",
+      "url": "https://x.com/AndrewCurran_/status/2133686829715210648",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "https://www.reuters.com/world/us/us-state-department-takes-some-systems-offline-following-potential-security-2026-12-17/",
+      "created_at": "Thu Dec 17 22:12:36 +0000 2026",
+      "created_timestamp": 1797545556,
+      "activity_timestamp": 1797545556,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": null,
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "AndrewCurran_",
+        "status": "2133686827546792325",
+        "url": "https://x.com/AndrewCurran_/status/2133686827546792325"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 12,
+        "bookmarks": 0,
+        "views": 4496
+      }
+    },
+    {
+      "id": "2133682946834137488",
+      "url": "https://x.com/badlogicgames/status/2133682946834137488",
+      "tracked_account": "badlogicgames",
+      "tracked_accounts": [
+        "badlogicgames"
+      ],
+      "text": "update now",
+      "created_at": "Thu Dec 17 21:57:11 +0000 2026",
+      "created_timestamp": 1797544631,
+      "activity_timestamp": 1797544631,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "badlogicgames",
+        "name": "Mario Zechner",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1553485821767991296/87k3l720_200x200.jpg",
+        "url": "https://x.com/badlogicgames",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2133636197192810696",
+        "url": "https://x.com/nodejs/status/2133636197192810696",
+        "tracked_account": "badlogicgames",
+        "tracked_accounts": [
+          "badlogicgames"
+        ],
+        "text": "Security release:\n\nNode.js 26.15.1 is now available and addresses a critical severity vulnerability in JSON.parse() (CVE-2026-143945).\n\nUsers of the 26.x release line should upgrade to 26.15.1 or later. Node.js 24.x and 22.x are not affected.\n\nhttps://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+        "created_at": "Thu Dec 17 18:51:25 +0000 2026",
+        "created_timestamp": 1797533485,
+        "activity_timestamp": 1797533485,
+        "fetched_at": "2026-12-18T10:03:31.313Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "nodejs",
+          "name": "Node.js",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2087612853830258688/JUl27p1E_200x200.jpg",
+          "url": "https://x.com/nodejs",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 124,
+          "reposts": 1123,
+          "likes": 5868,
+          "bookmarks": 3237,
+          "views": 1970279
+        }
+      },
+      "metrics": {
+        "replies": 6,
+        "reposts": 4,
+        "likes": 144,
+        "bookmarks": 27,
+        "views": 19526
+      }
+    },
+    {
+      "id": "2133677973274550337",
+      "url": "https://x.com/AndrewCurran_/status/2133677973274550337",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "The Ethereum Foundation has independently discovered a 'devastating attack' on elliptic curve cryptography, which they have not released yet.\nEthereum Foundation researcher Justin Drake:",
+      "created_at": "Thu Dec 17 21:37:25 +0000 2026",
+      "created_timestamp": 1797543445,
+      "activity_timestamp": 1797543445,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2133677970514681856",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZxYzzmaoAAXeI8.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 900,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 48,
+        "reposts": 133,
+        "likes": 1121,
+        "bookmarks": 310,
+        "views": 111204
+      }
+    },
+    {
+      "id": "2133669244168720716",
+      "url": "https://x.com/AndrewCurran_/status/2133669244168720716",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Crossposting my investigation:",
+      "created_at": "Thu Dec 17 21:02:44 +0000 2026",
+      "created_timestamp": 1797541364,
+      "activity_timestamp": 1797541364,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "AndrewCurran_",
+        "status": "2133668809752056035",
+        "url": "https://x.com/AndrewCurran_/status/2133668809752056035"
+      },
+      "media": [],
+      "quote": {
+        "id": "2133637559091912753",
+        "url": "https://x.com/AndrewCurran_/status/2133637559091912753",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "Oh wow, this was Model 7.\n\n​During the final four weeks of this project, Anthropic switched from Model 4 to Model 7, and top-rated leads per billion output tokens jumped about 10x. Roughly 75% of all 270 curated conjectures, including all six highlighted untested discoveries, were found after the switch to Model 7 in just those final four weeks.\n\n​Look at this curve: top-rated leads per token rose roughly exponentially with model capability, jumping about 50x across six models! And it scales with team size on top of that!\n\n​This is what Dario saw. This is the country of geniuses in a datacenter.\n\n​Quoting from the paper:\n\n​'We found that model capability is a major driver of both the number and the quality of leads. With 30 agents, Model 7 produced the most leads, and its margin was even larger for top-rated leads, where it led in all three datasets and at every team size. Notably, top-rated leads per token rose roughly exponentially with model capability, increasing about 50-fold across six models. We also found that larger teams produced top-rated leads faster, as a single agent would need an estimated two months to match 24 hours of 100 agents. Large teams also recovered most top-rated leads of small ones. Together, these results suggest that agentic discovery scales with both model capability and team size.'\n\n​'Methodological advances have repeatedly transformed biology, but in recent years our ability to collect data has outstripped the capacity to fully utilize it. AI agents are reversing that trend, and they are able to prioritize and analyze extremely rich datasets. They are not limited to predefined analyses, as they can run existing tools and build new ones when these fall short. Above all else, they demonstrate an ability to reason over raw and synthesized data alike, much like a scientist, and to connect it with established knowledge. \n\nDeploying these agents at scale allowed us to generate biological hypotheses that are plausible, impactful, and abundant.\n\n​The value of any hypothesis depends on its novelty, its impact, and the likelihood that it is true. Purely computational systems can increasingly establish the first two, but the third often depends on causative experimental validation. To that end, our verification of four examples demonstrates that agents can accurately predict biological phenomena and, critically, advise on the experiments that confirm them. Agents speed discovery not only by reading more data, but also by producing predictions precise enough to be tested in a single experiment. For example, AI agents deduced the RNA, the guides, and the targeting rules of FRIDGE before we ran any pilot experiments, enabling us to successfully verify its mechanism in our very first experiment. Agents could thus greatly accelerate experimental biology as well, replacing rounds of exploratory work with precise validation.\n\n​What makes these results even more exciting is that our experimental validation lags substantially behind the frontier of our AI-directed research campaigns. Three of the four conjectures that we validated came from older models that performed significantly below the current frontier. As we deployed more agents and more capable models, leads accumulated faster, and their evidence and predictions became ever more compelling. As an example, all of the six untested conjectures we highlight in this study were developed after the switch to Model 7. Most leads that Claude rated highly on our significance scale also came from this period, and their number per token rises exponentially with model capability. In sum, we see evidence that, if given sufficient biological data, future models will uncover new findings at an accelerated rate.'",
+        "created_at": "Thu Dec 17 18:56:49 +0000 2026",
+        "created_timestamp": 1797533809,
+        "activity_timestamp": 1797533809,
+        "fetched_at": "2026-12-18T10:03:31.313Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "AndrewCurran_",
+          "name": "Andrew Curran",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+          "url": "https://x.com/AndrewCurran_",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2133637555967193088",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HZw0DXrbcAAwAtI.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 856,
+            "height": 522,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 76,
+          "reposts": 183,
+          "likes": 2057,
+          "bookmarks": 761,
+          "views": 154676
+        }
+      },
+      "metrics": {
+        "replies": 2,
+        "reposts": 2,
+        "likes": 27,
+        "bookmarks": 4,
+        "views": 3741
+      }
+    },
+    {
+      "id": "2133668809752056035",
+      "url": "https://x.com/AndrewCurran_/status/2133668809752056035",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Special guest star, Dario Amodei:",
+      "created_at": "Thu Dec 17 21:01:00 +0000 2026",
+      "created_timestamp": 1797541260,
+      "activity_timestamp": 1797541260,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "it",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "AndrewCurran_",
+        "status": "2133626324367646830",
+        "url": "https://x.com/AndrewCurran_/status/2133626324367646830"
+      },
+      "media": [],
+      "quote": {
+        "id": "2133656852638634030",
+        "url": "https://x.com/DarioAmodei/status/2133656852638634030",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "In my past career in biology, I was struck by how much more progress we could make if only we were better at spotting patterns in the vast amount of biological data that scientists have collected. \n\nAI has made this pattern-spotting far easier—in fact, it has now reached a point where it is good enough at spotting patterns that it can arrive at genuinely good ideas for scientific research. Our life sciences team has been working with Claude agents to dig through DNA and other data, and they’ve uncovered tens of thousands of new ideas for scientists to explore. We’re sharing some of the most well-supported (and potentially impactful) ones today as Claude Conjectures.\n\nAll of these ideas still need confirmation, usually by lab experiment. We’ve started testing a few of them in our own lab, but we want the scientific community to join us. So we’re providing up to $100 million in grants and Claude credits to support scientists to explore these conjectures independently.\n\nThe Claude Conjectures project is itself an experiment. We don’t know for sure if this is the right way to work with the scientific community, and we’re very open to feedback on how we could do it in ways that would, ultimately, lead to better science.\n\nIn my essay Machines of Loving Grace, I wrote about how some discoveries have had a disproportionate impact on scientific progress—for example, those that allow us to flexibly yet precisely intervene in biological systems, such as gene editing. Some of the conjectures we’re sharing today have the potential to be such techniques. One is a new family of RNA-guided enzymes that cut DNA (which our researchers have named FRIDGE)—after the Claude agents described it, our team experimentally validated it in just two weeks. We don’t yet know if this will be a useful tool, but this work shows that Claude can help us identify and characterize these systems quickly.\n\nBiology is, to me, the most obvious area where AI can have major benefits for humanity. It is already being applied to several stages of the research process (from helping write grant applications to operating lab machinery), but until now it has only made modest contributions to generating research ideas. These are early days, but we hope that reading Claude Conjectures will convince scientists that this has begun to change.",
+        "created_at": "Thu Dec 17 20:13:29 +0000 2026",
+        "created_timestamp": 1797538409,
+        "activity_timestamp": 1797538409,
+        "fetched_at": "2026-12-18T10:03:31.313Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "DarioAmodei",
+          "name": "Dario Amodei",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2015835742577012736/uOwdzrEz_200x200.jpg",
+          "url": "https://x.com/DarioAmodei",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 876,
+          "reposts": 1684,
+          "likes": 15477,
+          "bookmarks": 3179,
+          "views": 1222588
+        }
+      },
+      "metrics": {
+        "replies": 1,
+        "reposts": 3,
+        "likes": 36,
+        "bookmarks": 4,
+        "views": 4115
+      }
+    },
+    {
+      "id": "2133664988804092337",
+      "url": "https://x.com/AndrewCurran_/status/2133664988804092337",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Source (data cutoff was October 18th):\nhttps://openai.com/index/research-acceleration-jagged-frontier/",
+      "created_at": "Thu Dec 17 20:45:49 +0000 2026",
+      "created_timestamp": 1797540349,
+      "activity_timestamp": 1797540349,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "AndrewCurran_",
+        "status": "2133664985704476741",
+        "url": "https://x.com/AndrewCurran_/status/2133664985704476741"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 1,
+        "reposts": 0,
+        "likes": 27,
+        "bookmarks": 1,
+        "views": 4543
+      }
+    },
+    {
+      "id": "2133664985704476741",
+      "url": "https://x.com/AndrewCurran_/status/2133664985704476741",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "I'm updating this post. In the six weeks since I made this post, token spend rose 105%. The 90th-percentile OpenAI researcher’s spend rose to around $23,000 worth of tokens per day by October 18th. These numbers are now two months out of date, and no new numbers have been disclosed since then. God knows what it is now, honestly. And it's not two model generations ahead internally anymore - at Anthropic, for example, it is now four. The gap between what is available to the public and the labs is rapidly widening into an unbridgeable chasm.",
+      "created_at": "Thu Dec 17 20:45:48 +0000 2026",
+      "created_timestamp": 1797540348,
+      "activity_timestamp": 1797540348,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2133664983255076864",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZxM_2Sb0AAnzIH.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 961,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2096750014206971970",
+        "url": "https://x.com/AndrewCurran_/status/2096750014206971970",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "If you are competing against OpenAI or Anthropic, you are going up against people using models two generations ahead of the best public models in the world, burning through $7k–$10k worth of tokens per day on an infinite token budget, running at 8x normal speed.",
+        "created_at": "Sun Sep 06 23:58:53 +0000 2026",
+        "created_timestamp": 1788739133,
+        "activity_timestamp": 1788739133,
+        "fetched_at": "2026-12-18T10:03:31.313Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "AndrewCurran_",
+          "name": "Andrew Curran",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+          "url": "https://x.com/AndrewCurran_",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2096750011031953408",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HRknBqZbIAAI1kH.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1080,
+            "height": 466,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 222,
+          "reposts": 363,
+          "likes": 7851,
+          "bookmarks": 1209,
+          "views": 587702
+        }
+      },
+      "metrics": {
+        "replies": 43,
+        "reposts": 50,
+        "likes": 618,
+        "bookmarks": 123,
+        "views": 38862
+      }
+    },
+    {
+      "id": "2133659524745805858",
+      "url": "https://x.com/lithos_graphein/status/2133659524745805858",
+      "tracked_account": "lithos_graphein",
+      "tracked_accounts": [
+        "lithos_graphein"
+      ],
+      "text": "Half my feed is people posting 15-second videos of games they made with Astra and zero playable links. Starting to think Astra isn't a game engine, it's engagement farming.",
+      "created_at": "Thu Dec 17 20:24:06 +0000 2026",
+      "created_timestamp": 1797539046,
+      "activity_timestamp": 1797539046,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "lithos_graphein",
+        "name": "🌿 lithos",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2129468229428862976/G6M07w17_200x200.png",
+        "url": "https://x.com/lithos_graphein",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 8,
+        "reposts": 1,
+        "likes": 47,
+        "bookmarks": 3,
+        "views": 3116
+      }
+    },
+    {
+      "id": "2133653165329580444",
+      "url": "https://x.com/AndrewCurran_/status/2133653165329580444",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Benchmarks:",
+      "created_at": "Thu Dec 17 19:58:50 +0000 2026",
+      "created_timestamp": 1797537530,
+      "activity_timestamp": 1797537530,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2133653162787807232",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZxCPznbIAAPoU3.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 1046,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2133650714086056393",
+        "url": "https://x.com/miramurati/status/2133650714086056393",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "How we interact with intelligence shapes what we can do together. Ideas grow as we riff and build on each other’s thoughts, with ease and a sense of play.\n\nInkling Interaction is a step towards AI that can work with us this way. Try it today in the US",
+        "created_at": "Thu Dec 17 19:49:06 +0000 2026",
+        "created_timestamp": 1797536946,
+        "activity_timestamp": 1797536946,
+        "fetched_at": "2026-12-18T10:03:31.313Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "miramurati",
+          "name": "Mira Murati",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2057853902918455296/D_nfq15L_200x200.jpg",
+          "url": "https://x.com/miramurati",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 79,
+          "reposts": 124,
+          "likes": 1841,
+          "bookmarks": 444,
+          "views": 125289
+        }
+      },
+      "metrics": {
+        "replies": 11,
+        "reposts": 13,
+        "likes": 354,
+        "bookmarks": 52,
+        "views": 18398
       }
     },
     {
@@ -252,6 +1442,303 @@
         "likes": 79,
         "bookmarks": 22,
         "views": 17426
+      }
+    },
+    {
+      "id": "2133643660445306975",
+      "url": "https://x.com/AndrewCurran_/status/2133643660445306975",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "The last enemy that shall be destroyed is death.",
+      "created_at": "Thu Dec 17 19:21:04 +0000 2026",
+      "created_timestamp": 1797535264,
+      "activity_timestamp": 1797535264,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "AndrewCurran_",
+        "status": "2133638178745819249",
+        "url": "https://x.com/AndrewCurran_/status/2133638178745819249"
+      },
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 9,
+        "reposts": 3,
+        "likes": 92,
+        "bookmarks": 2,
+        "views": 3429
+      }
+    },
+    {
+      "id": "2133638178745819249",
+      "url": "https://x.com/AndrewCurran_/status/2133638178745819249",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Source:\nhttps://assets.claude.com/2f8597c2309bb90e3d0ff585508583bc4a045f3b.pdf",
+      "created_at": "Thu Dec 17 18:59:17 +0000 2026",
+      "created_timestamp": 1797533957,
+      "activity_timestamp": 1797533957,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "AndrewCurran_",
+        "status": "2133637853615907299",
+        "url": "https://x.com/AndrewCurran_/status/2133637853615907299"
+      },
+      "media": [
+        {
+          "id": "2133638175335874560",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZw0nbAbgAAq2Au.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 1083,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 1,
+        "reposts": 1,
+        "likes": 47,
+        "bookmarks": 7,
+        "views": 4807
+      }
+    },
+    {
+      "id": "2133637559091912753",
+      "url": "https://x.com/AndrewCurran_/status/2133637559091912753",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Oh wow, this was Model 7.\n\n​During the final four weeks of this project, Anthropic switched from Model 4 to Model 7, and top-rated leads per billion output tokens jumped about 10x. Roughly 75% of all 270 curated conjectures, including all six highlighted untested discoveries, were found after the switch to Model 7 in just those final four weeks.\n\n​Look at this curve: top-rated leads per token rose roughly exponentially with model capability, jumping about 50x across six models! And it scales with team size on top of that!\n\n​This is what Dario saw. This is the country of geniuses in a datacenter.\n\n​Quoting from the paper:\n\n​'We found that model capability is a major driver of both the number and the quality of leads. With 30 agents, Model 7 produced the most leads, and its margin was even larger for top-rated leads, where it led in all three datasets and at every team size. Notably, top-rated leads per token rose roughly exponentially with model capability, increasing about 50-fold across six models. We also found that larger teams produced top-rated leads faster, as a single agent would need an estimated two months to match 24 hours of 100 agents. Large teams also recovered most top-rated leads of small ones. Together, these results suggest that agentic discovery scales with both model capability and team size.'\n\n​'Methodological advances have repeatedly transformed biology, but in recent years our ability to collect data has outstripped the capacity to fully utilize it. AI agents are reversing that trend, and they are able to prioritize and analyze extremely rich datasets. They are not limited to predefined analyses, as they can run existing tools and build new ones when these fall short. Above all else, they demonstrate an ability to reason over raw and synthesized data alike, much like a scientist, and to connect it with established knowledge. \n\nDeploying these agents at scale allowed us to generate biological hypotheses that are plausible, impactful, and abundant.\n\n​The value of any hypothesis depends on its novelty, its impact, and the likelihood that it is true. Purely computational systems can increasingly establish the first two, but the third often depends on causative experimental validation. To that end, our verification of four examples demonstrates that agents can accurately predict biological phenomena and, critically, advise on the experiments that confirm them. Agents speed discovery not only by reading more data, but also by producing predictions precise enough to be tested in a single experiment. For example, AI agents deduced the RNA, the guides, and the targeting rules of FRIDGE before we ran any pilot experiments, enabling us to successfully verify its mechanism in our very first experiment. Agents could thus greatly accelerate experimental biology as well, replacing rounds of exploratory work with precise validation.\n\n​What makes these results even more exciting is that our experimental validation lags substantially behind the frontier of our AI-directed research campaigns. Three of the four conjectures that we validated came from older models that performed significantly below the current frontier. As we deployed more agents and more capable models, leads accumulated faster, and their evidence and predictions became ever more compelling. As an example, all of the six untested conjectures we highlight in this study were developed after the switch to Model 7. Most leads that Claude rated highly on our significance scale also came from this period, and their number per token rises exponentially with model capability. In sum, we see evidence that, if given sufficient biological data, future models will uncover new findings at an accelerated rate.'",
+      "created_at": "Thu Dec 17 18:56:49 +0000 2026",
+      "created_timestamp": 1797533809,
+      "activity_timestamp": 1797533809,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2133637555967193088",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZw0DXrbcAAwAtI.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 856,
+          "height": 522,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2133621909782986975",
+        "url": "https://x.com/AndrewCurran_/status/2133621909782986975",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "Claude is now generating novel biological conjectures, including evidence of genetic codes read eight, and potentially up to 16, letters at a time rather than the standard three.\n\nOver the past two months Anthropic ran a ClaudeSwarm across public genomics data, even feeding models up to 64,000 letters of raw DNA with no specialized software - a method Anthropic calls 'genome gazing.' The prompt was 'look for anything that looks novel, unusual, or unprecedented that would, if true, change our understanding of biology or provide us with a lead for a new tool.'\n\nWhen an agent finds something, other agents critique it, check it against existing scientific literature, then attempt to reproduce it. If it passes the gauntlet, the swarm then posts it to a forum read by human researchers. Tens of thousands of candidates were curated in this way into hundreds of open conjectures.\n\nThe ClaudeSwarm is still running, still searching. Anthropic believes these conjectures suggest that biology's basic rules are far more flexible than humanity may have realized, and that this will open new discovery pathways for bioscience and medicine.",
+        "created_at": "Thu Dec 17 17:54:38 +0000 2026",
+        "created_timestamp": 1797530078,
+        "activity_timestamp": 1797530078,
+        "fetched_at": "2026-12-18T10:03:31.313Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "AndrewCurran_",
+          "name": "Andrew Curran",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+          "url": "https://x.com/AndrewCurran_",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2133621905634840576",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HZwl0ZpbUAAi-Md.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 1080,
+            "height": 1102,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 63,
+          "reposts": 145,
+          "likes": 1376,
+          "bookmarks": 338,
+          "views": 164892
+        }
+      },
+      "metrics": {
+        "replies": 76,
+        "reposts": 183,
+        "likes": 2057,
+        "bookmarks": 761,
+        "views": 154676
+      }
+    },
+    {
+      "id": "2133621909782986975",
+      "url": "https://x.com/AndrewCurran_/status/2133621909782986975",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Claude is now generating novel biological conjectures, including evidence of genetic codes read eight, and potentially up to 16, letters at a time rather than the standard three.\n\nOver the past two months Anthropic ran a ClaudeSwarm across public genomics data, even feeding models up to 64,000 letters of raw DNA with no specialized software - a method Anthropic calls 'genome gazing.' The prompt was 'look for anything that looks novel, unusual, or unprecedented that would, if true, change our understanding of biology or provide us with a lead for a new tool.'\n\nWhen an agent finds something, other agents critique it, check it against existing scientific literature, then attempt to reproduce it. If it passes the gauntlet, the swarm then posts it to a forum read by human researchers. Tens of thousands of candidates were curated in this way into hundreds of open conjectures.\n\nThe ClaudeSwarm is still running, still searching. Anthropic believes these conjectures suggest that biology's basic rules are far more flexible than humanity may have realized, and that this will open new discovery pathways for bioscience and medicine.",
+      "created_at": "Thu Dec 17 17:54:38 +0000 2026",
+      "created_timestamp": 1797530078,
+      "activity_timestamp": 1797530078,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2133621905634840576",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZwl0ZpbUAAi-Md.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 1102,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2133613460378243115",
+        "url": "https://x.com/AnthropicAI/status/2133613460378243115",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "We’ve worked with Claude to produce tens of thousands of candidate discoveries in molecular biology.\n\nWe’re now sharing the first several hundred of these Claude Conjectures—and providing up to $100m in grant funding for scientists to test them.\n\nhttps://www.anthropic.com/conjectures",
+        "created_at": "Thu Dec 17 17:21:04 +0000 2026",
+        "created_timestamp": 1797528064,
+        "activity_timestamp": 1797528064,
+        "fetched_at": "2026-12-18T10:03:31.313Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "AnthropicAI",
+          "name": "Anthropic",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1798110641414443008/XP8gyBaY_200x200.jpg",
+          "url": "https://x.com/AnthropicAI",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2133612376008114176",
+            "type": "video",
+            "url": "https://video.twimg.com/amplify_video/2133612376008114176/vid/avc1/1920x1080/JtIn_pRk6AWb3EMK.mp4?tag=29",
+            "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2133612376008114176/img/TVucP6WTlZYO3-2l.jpg",
+            "width": 1920,
+            "height": 1080,
+            "duration": 19.7
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 1171,
+          "reposts": 3160,
+          "likes": 23334,
+          "bookmarks": 6606,
+          "views": 4542680
+        }
+      },
+      "metrics": {
+        "replies": 63,
+        "reposts": 145,
+        "likes": 1376,
+        "bookmarks": 338,
+        "views": 164892
+      }
+    },
+    {
+      "id": "2133621688977998159",
+      "url": "https://x.com/lithos_graphein/status/2133621688977998159",
+      "tracked_account": "lithos_graphein",
+      "tracked_accounts": [
+        "lithos_graphein"
+      ],
+      "text": "Not other EU leaders, and not a single one of their customers.\n\nIt's infuriating that no one has ASML's back on the MATCH Act. It's literally just ASML and an anon blogger who talks a lot.",
+      "created_at": "Thu Dec 17 17:53:46 +0000 2026",
+      "created_timestamp": 1797530026,
+      "activity_timestamp": 1797530026,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "lithos_graphein",
+        "name": "🌿 lithos",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2129468229428862976/G6M07w17_200x200.png",
+        "url": "https://x.com/lithos_graphein",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2133621545113206784",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZwlfamXwAAPod1.png?name=orig",
+          "thumbnail_url": null,
+          "width": 483,
+          "height": 458,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 8,
+        "reposts": 6,
+        "likes": 98,
+        "bookmarks": 8,
+        "views": 4496
       }
     },
     {
@@ -380,6 +1867,128 @@
         "likes": 219,
         "bookmarks": 13,
         "views": 16617
+      }
+    },
+    {
+      "id": "2133590286588866991",
+      "url": "https://x.com/AndrewCurran_/status/2133590286588866991",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Narrator: it was not BS.",
+      "created_at": "Thu Dec 17 15:48:59 +0000 2026",
+      "created_timestamp": 1797522539,
+      "activity_timestamp": 1797522539,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": {
+        "screen_name": "AndrewCurran_",
+        "status": "2133589784279044272",
+        "url": "https://x.com/AndrewCurran_/status/2133589784279044272"
+      },
+      "media": [
+        {
+          "id": "2133590281899716608",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZwJDqDbsAAj7G7.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1080,
+          "height": 1107,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2133394138439819530",
+        "url": "https://x.com/tdinh_me/status/2133394138439819530",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "I'd call this BS.\n\nLet's me try this myself. Will report back in like an hour.",
+        "created_at": "Thu Dec 17 02:49:33 +0000 2026",
+        "created_timestamp": 1797475773,
+        "activity_timestamp": 1797475773,
+        "fetched_at": "2026-12-18T10:03:31.313Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "tdinh_me",
+          "name": "Tony Dinh",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1995658612677771266/TPla_3lg_200x200.jpg",
+          "url": "https://x.com/tdinh_me",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 195,
+          "reposts": 523,
+          "likes": 9935,
+          "bookmarks": 4170,
+          "views": 1971264
+        }
+      },
+      "metrics": {
+        "replies": 7,
+        "reposts": 6,
+        "likes": 219,
+        "bookmarks": 22,
+        "views": 16495
+      }
+    },
+    {
+      "id": "2133569133715574801",
+      "url": "https://x.com/lithos_graphein/status/2133569133715574801",
+      "tracked_account": "lithos_graphein",
+      "tracked_accounts": [
+        "lithos_graphein"
+      ],
+      "text": "Intel, who started all this, is forgotten.\nSK Hynix just joined the Large Size Mask Consortium, now described as led by TSMC and ASML, to push 12-inch High-NA EUV photomasks.",
+      "created_at": "Thu Dec 17 14:24:55 +0000 2026",
+      "created_timestamp": 1797517495,
+      "activity_timestamp": 1797517495,
+      "fetched_at": "2026-12-18T10:03:31.313Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "lithos_graphein",
+        "name": "🌿 lithos",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2129468229428862976/G6M07w17_200x200.png",
+        "url": "https://x.com/lithos_graphein",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2133569060340183040",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZv1wZlXMAAp8MH.png?name=orig",
+          "thumbnail_url": null,
+          "width": 789,
+          "height": 767,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 14,
+        "reposts": 14,
+        "likes": 172,
+        "bookmarks": 29,
+        "views": 12793
       }
     },
     {
@@ -566,7 +2175,7 @@
       "created_at": "Wed Dec 16 17:00:01 +0000 2026",
       "created_timestamp": 1797440401,
       "activity_timestamp": 1797501878,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -597,10 +2206,10 @@
       "quote": null,
       "metrics": {
         "replies": 1,
-        "reposts": 6,
-        "likes": 25,
-        "bookmarks": 11,
-        "views": 2870
+        "reposts": 7,
+        "likes": 32,
+        "bookmarks": 12,
+        "views": 3352
       }
     },
     {
@@ -3889,7 +5498,7 @@
       "created_at": "Thu Dec 17 02:10:34 +0000 2026",
       "created_timestamp": 1797473434,
       "activity_timestamp": 1797473434,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": null,
       "is_note_tweet": false,
       "author": {
@@ -3913,7 +5522,7 @@
         "created_at": "Tue Dec 15 22:10:24 +0000 2026",
         "created_timestamp": 1797372624,
         "activity_timestamp": 1797372624,
-        "fetched_at": "2026-12-17T10:04:38.067Z",
+        "fetched_at": "2026-12-18T10:03:31.313Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -3938,19 +5547,19 @@
         ],
         "quote": null,
         "metrics": {
-          "replies": 249,
-          "reposts": 232,
-          "likes": 2097,
-          "bookmarks": 2001,
-          "views": 936972
+          "replies": 319,
+          "reposts": 300,
+          "likes": 2602,
+          "bookmarks": 2598,
+          "views": 1261303
         }
       },
       "metrics": {
-        "replies": 4,
-        "reposts": 3,
-        "likes": 58,
-        "bookmarks": 16,
-        "views": 9834
+        "replies": 7,
+        "reposts": 6,
+        "likes": 89,
+        "bookmarks": 18,
+        "views": 15035
       }
     },
     {
@@ -4735,7 +6344,7 @@
       "created_at": "Wed Dec 16 23:23:16 +0000 2026",
       "created_timestamp": 1797463396,
       "activity_timestamp": 1797463396,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -4750,11 +6359,11 @@
       "media": [],
       "quote": null,
       "metrics": {
-        "replies": 3,
-        "reposts": 9,
-        "likes": 74,
-        "bookmarks": 80,
-        "views": 4018
+        "replies": 4,
+        "reposts": 16,
+        "likes": 97,
+        "bookmarks": 98,
+        "views": 5345
       }
     },
     {
@@ -8177,7 +9786,7 @@
       "created_at": "Tue Dec 15 16:00:00 +0000 2026",
       "created_timestamp": 1797350400,
       "activity_timestamp": 1797432773,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -8211,7 +9820,7 @@
         "reposts": 4,
         "likes": 32,
         "bookmarks": 10,
-        "views": 3674
+        "views": 3771
       }
     },
     {
@@ -8290,7 +9899,7 @@
       "created_at": "Wed Dec 16 14:45:49 +0000 2026",
       "created_timestamp": 1797432349,
       "activity_timestamp": 1797432349,
-      "fetched_at": "2026-12-16T15:24:00.877Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -8324,7 +9933,7 @@
         "created_at": "Wed Dec 16 13:23:20 +0000 2026",
         "created_timestamp": 1797427400,
         "activity_timestamp": 1797427400,
-        "fetched_at": "2026-12-16T15:24:00.877Z",
+        "fetched_at": "2026-12-18T10:03:31.313Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -8349,19 +9958,19 @@
         ],
         "quote": null,
         "metrics": {
-          "replies": 99,
-          "reposts": 123,
-          "likes": 1382,
-          "bookmarks": 518,
-          "views": 191284
+          "replies": 553,
+          "reposts": 828,
+          "likes": 17800,
+          "bookmarks": 5634,
+          "views": 6688152
         }
       },
       "metrics": {
-        "replies": 14,
-        "reposts": 7,
-        "likes": 215,
-        "bookmarks": 13,
-        "views": 8084
+        "replies": 33,
+        "reposts": 54,
+        "likes": 5024,
+        "bookmarks": 362,
+        "views": 871532
       }
     },
     {
@@ -9725,7 +11334,7 @@
       "created_at": "Wed Dec 16 12:42:07 +0000 2026",
       "created_timestamp": 1797424927,
       "activity_timestamp": 1797424927,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -9740,11 +11349,11 @@
       "media": [],
       "quote": null,
       "metrics": {
-        "replies": 48,
-        "reposts": 14,
-        "likes": 431,
+        "replies": 49,
+        "reposts": 13,
+        "likes": 446,
         "bookmarks": 7,
-        "views": 22483
+        "views": 24440
       }
     },
     {
@@ -13013,7 +14622,7 @@
       "created_at": "Wed Dec 16 01:59:51 +0000 2026",
       "created_timestamp": 1797386391,
       "activity_timestamp": 1797386391,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -13030,9 +14639,9 @@
       "metrics": {
         "replies": 10,
         "reposts": 23,
-        "likes": 202,
-        "bookmarks": 180,
-        "views": 14800
+        "likes": 209,
+        "bookmarks": 181,
+        "views": 16196
       }
     },
     {
@@ -13164,7 +14773,7 @@
       "created_at": "Wed Dec 16 01:32:03 +0000 2026",
       "created_timestamp": 1797384723,
       "activity_timestamp": 1797384723,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -13191,9 +14800,9 @@
       "metrics": {
         "replies": 54,
         "reposts": 22,
-        "likes": 493,
+        "likes": 501,
         "bookmarks": 51,
-        "views": 28765
+        "views": 29892
       }
     },
     {
@@ -19082,7 +20691,7 @@
       "created_at": "Tue Dec 15 17:58:00 +0000 2026",
       "created_timestamp": 1797357480,
       "activity_timestamp": 1797357480,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -19106,7 +20715,7 @@
         "created_at": "Tue Dec 15 15:26:25 +0000 2026",
         "created_timestamp": 1797348385,
         "activity_timestamp": 1797348385,
-        "fetched_at": "2026-12-17T10:04:38.067Z",
+        "fetched_at": "2026-12-18T10:03:31.313Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -19131,19 +20740,19 @@
         ],
         "quote": null,
         "metrics": {
-          "replies": 267,
-          "reposts": 1035,
-          "likes": 6932,
-          "bookmarks": 1874,
-          "views": 423132
+          "replies": 269,
+          "reposts": 1050,
+          "likes": 7012,
+          "bookmarks": 1907,
+          "views": 437706
         }
       },
       "metrics": {
         "replies": 1,
         "reposts": 11,
-        "likes": 227,
-        "bookmarks": 171,
-        "views": 33670
+        "likes": 230,
+        "bookmarks": 172,
+        "views": 34482
       }
     },
     {
@@ -22338,7 +23947,7 @@
       "created_at": "Tue Dec 15 02:31:03 +0000 2026",
       "created_timestamp": 1797301863,
       "activity_timestamp": 1797301863,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -22362,7 +23971,7 @@
         "created_at": "Mon Dec 14 20:55:01 +0000 2026",
         "created_timestamp": 1797281701,
         "activity_timestamp": 1797281701,
-        "fetched_at": "2026-12-17T10:04:38.067Z",
+        "fetched_at": "2026-12-18T10:03:31.313Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -22387,11 +23996,11 @@
         ],
         "quote": null,
         "metrics": {
-          "replies": 508,
-          "reposts": 2003,
-          "likes": 19958,
-          "bookmarks": 2907,
-          "views": 2966107
+          "replies": 514,
+          "reposts": 2011,
+          "likes": 20046,
+          "bookmarks": 2906,
+          "views": 3015454
         }
       },
       "metrics": {
@@ -22399,7 +24008,7 @@
         "reposts": 6,
         "likes": 452,
         "bookmarks": 38,
-        "views": 23002
+        "views": 23141
       }
     },
     {
@@ -23281,7 +24890,7 @@
       "created_at": "Mon Dec 14 22:45:43 +0000 2026",
       "created_timestamp": 1797288343,
       "activity_timestamp": 1797288343,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -23305,7 +24914,7 @@
         "created_at": "Mon Dec 14 01:33:36 +0000 2026",
         "created_timestamp": 1797212016,
         "activity_timestamp": 1797212016,
-        "fetched_at": "2026-12-17T10:04:38.067Z",
+        "fetched_at": "2026-12-18T10:03:31.313Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -23321,10 +24930,10 @@
         "quote": null,
         "metrics": {
           "replies": 88,
-          "reposts": 84,
-          "likes": 2962,
-          "bookmarks": 1584,
-          "views": 240811
+          "reposts": 85,
+          "likes": 2966,
+          "bookmarks": 1579,
+          "views": 242721
         }
       },
       "metrics": {
@@ -23332,7 +24941,7 @@
         "reposts": 0,
         "likes": 33,
         "bookmarks": 13,
-        "views": 6330
+        "views": 6409
       }
     },
     {
@@ -23379,7 +24988,7 @@
       "created_at": "Mon Dec 14 22:43:19 +0000 2026",
       "created_timestamp": 1797288199,
       "activity_timestamp": 1797288199,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -23403,7 +25012,7 @@
         "created_at": "Mon Dec 14 19:24:14 +0000 2026",
         "created_timestamp": 1797276254,
         "activity_timestamp": 1797276254,
-        "fetched_at": "2026-12-17T10:04:38.067Z",
+        "fetched_at": "2026-12-18T10:03:31.313Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -23428,11 +25037,11 @@
         ],
         "quote": null,
         "metrics": {
-          "replies": 5589,
-          "reposts": 12419,
-          "likes": 124520,
-          "bookmarks": 47573,
-          "views": 38300233
+          "replies": 5689,
+          "reposts": 12500,
+          "likes": 125245,
+          "bookmarks": 47618,
+          "views": 38840256
         }
       },
       "metrics": {
@@ -23440,7 +25049,7 @@
         "reposts": 0,
         "likes": 128,
         "bookmarks": 23,
-        "views": 13057
+        "views": 13156
       }
     },
     {
@@ -24035,7 +25644,7 @@
       "created_at": "Sun Dec 13 22:28:56 +0000 2026",
       "created_timestamp": 1797200936,
       "activity_timestamp": 1797277099,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -24064,7 +25673,7 @@
         "created_at": "Sun Dec 13 19:09:57 +0000 2026",
         "created_timestamp": 1797188997,
         "activity_timestamp": 1797188997,
-        "fetched_at": "2026-12-17T10:04:38.067Z",
+        "fetched_at": "2026-12-18T10:03:31.313Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -24083,15 +25692,15 @@
           "reposts": 43,
           "likes": 140,
           "bookmarks": 39,
-          "views": 43000
+          "views": 43306
         }
       },
       "metrics": {
         "replies": 8,
-        "reposts": 41,
+        "reposts": 42,
         "likes": 174,
         "bookmarks": 58,
-        "views": 22526
+        "views": 22605
       }
     },
     {
@@ -24341,7 +25950,7 @@
       "created_at": "Sun Dec 13 22:42:14 +0000 2026",
       "created_timestamp": 1797201734,
       "activity_timestamp": 1797277099,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -24375,7 +25984,7 @@
         "reposts": 3,
         "likes": 136,
         "bookmarks": 18,
-        "views": 27149
+        "views": 27199
       }
     },
     {
@@ -24389,7 +25998,7 @@
       "created_at": "Sun Dec 13 22:17:13 +0000 2026",
       "created_timestamp": 1797200233,
       "activity_timestamp": 1797277099,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -24418,7 +26027,7 @@
         "created_at": "Sat Dec 12 22:39:34 +0000 2026",
         "created_timestamp": 1797115174,
         "activity_timestamp": 1797115174,
-        "fetched_at": "2026-12-17T10:04:38.067Z",
+        "fetched_at": "2026-12-18T10:03:31.313Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -24433,19 +26042,19 @@
         "media": [],
         "quote": null,
         "metrics": {
-          "replies": 137,
-          "reposts": 717,
-          "likes": 15746,
+          "replies": 136,
+          "reposts": 718,
+          "likes": 15740,
           "bookmarks": 532,
-          "views": 369508
+          "views": 369747
         }
       },
       "metrics": {
         "replies": 25,
         "reposts": 32,
-        "likes": 402,
+        "likes": 401,
         "bookmarks": 43,
-        "views": 56750
+        "views": 56909
       }
     },
     {
@@ -27452,7 +29061,7 @@
       "created_at": "Mon Dec 14 16:30:00 +0000 2026",
       "created_timestamp": 1797265800,
       "activity_timestamp": 1797265800,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -27486,7 +29095,7 @@
         "reposts": 8,
         "likes": 41,
         "bookmarks": 21,
-        "views": 3927
+        "views": 3962
       }
     },
     {
@@ -28018,7 +29627,7 @@
       "created_at": "Mon Dec 14 14:25:54 +0000 2026",
       "created_timestamp": 1797258354,
       "activity_timestamp": 1797258354,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "zh",
       "is_note_tweet": true,
       "author": {
@@ -28047,7 +29656,7 @@
         "created_at": "Sun Dec 13 03:23:05 +0000 2026",
         "created_timestamp": 1797132185,
         "activity_timestamp": 1797132185,
-        "fetched_at": "2026-12-17T10:04:38.067Z",
+        "fetched_at": "2026-12-18T10:03:31.313Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -28066,7 +29675,7 @@
           "reposts": 2,
           "likes": 197,
           "bookmarks": 68,
-          "views": 27720
+          "views": 27773
         }
       },
       "metrics": {
@@ -28074,7 +29683,7 @@
         "reposts": 4,
         "likes": 25,
         "bookmarks": 46,
-        "views": 5421
+        "views": 5450
       }
     },
     {
@@ -30383,7 +31992,7 @@
       "created_at": "Mon Dec 14 10:30:31 +0000 2026",
       "created_timestamp": 1797244231,
       "activity_timestamp": 1797244231,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -30412,7 +32021,7 @@
         "reposts": 12,
         "likes": 179,
         "bookmarks": 44,
-        "views": 10421
+        "views": 10543
       }
     },
     {
@@ -32544,7 +34153,7 @@
       "created_at": "Sun Dec 13 22:33:17 +0000 2026",
       "created_timestamp": 1797201197,
       "activity_timestamp": 1797201197,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -32568,7 +34177,7 @@
         "created_at": "Sun Dec 13 22:17:13 +0000 2026",
         "created_timestamp": 1797200233,
         "activity_timestamp": 1797200233,
-        "fetched_at": "2026-12-17T10:04:38.067Z",
+        "fetched_at": "2026-12-18T10:03:31.313Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -32585,17 +34194,17 @@
         "metrics": {
           "replies": 25,
           "reposts": 32,
-          "likes": 402,
+          "likes": 401,
           "bookmarks": 43,
-          "views": 56750
+          "views": 56909
         }
       },
       "metrics": {
         "replies": 35,
         "reposts": 137,
-        "likes": 1780,
+        "likes": 1779,
         "bookmarks": 182,
-        "views": 42357
+        "views": 42500
       }
     },
     {
@@ -32751,7 +34360,7 @@
       "created_at": "Sun Dec 13 21:04:07 +0000 2026",
       "created_timestamp": 1797195847,
       "activity_timestamp": 1797195847,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -32770,7 +34379,7 @@
         "reposts": 5,
         "likes": 175,
         "bookmarks": 2,
-        "views": 12003
+        "views": 12072
       }
     },
     {
@@ -32849,7 +34458,7 @@
       "created_at": "Sun Dec 13 20:44:49 +0000 2026",
       "created_timestamp": 1797194689,
       "activity_timestamp": 1797194689,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -32873,7 +34482,7 @@
         "created_at": "Sun Dec 13 19:22:05 +0000 2026",
         "created_timestamp": 1797189725,
         "activity_timestamp": 1797189725,
-        "fetched_at": "2026-12-17T10:04:38.067Z",
+        "fetched_at": "2026-12-18T10:03:31.313Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -32902,7 +34511,7 @@
           "reposts": 6,
           "likes": 45,
           "bookmarks": 115,
-          "views": 15736
+          "views": 15834
         }
       },
       "metrics": {
@@ -32910,7 +34519,7 @@
         "reposts": 6,
         "likes": 86,
         "bookmarks": 97,
-        "views": 12072
+        "views": 12149
       }
     },
     {
@@ -34088,7 +35697,7 @@
       "created_at": "Sun Dec 13 04:26:42 +0000 2026",
       "created_timestamp": 1797136002,
       "activity_timestamp": 1797184791,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -34112,7 +35721,7 @@
         "reposts": 25,
         "likes": 359,
         "bookmarks": 116,
-        "views": 27008
+        "views": 27068
       }
     },
     {
@@ -34126,7 +35735,7 @@
       "created_at": "Sat Dec 12 19:58:06 +0000 2026",
       "created_timestamp": 1797105486,
       "activity_timestamp": 1797184791,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -34142,7 +35751,11 @@
         "avatar_url": "https://pbs.twimg.com/profile_images/1553485821767991296/87k3l720_200x200.jpg",
         "url": "https://x.com/badlogicgames"
       },
-      "replying_to": null,
+      "replying_to": {
+        "screen_name": "badlogicgames",
+        "status": "2131839867407483295",
+        "url": "https://x.com/badlogicgames/status/2131839867407483295"
+      },
       "media": [],
       "quote": null,
       "metrics": {
@@ -34150,7 +35763,7 @@
         "reposts": 3,
         "likes": 15,
         "bookmarks": 1,
-        "views": 3386
+        "views": 3387
       }
     },
     {
@@ -38024,7 +39637,7 @@
       "created_at": "Sun Dec 13 02:22:48 +0000 2026",
       "created_timestamp": 1797128568,
       "activity_timestamp": 1797128568,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -38047,7 +39660,7 @@
         "reposts": 1,
         "likes": 31,
         "bookmarks": 0,
-        "views": 5134
+        "views": 5171
       }
     },
     {
@@ -38061,7 +39674,7 @@
       "created_at": "Sun Dec 13 02:17:41 +0000 2026",
       "created_timestamp": 1797128261,
       "activity_timestamp": 1797128261,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -38078,9 +39691,9 @@
       "metrics": {
         "replies": 17,
         "reposts": 7,
-        "likes": 162,
-        "bookmarks": 27,
-        "views": 18291
+        "likes": 163,
+        "bookmarks": 26,
+        "views": 18347
       }
     },
     {
@@ -38094,7 +39707,7 @@
       "created_at": "Sun Dec 13 02:03:14 +0000 2026",
       "created_timestamp": 1797127394,
       "activity_timestamp": 1797127394,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -38113,7 +39726,7 @@
         "reposts": 2,
         "likes": 472,
         "bookmarks": 54,
-        "views": 45633
+        "views": 45711
       }
     },
     {
@@ -39399,7 +41012,7 @@
       "created_at": "Sat Dec 12 19:53:26 +0000 2026",
       "created_timestamp": 1797105206,
       "activity_timestamp": 1797105206,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -39423,7 +41036,7 @@
         "created_at": "Sat Dec 12 19:46:15 +0000 2026",
         "created_timestamp": 1797104775,
         "activity_timestamp": 1797104775,
-        "fetched_at": "2026-12-17T10:04:38.067Z",
+        "fetched_at": "2026-12-18T10:03:31.313Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -39434,7 +41047,11 @@
           "verified": true
         },
         "reposted_by": null,
-        "replying_to": null,
+        "replying_to": {
+          "screen_name": "badlogicgames",
+          "status": "2131829794702516336",
+          "url": "https://x.com/badlogicgames/status/2131829794702516336"
+        },
         "media": [],
         "quote": null,
         "metrics": {
@@ -39442,7 +41059,7 @@
           "reposts": 3,
           "likes": 134,
           "bookmarks": 88,
-          "views": 22588
+          "views": 22656
         }
       },
       "metrics": {
@@ -39450,7 +41067,7 @@
         "reposts": 14,
         "likes": 364,
         "bookmarks": 163,
-        "views": 20120
+        "views": 20171
       }
     },
     {
@@ -39464,7 +41081,7 @@
       "created_at": "Thu Dec 10 15:51:47 +0000 2026",
       "created_timestamp": 1796917907,
       "activity_timestamp": 1797104389,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -39495,10 +41112,10 @@
       "quote": null,
       "metrics": {
         "replies": 174,
-        "reposts": 554,
-        "likes": 2559,
-        "bookmarks": 1439,
-        "views": 480087
+        "reposts": 555,
+        "likes": 2564,
+        "bookmarks": 1440,
+        "views": 480921
       }
     },
     {
@@ -43006,7 +44623,7 @@
       "created_at": "Sat Dec 12 14:44:01 +0000 2026",
       "created_timestamp": 1797086641,
       "activity_timestamp": 1797086641,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -43042,9 +44659,9 @@
       "metrics": {
         "replies": 10,
         "reposts": 15,
-        "likes": 165,
+        "likes": 166,
         "bookmarks": 45,
-        "views": 11990
+        "views": 12090
       }
     },
     {
@@ -45767,7 +47384,7 @@
       "created_at": "Sat Dec 12 00:28:03 +0000 2026",
       "created_timestamp": 1797035283,
       "activity_timestamp": 1797035283,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -45784,9 +47401,9 @@
       "metrics": {
         "replies": 7,
         "reposts": 6,
-        "likes": 81,
+        "likes": 82,
         "bookmarks": 9,
-        "views": 7900
+        "views": 7948
       }
     },
     {
@@ -51314,7 +52931,7 @@
       "created_at": "Fri Dec 11 15:31:52 +0000 2026",
       "created_timestamp": 1797003112,
       "activity_timestamp": 1797003112,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -51336,9 +52953,9 @@
       "metrics": {
         "replies": 176,
         "reposts": 682,
-        "likes": 4259,
-        "bookmarks": 355,
-        "views": 181192
+        "likes": 4265,
+        "bookmarks": 359,
+        "views": 183418
       }
     },
     {
@@ -51352,7 +52969,7 @@
       "created_at": "Fri Dec 11 15:28:01 +0000 2026",
       "created_timestamp": 1797002881,
       "activity_timestamp": 1797002881,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -51379,9 +52996,9 @@
       "metrics": {
         "replies": 9,
         "reposts": 0,
-        "likes": 76,
+        "likes": 77,
         "bookmarks": 3,
-        "views": 3795
+        "views": 3836
       }
     },
     {
@@ -53636,7 +55253,7 @@
       "created_at": "Fri Dec 11 06:15:50 +0000 2026",
       "created_timestamp": 1796969750,
       "activity_timestamp": 1796969750,
-      "fetched_at": "2026-12-17T10:04:38.067Z",
+      "fetched_at": "2026-12-18T10:03:31.313Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -53665,7 +55282,7 @@
         "reposts": 5,
         "likes": 42,
         "bookmarks": 1,
-        "views": 3856
+        "views": 3893
       }
     },
     {
