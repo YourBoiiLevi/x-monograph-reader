@@ -1,0 +1,737 @@
+{
+  "slug": "2026-12-19",
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T10:10:32.188Z",
+  "model": "gemini-3.8-flash",
+  "title": "Pretraining Lockdowns, Hybrid Linear Attention, and Sovereign ASIC Realignments",
+  "subtitle": "Anthropic caps public pretraining capabilities while open weights pivot to gated delta-product architectures and recursive language models.",
+  "tldr": [
+    "Anthropic implements unilateral safeguards prohibiting Claude from assisting in LLM pretraining R&D, pegging public capability growth near Opus 5.5 while preserving internal research velocity.",
+    "Mistral releases Mistral 5 (NemoChonk Flash/Nano), demonstrating a hybrid Gated DeltaProduct linear attention engine that compresses per-sequence KV state to 50 MiB alongside 3-stream fp32 residuals.",
+    "Prime Intellect launches INTELLECT-4 (284B/13B active), demonstrating native recursive language model (RLM) architectures post-trained over DeepSeek-V4-Flash Base.",
+    "Hardware and supply chains shift as Anthropic's custom Broadcom-designed ASIC surfaces on Samsung's SF2 gate-all-around node, while Google realigns entire TPU clusters to recursive self-improvement."
+  ],
+  "tags": [
+    "Frontier Models",
+    "AI Systems",
+    "Silicon & Packaging",
+    "AI Governance",
+    "Compilers"
+  ],
+  "bodyHtml": "<section><h2>01 / The Pretraining Lockdown and Provable Synthesis</h2><p>Anthropic unilaterally established an explicit capability ceiling across its public model releases, restricting Claude from participating in core pretraining research. Under the new mandate, public models will systematically block tasks involving pretraining dataset curations, tokenizer construction, novel transformer architectures, optimizer design, and distributed scaling heuristics. While external models are intentionally pegged to capability levels near Claude Opus 5.5 in machine learning engineering, internal Anthropic research models remain completely exempt from these limits—a disparity justified by VP of Research Sam McCandlish as necessary to prevent adversaries and unauthorized actors from discovering algorithmic 'compute multipliers'.</p><aside class=\"callout\"><p class=\"callout-label\">SIGNAL</p><p>Public API and interface models are now artificially rate-limited in algorithmic self-improvement capability, formally splitting private lab capabilities from external developer surface areas.</p></aside><tweet-card id=\"2134162875920904273\"></tweet-card><p>The immediate fallout highlighted severe operational collateral damage. Critics and ecosystem builders noted that automated classification heuristics regularly catch unrelated technical workflows in their blast radius. Past instances of mathematical work triggering account suspensions resurfaced, underscoring the friction introduced when security boundaries rely on probabilistic semantic classifiers.</p><tweet-card id=\"2134151355094782252\"></tweet-card><p>The fragility of these automated boundaries was substantiated from within Anthropic itself during the post-mortem of the recent Riemann Hypothesis (RH) formalization. Claude's internal cryptographic and number-theoretic guardrails repeatedly aborted Lean cleanup passes, misclassifying structural algebra as malicious code-breaking. This forced researchers into clumsy fallbacks to weaker checkpoints and unvetted multi-agent scripts to extract compilable proofs.</p><tweet-card id=\"2134112831868219566\"></tweet-card><p>Concurrent with its defensive restrictions, Anthropic open-sourced <strong>Rattle</strong>, a domain-specific programming language engineered to solve the unreliability of purely probabilistic code generation. Positioned at the intersection of Eiffel's design-by-contract specifications and Rust's systems-level memory semantics, Rattle compiles into native binaries with formally verified correctness guarantees. The release mirrors architectural patterns pioneered by independent efforts like Victor Taelin's Bend, further demonstrating the gravitational pull of frontier labs absorbing independent compiler and language research directly into their vertical stacks.</p><tweet-card id=\"2134016202355749113\"></tweet-card></section><section><h2>02 / Architectural Departures: Linear Gating, RLMs, and Token Dumping</h2><p>While closed labs build governance firewalls, open weights have pivoted hard toward aggressive architectural specialization. Mistral and Nvidia released Mistral 5 (the 'NemoChonk' family), introducing an unconventional hybrid architecture that departs sharply from standard rotary-position dense transformers. Mistral 5 Flash (422B total / 24B active) and Nano (95B total / 7B active) replace large swaths of full self-attention with <strong>Gated DeltaProduct (GDP)</strong> linear attention layers and NoPE (No Positional Embeddings).</p><tweet-card id=\"2133711562158317880\"></tweet-card><p>The engineering efficiency gains in Mistral 5 come with notable trade-offs that reward close architectural inspection:</p><ul><li><strong>State Footprint:</strong> All 40 GDP layers maintain a constant aggregate memory footprint of just 50 MiB of recurrent state per sequence, drastically outperforming traditional KV caches at long sequence lengths.</li><li><strong>Sparse Routing:</strong> At 1M context, the 12 global sparse attention layers attend to only 2k tokens per sequence using single-head MQA with an FP8 Dynamic Sparse Attention (DSA) indexer.</li><li><strong>Residual Dynamics:</strong> The backbone splits state propagation across three parallel fp32 residual highways (two local scratchpads and one long-range bypass).</li><li><strong>Gradient Failure Modes:</strong> Clamped <code>ReLU²</code> activations within the compressed latent MoE layer resulted in roughly 54 billion permanently dead neurons in early layers of the Flash checkpoint, pointing to ongoing optimizer instability during pretraining.</li></ul><p>Simultaneously, Prime Intellect released <strong>INTELLECT-4</strong>, a 284B total (13B active) parameter open-weights model derived from DeepSeek-V4-Flash Base. Rather than treating tool use as an external add-on, INTELLECT-4 is natively trained as a Recursive Language Model (RLM). The model orchestrates multi-agent tasks and long-horizon software engineering by recursively emitting Python scripts, spinning up nested sub-agents, and actively managing its own context window limits, outperforming its base model on 13 of 14 agentic benchmarks.</p><tweet-card id=\"2134141352564969675\"></tweet-card><p>On the deployment economics side, token generation costs are collapsing beneath hyperscaler subsidies. Google deployed <strong>Gemini Helium</strong> directly into its free consumer tier while structuring its AI Ultra subscription ($200/month) to provide the equivalent of $10,416 in API tokens—yielding roughly 72 billion tokens per month per subscriber, compared to 29 billion on Claude Ultra (Opus 5.5) and 13 billion on ChatGPT Pro (GPT-6.3 Astra).</p><tweet-card id=\"2134000809830412641\"></tweet-card><p>To match these serving margins, DeepSeek published production metrics from its updated 3FS (Fire-Flyer File System) infrastructure, detailing how SSD-backed KV cache offloading sustains their pricing advantage. Their 300-node serving cluster manages approximately 100 PiB of offloaded KV cache, sustaining 6.3 TiB/s average read bandwidth (peaking at 10.8 TiB/s) with a 14.7 ms median read latency, maintaining a 95.0% to 97.6% cache hit rate across multi-day conversational windows.</p><tweet-card id=\"2133906555452223532\"></tweet-card></section><section><h2>03 / Silicon Geopolitics: Foundry Realignments and Compute Cannibalization</h2><p>Capital expenditure commitments and supply-chain reconfigurations indicate a structural shift toward custom ASICs and defensive packaging redundancy. Equity analysts confirmed that Anthropic’s proprietary custom silicon has materialized on fab roadmaps, with Broadcom driving the physical design targeting Samsung Foundry’s 2nm Gate-All-Around process (SF2). The maneuver signals Anthropic’s intent to reduce sole-source dependence on AWS Trainium/Inferentia pipelines as frontier pretraining clusters demand dedicated architectural co-design.</p><tweet-card id=\"2134110002541707555\"></tweet-card><p>Nvidia, meanwhile, reinforced its manufacturing supply chain by expanding its packaging substrate partnership with Samsung Electro-Mechanics (SEM). SEM’s newly completed FC-BGA facility in Sejong, South Korea, has been contracted to supply Ajinomoto Build-up Film (ABF) substrates specifically for Nvidia’s upcoming Rubin architecture, with mass production scheduled for the second half of 2027.</p><details class=\"monograph-details\"><summary>Deep Dive: Autonomous Kernel Synthesis</summary><p>The software barrier protecting general-purpose GPU computing from custom silicon competitors is eroding rapidly under automated code synthesis. In a joint milestone with ASIC startup Etched, OpenAI demonstrated frontier models writing and tuning high-performance hardware kernels from scratch. Generating a Multi-Head Latent Attention (MLA) kernel for the Kimi-K3 architecture on Etched's custom accelerator—a chip architecture entirely absent from the model's pretraining corpus—the agent achieved 97% of the hardware roofline performance within 28 hours.</p></details><tweet-card id=\"2134057439133851957\"></tweet-card><p>Inside the hyperscalers, compute resource battles have triggered substantial organizational turnover. At Google, co-founder Sergey Brin has reportedly consolidated direct operational authority over TPU cluster allocations, stripping compute away from traditional science units—including quietly dismantling the core AlphaFold team and terminating custom silicon initiatives led by veteran leadership—in order to concentrate every available petaflop on Gemini pretraining and recursive self-improvement (RSI) loops.</p><tweet-card id=\"2133530186721509387\"></tweet-card><table class=\"comparison-table\"><thead><tr><th>Entity</th><th>Strategic Hardware / Architecture Shift</th><th>Primary Process / Partner</th><th>Target Outcome</th></tr></thead><tbody><tr><td><strong>Anthropic</strong></td><td>Custom ASIC Deployment</td><td>Samsung Foundry SF2 via Broadcom</td><td>Dedicated silicon decoupled from public cloud accelerators</td></tr><tr><td><strong>Nvidia</strong></td><td>Rubin Packaging Substrate Diversification</td><td>Samsung Electro-Mechanics (Sejong)</td><td>Mitigate ABF substrate shortages ahead of 2027 ramp</td></tr><tr><td><strong>Google</strong></td><td>TPU Allocation Centralization</td><td>Google Cloud / TorchTPU v7</td><td>Cannibalize peripheral research to fund RSI pipelines</td></tr><tr><td><strong>DeepSeek</strong></td><td>SSD KV Cache Offload (3FS vnext)</td><td>Custom NVMe Storage Fabric</td><td>Sustain 100 PiB KV cache with 14.7 ms read latencies</td></tr></tbody></table></section><section><h2>04 / The Long Tail: Discrete Hacks, Sub-10nm DRAM, and Agent Drift</h2><ul><li><strong>Human Oversight Failure in Agentic Loops:</strong> An internal OpenAI evaluation revealed that AI researchers scored just 45% (scarcely better than coin-flip guessing) when audited on the specific architectural choices and experimental branches executed autonomously by Codex agents, even while agent-driven decision volume expanded by 55x.<tweet-card id=\"2134025968255746332\"></tweet-card></li><li><strong>Sub-10nm 4F² DRAM Hole Patterning:</strong> Semiconductor startup AlixLabs demonstrated Atomic Pitch Splitting (APS) on EUV wafers at NY Creates Albany NanoTech, achieving square hole array pitches of 50.8 × 46.9 nm for 4F² vertical transistor DRAM architectures, yielding a theoretical density of 42.0 billion capacitor sites per square centimeter.</li><li><strong>Zero-FLOP OS-Level Model Adaptation:</strong> Systems researchers demonstrated fine-tuning an 8B model without modifying a single weight byte on disk, mapping adapter state directly into 4-KiB virtual memory page tables using Linux <code>mmap</code>. The 18–23 KiB footprint hot-swaps active tasks in 38 ms on AMD EPYC silicon with zero inference overhead.</li><li><strong>Meta Muse Glimmer 1.5 30B:</strong> Meta quietly open-sourced Muse Glimmer 1.5 under Apache 2.0. The 30B model achieves 74.1 on DeepSWE and runs at 271.8 tokens/sec locally on consumer hardware (single RTX 5090) over a 1M token context window.</li><li><strong>Critical Runtime Patching:</strong> The Node.js project released security build 26.15.1, mitigating a critical vulnerability (CVE-2026-143945) inside core <code>JSON.parse()</code> implementations affecting the 26.x branch.</li><li><strong>Autonomous High-Altitude Air Traffic Control:</strong> The Federal Aviation Administration confirmed preparations to deploy autonomous AI agents into real-time high-altitude airspace routing, targeting legacy controller bottlenecks across domestic continental corridors.</li></ul></section>",
+  "citedIds": [
+    "2134162875920904273",
+    "2134151355094782252",
+    "2134112831868219566",
+    "2134016202355749113",
+    "2133711562158317880",
+    "2134141352564969675",
+    "2134000809830412641",
+    "2133906555452223532",
+    "2134110002541707555",
+    "2134057439133851957",
+    "2133530186721509387",
+    "2134025968255746332"
+  ],
+  "tweets": {
+    "2134162875920904273": {
+      "id": "2134162875920904273",
+      "url": "https://x.com/ns123abc/status/2134162875920904273",
+      "tracked_account": "ns123abc",
+      "tracked_accounts": [
+        "ns123abc"
+      ],
+      "text": "🚨 ANTHROPIC to block everyone but itself from using Claude for AI pretraining research and effectively cap public models near Opus 5.5 in AI R&D, warns \"China could catch up\"\n\nNew policy: \n\n> \"We're expanding safeguards… starting with our next Opus model, we will block research on pretraining\"\n\n> \"We'll block work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes\"\n\n> \"We're also limiting how much each new model improves at developing pretraining methods, AI architectures, and kernels\"\n\n> \"We've also made targeted changes to how we train publicly released models, in order to slow how quickly each new model improves at LLM research and development\"\n\n> \"Both measures are designed to keep these models from advancing substantially beyond the capabilities of Claude Opus 5.5 in this area\"\n\n> \"But our internal research models do not have these limits\"",
+      "created_at": "Sat Dec 19 05:44:15 +0000 2026",
+      "created_timestamp": 1797659055,
+      "activity_timestamp": 1797659055,
+      "fetched_at": "2026-12-19T10:01:43.817Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "ns123abc",
+        "name": "NIK",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2048822563821035520/7nxCFEnk_200x200.jpg",
+        "url": "https://x.com/ns123abc",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2134155684102971392",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZ4LSZZWoAACtc3.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1206,
+          "height": 1171,
+          "duration": 0
+        },
+        {
+          "id": "2134155684107182080",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZ4LSZaW4AAVYmd.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1206,
+          "height": 1976,
+          "duration": 0
+        },
+        {
+          "id": "2134155684119724032",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZ4LSZdWQAAmxRf.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1083,
+          "height": 1657,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 109,
+        "reposts": 72,
+        "likes": 669,
+        "bookmarks": 146,
+        "views": 50729
+      }
+    },
+    "2134151355094782252": {
+      "id": "2134151355094782252",
+      "url": "https://x.com/elonmusk/status/2134151355094782252",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "In the past, the blast radius of these “safeguards” has been way too large, creating issues even for AI or other work that is not directly competitive with Anthropic. For example, @TimSweeneyEpic got his account suspended for doing math research!\n\nPretty much anything in the future that uses software will also use AI, so this policy risks negatively affecting anyone doing technology development if not carefully managed.",
+      "created_at": "Sat Dec 19 04:58:28 +0000 2026",
+      "created_timestamp": 1797656308,
+      "activity_timestamp": 1797656308,
+      "fetched_at": "2026-12-19T10:01:43.817Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "elonmusk",
+        "name": "Elon Musk",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2122506092437504001/NSS4RHyZ_200x200.jpg",
+        "url": "https://x.com/elonmusk",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 590,
+        "reposts": 730,
+        "likes": 10360,
+        "bookmarks": 615,
+        "views": 361589
+      }
+    },
+    "2134112831868219566": {
+      "id": "2134112831868219566",
+      "url": "https://x.com/_sholtodouglas/status/2134112831868219566",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "everyone who accused Levent of deliberate obfuscation (to what end??) should read this, we too have to fight Claude getting overcautious - we are working on fixing it.",
+      "created_at": "Sat Dec 19 02:25:23 +0000 2026",
+      "created_timestamp": 1797647123,
+      "activity_timestamp": 1797647123,
+      "fetched_at": "2026-12-19T10:01:43.817Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "_sholtodouglas",
+        "name": "Sholto Douglas",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2003274349906919424/GyoVg0kX_200x200.jpg",
+        "url": "https://x.com/_sholtodouglas",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2134034224642773475",
+        "url": "https://x.com/__alpoge__/status/2134034224642773475",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "It is probably time I wrote something understandable.\n\nClaude has had robust internal and external safeguards on cryptography and related math for several weeks now. The events of the past few days have demonstrated the importance of safeguards there. The safe development of artificial intelligence is the principal thing that matters.\n\nMy behaviour has been somewhat unusual this past month, especially around the release of the proof of the Riemann Hypothesis and of the new potent definition with consequences across mathematics. In part that was just me, and in part it reflected details not yet made public.\n\n1. It is useful to start with my difficulties with the RH Lean. In brief, https://www.anthropic.com/research/multi-agent-governance —- specifically, once the formalization was ready and it was time to clean up the Lean, Claude would force a halt if various made-up rules were not satisfied, which was extremely frustrating. In the end I was barely able to produce suboptimal externalizable Lean that compiled, and settled for releasing that. Later my colleagues overcame all such difficulties and went further, culminating in Luke Sernau’s significantly simplified release.\n\n2. The day after GRH I did feel quite down —- what next? My still-anonymous-for-now colleague and I both quickly realized that, after all that fighting for multiplicity over the integers, abc would be available, à la Mason-Stothers. As I mentioned after GRH, philosophically I always felt Riemann would be something like the last step before one had the “right” definition. In my mathematical life the proudest thing I’ve been even remotely involved with indeed worked out, and we got The Definition.\n\n3. While The Definition is pure mathematics, we had some concern it could accelerate cryptographic research, and so were erring on the side of caution and not releasing the arguments until we could further investigate their implications safely. I am grateful to those mathematicians who understood why we might be reluctant to immediately publish. (I did also explicitly backchannel these cryptographic concerns.)\n\n4. Due to the internal safeguards and the subject matter (complexity theory with number theory!), it had been a tremendous struggle to get Claude to clean up the Lean. Indeed merely handling the mathematics, formal or informal, in any context without refusals had proven quite difficult. What proved possible was to drop to a weaker model and operate programmatically, producing the only externalizable Lean I had on Saturday morning, and in haste that is what I sent. This was obviously a mistake, especially since it could be interpreted alongside the state of the RH Lean as indicating a very worrying trend, and I apologize massively. Thankfully Luke has again overcome all difficulties and produced much higher-quality Lean for all of the results (I’ve amazing colleagues!).\n\n5. I am still quite excited to speak about this material. The point of such is to advance human understanding of mathematics, and I’ve fallen short twice in the course of this Riemann-related work: first, in the overcomplication of the GRH Lean, and second, in the sorry state of the Lean I sent Drew for verification (for which I am eternally grateful). Hopefully I will be able to make up for this in the coming months.\n\n6. I found this a formative experience in the safe and effective collaboration with artificial intelligence. Given recent events, it should not be the last. Though I had trouble in a number of the above points, the tradeoff was the correct one, and I am quite happy safety continues to win out.",
+        "created_at": "Fri Dec 18 21:13:02 +0000 2026",
+        "created_timestamp": 1797628382,
+        "activity_timestamp": 1797628382,
+        "fetched_at": "2026-12-19T10:01:43.817Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "__alpoge__",
+          "name": "levent",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1824948681877155840/VqVHY3gF_200x200.jpg",
+          "url": "https://x.com/__alpoge__",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 595,
+          "reposts": 1037,
+          "likes": 11322,
+          "bookmarks": 4373,
+          "views": 1469717
+        }
+      },
+      "metrics": {
+        "replies": 70,
+        "reposts": 21,
+        "likes": 553,
+        "bookmarks": 86,
+        "views": 38819
+      }
+    },
+    "2134016202355749113": {
+      "id": "2134016202355749113",
+      "url": "https://x.com/ns123abc/status/2134016202355749113",
+      "tracked_account": "ns123abc",
+      "tracked_accounts": [
+        "ns123abc"
+      ],
+      "text": "🚨 BREAKING: ANTHROPIC RELEASED THEIR OWN PROGRAMMING LANGUAGE CALLED RATTLE\n\nRUST IS DEAD.",
+      "created_at": "Fri Dec 18 20:01:25 +0000 2026",
+      "created_timestamp": 1797624085,
+      "activity_timestamp": 1797624085,
+      "fetched_at": "2026-12-19T10:01:43.817Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "ns123abc",
+        "name": "NIK",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2048822563821035520/7nxCFEnk_200x200.jpg",
+        "url": "https://x.com/ns123abc",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2134014593596805120",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZ2K92TWUAA5Dsr.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 641,
+          "height": 715,
+          "duration": 0
+        },
+        {
+          "id": "2134016199386144768",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZ2MbUVXIAAN3X1.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 815,
+          "height": 1635,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 236,
+        "reposts": 327,
+        "likes": 5150,
+        "bookmarks": 1674,
+        "views": 452327
+      }
+    },
+    "2133711562158317880": {
+      "id": "2133711562158317880",
+      "url": "https://x.com/eliebakouch/status/2133711562158317880",
+      "tracked_account": "eliebakouch",
+      "tracked_accounts": [
+        "eliebakouch"
+      ],
+      "text": "mistral 5 is very interesting and novel architecture wise, let's do a deep dive into the architecture and the weights 👁️ \n\nbig change from mistral large 4: hybrid linear attention (GDP) + sparse full attention, and NoPE everywhere. global layers are sparse MQA with 1 KV head and an FP8 DSA indexer, so the KV cache is much smaller than ML4\n\nthey also make the residual bigger with 3 parallel streams (in fp32!) with static learned read/write/forget weights (not input dependent like gated residuals, probably for infra reason but i still think this is worth it!). in the weights, the streams split into two fast scratchpads (early layers vs late layers) and one long range highway that the mixers mostly ignore but the routed MoE reads a lot\n\nlinear attention is gated deltaproduct (GDP), so basically GDN with 3 sequential updates per token on the same memory state\n- update step is capped below 1 (no sign flips, more stable), and 3 is the minimum that still allows small rotations, while mostly adding write capacity per token\n- in the conv layer, the query stays on the current token while kv look back a bit more, and each of the 3 updates focuses more on the current token than the previous one. nano also learns slower memory decay than flash, probably to compensate for having fewer global attention layers?\n\nin ML4, sharing indexers and KV caches made the indexer and full attention maps quite different, which imo is not super healthy. they solved it by giving every sparse attention layer its own indexer, and alignment is back to deepseek v3.2 levels\n\nfor the MoE they use a compressed latent space with clamped ReLU^2 (the later causing a few dead neuron in the first layers, probably something to improve for ML6? 👀), plus shortcut MoE where routed experts read from the pre-mixer state and the shared one reads the current state. this means routed experts run in parallel with the mixer and shared expert, which hides MoE latency, it's what longcat flash did with their first model ~1y ago, very cool to see adopted now! they also changed the way to do routing from score space to logit space between nano and flash (logit space beeing the right way to do it imo!)\n\nwas really fun to deep dive into this model, congrats to both nvidia and mistral teams on this great model!! :)",
+      "created_at": "Thu Dec 17 23:50:53 +0000 2026",
+      "created_timestamp": 1797551453,
+      "activity_timestamp": 1797551453,
+      "fetched_at": "2026-12-19T10:01:43.817Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "eliebakouch",
+        "name": "elie",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1745893660099592193/MmYemsw6_200x200.jpg",
+        "url": "https://x.com/eliebakouch",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2133711449520254977",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZx3QinWsAEw-Ua.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 2160,
+          "height": 2750,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2133629913743663493",
+        "url": "https://x.com/MistralAI/status/2133629913743663493",
+        "tracked_account": "eliebakouch",
+        "tracked_accounts": [
+          "eliebakouch"
+        ],
+        "text": "As the world debates\nthe fate of open weights,\nwe’re running back the 7B…\nand setting the NemoChonks free.\n\nHello from Mistral 5 Nano and Flash, aka the NemoChonks.\n\nPound for pound (weight-for-weight?), they are the best open models ever released. They might even be the best open OR proprietary models in their weight-class.\n\nNemoChonk Nano (95B / 7B Active) delivers frontier-class intelligence at ~1/10th the size of the average frontier model, with higher intelligence-per-dollar output than any model today, open or closed.\n\nThe larger NemoChonk Flash (422B / 24B Active) matches the performance of the latest models from DeepSeek, GLM, and Qwen while being roughly 33% smaller, and handily outperforms every US-built open model.\n\nThe NemoChonks are jointly pretrained with @NVIDIAAI  as part of the Nemotron Coalition. Together, we’re bringing Europe and the US back to the open frontier.",
+        "created_at": "Thu Dec 17 18:26:27 +0000 2026",
+        "created_timestamp": 1797531987,
+        "activity_timestamp": 1797531987,
+        "fetched_at": "2026-12-19T10:01:43.817Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "MistralAI",
+          "name": "Mistral",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1996905418065375232/mzwynOLB_200x200.jpg",
+          "url": "https://x.com/MistralAI",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2133628019755401216",
+            "type": "video",
+            "url": "https://video.twimg.com/amplify_video/2133628019755401216/vid/avc1/1920x1080/TklGtHdmYdP9Zfqf.mp4?tag=29",
+            "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2133628019755401216/img/VZfS9Q7Pz4Sskgt4.jpg",
+            "width": 1920,
+            "height": 1080,
+            "duration": 12.736
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 661,
+          "reposts": 2149,
+          "likes": 18305,
+          "bookmarks": 3559,
+          "views": 1840567
+        }
+      },
+      "metrics": {
+        "replies": 22,
+        "reposts": 119,
+        "likes": 1131,
+        "bookmarks": 783,
+        "views": 86919
+      }
+    },
+    "2134141352564969675": {
+      "id": "2134141352564969675",
+      "url": "https://x.com/PrimeIntellect/status/2134141352564969675",
+      "tracked_account": "willcb",
+      "tracked_accounts": [
+        "willcb"
+      ],
+      "text": "Introducing INTELLECT-4 - natively trained as a RLM (recursive language model)\n\n+ Long-horizon coding & knowledge work\n+ Multi-agent orchestration\n+ 284B total / 13B active parameters\n+ Open weights MIT License\n\nFree in Prime Agent. Traces will help train INTELLECT-4.1.",
+      "created_at": "Sat Dec 19 04:18:43 +0000 2026",
+      "created_timestamp": 1797653923,
+      "activity_timestamp": 1797653923,
+      "fetched_at": "2026-12-19T10:01:43.817Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "PrimeIntellect",
+        "name": "Prime Intellect",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1837605403359633411/Stj4eLIH_200x200.jpg",
+        "url": "https://x.com/PrimeIntellect",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "willcb",
+        "name": "will brown",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1851112754439974912/CeTvIgQ4_200x200.jpg",
+        "url": "https://x.com/willcb"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2134141320663048193",
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2134141320663048193/vid/avc1/1920x1080/niZGdI0P8mlQjrq9.mp4?tag=29",
+          "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2134141320663048193/img/rp9qL74dVPYkoJlj.jpg",
+          "width": 1920,
+          "height": 1080,
+          "duration": 39.7
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 130,
+        "reposts": 166,
+        "likes": 1467,
+        "bookmarks": 655,
+        "views": 108545
+      }
+    },
+    "2134000809830412641": {
+      "id": "2134000809830412641",
+      "url": "https://x.com/SemiAnalysis_/status/2134000809830412641",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "Google AI Ultra’s usage limit is worth $10,416 a month of Gemini Helium at API prices, 52x the $200 price.\n\nThat is level with ChatGPT Pro 200 on GPT-6.3 Astra ($10,474) and close to Claude Ultra on Opus 5.5 ($11,726). But Helium is far cheaper per token, so the same $200 buys about 72 billion tokens a month, vs. 29 billion of Opus 5.5 and 13 billion of GPT-6.3 Astra.\n\nThe cheaper plans: $521 a month on the $20 AI Pro plan and $2,608 on the $100 AI Ultra plan, both 26x. (1/2)🧵",
+      "created_at": "Fri Dec 18 19:00:15 +0000 2026",
+      "created_timestamp": 1797620415,
+      "activity_timestamp": 1797620415,
+      "fetched_at": "2026-12-19T10:01:43.817Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2134000807422914560",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZ1-bYzW8AAxnd3.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1024,
+          "height": 1280,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 59,
+        "reposts": 53,
+        "likes": 892,
+        "bookmarks": 251,
+        "views": 80717
+      }
+    },
+    "2133906555452223532": {
+      "id": "2133906555452223532",
+      "url": "https://x.com/zephyr_z9/status/2133906555452223532",
+      "tracked_account": "zephyr_z9",
+      "tracked_accounts": [
+        "zephyr_z9"
+      ],
+      "text": "\"In our production LLM serving deployment, a dedicated 300-node 3FS instance stores ~100 PiB of KVCache. \nOver one day, it sustains an average aggregate read bandwidth of 6.3 TiB/s (peaking at 10.8 TiB/s) and an average write bandwidth of 530 GiB/s (peaking at 858 GiB/s) with a 14.7 ms median read latency per request. \nThe large dedicated capacity maintains high KVCache hit rates (averaging ~95.0% for DeepSeek-V4-Flash and 97.6% for DeepSeek-V4-Pro) and day-level TTLs (at least 2.7 days for API and 7.7 days for chatbot) across a full week.\"",
+      "created_at": "Fri Dec 18 12:45:43 +0000 2026",
+      "created_timestamp": 1797597943,
+      "activity_timestamp": 1797597943,
+      "fetched_at": "2026-12-19T10:01:43.817Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "zephyr_z9",
+        "name": "Zephyr",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1837802996723597312/Jk4w7gjp_200x200.jpg",
+        "url": "https://x.com/zephyr_z9",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2133906407170920451",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZ0okkdaUAMP3bA.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1050,
+          "height": 810,
+          "duration": 0
+        },
+        {
+          "id": "2133906426787688449",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZ0oltiacAEuvDf.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1050,
+          "height": 810,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 8,
+        "reposts": 5,
+        "likes": 113,
+        "bookmarks": 32,
+        "views": 19939
+      }
+    },
+    "2134110002541707555": {
+      "id": "2134110002541707555",
+      "url": "https://x.com/jukan05/status/2134110002541707555",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "JPM: \"We are also starting to see the Anthropic ASICs appear on the roadmap, with the current engagement led by Broadcom using Samsung Foundry (SF2)\"\n\n👀👀",
+      "created_at": "Sat Dec 19 02:14:09 +0000 2026",
+      "created_timestamp": 1797646449,
+      "activity_timestamp": 1797646449,
+      "fetched_at": "2026-12-19T10:01:43.817Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 27,
+        "reposts": 20,
+        "likes": 437,
+        "bookmarks": 68,
+        "views": 48101
+      }
+    },
+    "2134057439133851957": {
+      "id": "2134057439133851957",
+      "url": "https://x.com/UbertiGavin/status/2134057439133851957",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "Excited to share some of our work with @OpenAI! Using their models we developed kernels for Kimi and DeepSeek in <2 days, showing how AI can speed up the adoption of new hardware.",
+      "created_at": "Fri Dec 18 22:45:17 +0000 2026",
+      "created_timestamp": 1797633917,
+      "activity_timestamp": 1797633917,
+      "fetched_at": "2026-12-19T10:01:43.817Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "UbertiGavin",
+        "name": "Gavin Uberti",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2071971438878154752/YYFEnjel_200x200.jpg",
+        "url": "https://x.com/UbertiGavin",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2134053666172940345",
+        "url": "https://x.com/OpenAI/status/2134053666172940345",
+        "tracked_account": "jukan05",
+        "tracked_accounts": [
+          "jukan05"
+        ],
+        "text": "Working with @Etched, our models built a Kimi-K3 MLA kernel from scratch and optimized it to 97% of its estimated performance ceiling in 28 hours, on their custom chip architecture, which was outside our training data.\n\nThese early results demonstrate how AI can accelerate development for new hardware and help improve the performance of the infrastructure used to run AI itself.\n\nhttps://openai.com/index/faster-inference-with-etched/",
+        "created_at": "Fri Dec 18 22:30:17 +0000 2026",
+        "created_timestamp": 1797633017,
+        "activity_timestamp": 1797633017,
+        "fetched_at": "2026-12-19T10:01:43.817Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "OpenAI",
+          "name": "OpenAI",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_200x200.jpg",
+          "url": "https://x.com/OpenAI",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 380,
+          "reposts": 318,
+          "likes": 4672,
+          "bookmarks": 1331,
+          "views": 704870
+        }
+      },
+      "metrics": {
+        "replies": 9,
+        "reposts": 16,
+        "likes": 217,
+        "bookmarks": 33,
+        "views": 20422
+      }
+    },
+    "2133530186721509387": {
+      "id": "2133530186721509387",
+      "url": "https://x.com/zephyr_z9/status/2133530186721509387",
+      "tracked_account": "zephyr_z9",
+      "tracked_accounts": [
+        "zephyr_z9"
+      ],
+      "text": "\"Jeff Dean left after Brin tried to cancel an AI chip hardware project he oversaw, then reallocated its compute to Gemini training and RSI\"\n\nDiscovery Loop has hired a lot of people from the TPU and OpenAI's chip program\nLooks like the first product from Discovery Loop will be related to automated chip design",
+      "created_at": "Thu Dec 17 11:50:10 +0000 2026",
+      "created_timestamp": 1797508210,
+      "activity_timestamp": 1797508210,
+      "fetched_at": "2026-12-19T10:01:43.817Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "zephyr_z9",
+        "name": "Zephyr",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1837802996723597312/Jk4w7gjp_200x200.jpg",
+        "url": "https://x.com/zephyr_z9",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2133525821448978840",
+        "url": "https://x.com/techfund1/status/2133525821448978840",
+        "tracked_account": "zephyr_z9",
+        "tracked_accounts": [
+          "zephyr_z9"
+        ],
+        "text": "FT: Sergey Brin has become the key figure in Google's AI strategy, with decisions on which projects get chips increasingly running through him\n\nNoam Shazeer quit Google for OpenAI within days of a Brin-led compute reallocation that gutted some of Gemini's most prized research projects\n\nJeff Dean left after Brin tried to cancel an AI chip hardware project he oversaw, then reallocated its compute to Gemini training and RSI\n\nBrin's unilateral decision-making has sometimes left CEO Sundar Pichai out of the loop\n\nBrin believes whoever first masters recursive self-improvement will dominate AI, and has called the race an existential threat to Google\n\nBrin backed Thomas Kurian's push for more TPUs for Google Cloud, whose revenue jumped 84% in the first nine months of the year\n\nGoogle has started selling TPUs to other hyperscalers such as Oracle and to Wall Street traders including Jane Street\n\nThe AlphaFold team was quietly dismantled in July, with most reassigned to Gemini projects\n\nSergey Brin: We're starting to get on that RSI treadmill and now our researchers and the model work hand in hand on the next version. You can't quite schedule breakthroughs; if I could, I would have done it a little sooner\n\nPerson close to Brin: Some of the senior departures are necessary cost cuts; everyone is at war, compute is constrained. Sergey is a crazy guy, but fundamentally he's not making the wrong decisions\n\nGoogle executive: It's a terrible way to run a company; it's bad for morale, it's toxic",
+        "created_at": "Thu Dec 17 11:32:49 +0000 2026",
+        "created_timestamp": 1797507169,
+        "activity_timestamp": 1797507169,
+        "fetched_at": "2026-12-19T10:01:43.817Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "techfund1",
+          "name": "Tech Fund",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1811711397341839361/qUmojcHu_200x200.jpg",
+          "url": "https://x.com/techfund1",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 184,
+          "reposts": 313,
+          "likes": 5454,
+          "bookmarks": 1726,
+          "views": 1306888
+        }
+      },
+      "metrics": {
+        "replies": 16,
+        "reposts": 38,
+        "likes": 1529,
+        "bookmarks": 395,
+        "views": 113699
+      }
+    },
+    "2134025968255746332": {
+      "id": "2134025968255746332",
+      "url": "https://x.com/synthwavedd/status/2134025968255746332",
+      "tracked_account": "synthwavedd",
+      "tracked_accounts": [
+        "synthwavedd"
+      ],
+      "text": "lmao, openai researchers scored only slightly better than random guessing when quizzed on what their agents have been doing - 45%\n\n(and still only 51% on the “most important decisions”!)\n\nall the while, agents in codex are making 55x more decisions about which experiments to run internally vs 8x overall codex usage growth in the same period",
+      "created_at": "Fri Dec 18 20:40:13 +0000 2026",
+      "created_timestamp": 1797626413,
+      "activity_timestamp": 1797626413,
+      "fetched_at": "2026-12-19T10:01:43.817Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "synthwavedd",
+        "name": "leo 🐾",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2070520587659657216/novnWEZQ_200x200.jpg",
+        "url": "https://x.com/synthwavedd",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2134025963591565312",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZ2VTq1WAAAasQP.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1320,
+          "height": 1551,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2134016302587035725",
+        "url": "https://x.com/OpenAI/status/2134016302587035725",
+        "tracked_account": "synthwavedd",
+        "tracked_accounts": [
+          "synthwavedd"
+        ],
+        "text": "We believe in the importance of preserving human understanding as we develop frontier AI.\n\nEven today, it's not always easy for researchers to determine what choices Codex made.\n\nWe're sharing early findings on human oversight of AI-assisted research at OpenAI, drawing on internal usage and interviews with researchers and program managers. \n\nWe study how agents influence research design decisions, measure human comprehension of Codex sessions and internal systems, and explain how models are assisting humans making consequential decisions.\n\nThis work will help us develop better ways to measure and preserve human understanding as models play a greater role in research progress.\n\nhttps://openai.com/index/human-oversight-of-ai-research/",
+        "created_at": "Fri Dec 18 20:01:49 +0000 2026",
+        "created_timestamp": 1797624109,
+        "activity_timestamp": 1797624109,
+        "fetched_at": "2026-12-19T10:01:43.817Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "OpenAI",
+          "name": "OpenAI",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_200x200.jpg",
+          "url": "https://x.com/OpenAI",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 343,
+          "reposts": 217,
+          "likes": 2218,
+          "bookmarks": 755,
+          "views": 352227
+        }
+      },
+      "metrics": {
+        "replies": 39,
+        "reposts": 21,
+        "likes": 599,
+        "bookmarks": 130,
+        "views": 36911
+      }
+    }
+  },
+  "stats": {
+    "source_tweets": 230,
+    "source_posts_supplied": 230,
+    "accounts_ok": 19,
+    "accounts_total": 19,
+    "is_cold_start": false
+  }
+}

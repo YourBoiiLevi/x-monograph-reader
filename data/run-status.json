@@ -1,13 +1,42 @@
 {
-  "updated_at": "2026-12-19T09:45:39.184Z",
+  "updated_at": "2026-12-19T10:10:32.191Z",
   "latest": {
-    "at": "2026-12-19T09:45:39.184Z",
-    "stage": "error",
-    "status": "failed",
-    "command": "brief",
-    "error": "Only 7/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    "at": "2026-12-19T10:10:32.191Z",
+    "stage": "brief",
+    "status": "ok",
+    "model": "gemini-3.8-flash",
+    "fallback_model": "gemini-3.8-flash",
+    "accounts_total": 19,
+    "accounts_ok": 19,
+    "source_posts": 230,
+    "source_posts_supplied": 230,
+    "cited_posts": 12,
+    "slug": "2026-12-19"
   },
   "history": [
+    {
+      "at": "2026-12-19T10:10:32.191Z",
+      "stage": "brief",
+      "status": "ok",
+      "model": "gemini-3.8-flash",
+      "fallback_model": "gemini-3.8-flash",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "source_posts": 230,
+      "source_posts_supplied": 230,
+      "cited_posts": 12,
+      "slug": "2026-12-19"
+    },
+    {
+      "at": "2026-12-19T10:02:13.216Z",
+      "stage": "fetch",
+      "status": "ok",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "accounts_failed": [],
+      "source_posts": 230,
+      "fetched_at": "2026-12-19T10:01:43.817Z"
+    },
     {
       "at": "2026-12-19T09:45:39.184Z",
       "stage": "error",
@@ -358,33 +387,6 @@
       ],
       "source_posts": 85,
       "fetched_at": "2026-12-13T19:04:39.620Z"
-    },
-    {
-      "at": "2026-12-13T18:34:43.232Z",
-      "stage": "error",
-      "status": "failed",
-      "command": "brief",
-      "error": "Only 10/19 accounts fetched; waiting for a complete source window (minimum 19)."
-    },
-    {
-      "at": "2026-12-13T18:34:43.026Z",
-      "stage": "fetch",
-      "status": "degraded",
-      "accounts_total": 19,
-      "accounts_ok": 10,
-      "accounts_failed": [
-        "teortaxesTex",
-        "SemiAnalysis_",
-        "lithos_graphein",
-        "jukan05",
-        "zephyr_z9",
-        "ns123abc",
-        "synthwavedd",
-        "eliebakouch",
-        "kalomaze"
-      ],
-      "source_posts": 60,
-      "fetched_at": "2026-12-13T18:29:08.059Z"
     }
   ]
 }
