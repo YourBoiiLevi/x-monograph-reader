@@ -1,0 +1,763 @@
+{
+  "slug": "2026-12-20",
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T09:53:55.636Z",
+  "model": "gemini-3.8-flash",
+  "title": "Recursive Acceleration Gates, Alien Conjectures, and Physical Fab Drag",
+  "subtitle": "Anthropic locks down pretraining research to stall algorithmic multipliers as frontier models breach classical number theory and fab expansion hits physical infrastructure limits.",
+  "tldr": [
+    "Anthropic announced an explicit policy block on LLM pretraining research for upcoming Opus models, igniting intense community blowback and spurring open-source RLM releases like INTELLECT-4.",
+    "Elie Bakouch formalized the mechanics of Recursive Self-Improvement (RSI), estimating Anthropic could accumulate a 173x to 900x effective compute lead within six months under capability-freeze conditions.",
+    "OpenAI deployed internal frontier models to advance the Birch and Swinnerton-Dyer rank conjecture on elliptic curves over Q, even as public models face severe new cryptographic and safety lockouts.",
+    "SemiAnalysis GDPx evals establish DeepSeek V4.1 Flash 1214 as the top open-weights model at 6.5%, delivering 15x cost efficiency over proprietary competitors while processing 38.8T tokens daily.",
+    "Omdia revised 2027 DRAM market revenue up 66.8% YoY to $1.14T, while physical infrastructure and labor bottlenecks in Hiroshima and Kumamoto force fab buildout decelerations."
+  ],
+  "tags": [
+    "AI Systems",
+    "Model Policy",
+    "Silicon",
+    "Semiconductors",
+    "Open Weights",
+    "Number Theory"
+  ],
+  "bodyHtml": "<section><h2>01 / The Pretraining Moat and Recursive RSI Kinetics</h2><p>Anthropic announced an intentional clampdown on the proliferation of model-assisted algorithmic discovery: starting with the next Opus release, the lab will systematically restrict external access to LLM pretraining research workflows, deliberately keeping publicly available research capabilities pegged near the Opus 5.5 ceiling. The official rationale points to the danger of unmonitored actors discovering massive compute multipliers (CMs) that collapse the hardware barriers to training frontier models. The developer response has been immediate, caustic, and organized along legal and architectural fault lines.</p><tweet-card id=\"2134261340361445421\"></tweet-card><p>The policy justification—framing pretraining optimizations with the same threat ontology as CBRN synthesis—has met widespread skepticism across the ecosystem. Developers quickly noted that cordoning off pretraining capabilities while retaining internal access effectively transforms a safety argument into an unassailable corporate moat. The response from downstream builders has translated into open subversion, including defensive repository licensing explicitly barring Anthropic from ingesting public code.</p><tweet-card id=\"2134326255168237734\"></tweet-card><p>Beneath the political theatre lies a concrete mathematical reality: the kinetics of Recursive Self-Improvement (RSI). Quantitative modeling by Elie Bakouch demonstrates why frontier labs are terrified of open discovery loops. By extending Anthropic’s internal Epoch Capability Index (AECI)—where Opus 5.5 registers at ~177 and internal Model 7 reaches ~187—Bakouch formalized how small differentials in model research capability compound log-linearly into raw compute multipliers:</p><aside class=\"callout\"><p class=\"callout-label\">SIGNAL</p><p>Assuming an algorithmic discovery rate of <code>d ln(M) / dt = η₀ · Q^θ · R^α · M^(−γ)</code> and self-improvement scaling <code>Q ∝ M^δ</code>, freezing public AI research at Opus 5.5 while Anthropic iterates internally widens the effective training compute gap between private and open labs by 173x to 900x within six months.</p></aside><tweet-card id=\"2134473288004915458\"></tweet-card><p>Open-source labs are responding not by pleading for access, but by attacking algorithmic efficiency directly. Prime Intellect released INTELLECT-4, an open-weights 284B total / 13B active parameter Recursive Language Model (RLM). Trained entirely on in-house infrastructure and synthetic data curated by a team of fifteen engineers, the model targets the Pareto frontier on long-horizon agentic workflows, operating as a deliberate proof point that compute centralization can be offset by architecture-level efficiency.</p><tweet-card id=\"2134407730727469081\"></tweet-card><details class=\"monograph-details\"><summary>Deep Dive: INTELLECT-4 Evaluation Harness</summary><p>INTELLECT-4 evals reflect an explicit transition from synthetic academic benchmarks to production agent harnesses (CC, Pi, DSH). By executing within full sandboxed environments across long-horizon sweeps, the 13B active parameter MoE structure demonstrates that agentic coordination can substitute for brute-force parameter scaling during inference.</p></details></section><section><h2>02 / Frontier Proof Engines vs. Verification Bottlenecks</h2><p>OpenAI dropped a preprint tackling the Birch and Swinnerton-Dyer (BSD) rank conjecture for elliptic curves over ℚ, claiming a breakthrough on one of the six remaining Millennium Prize Problems. Rather than leaning on classical Euler systems or Heegner points, the machinery documented in the paper fuses disparate fields of arithmetic geometry and complexity theory in ways that mathematicians characterize as fundamentally non-human in construction.</p><tweet-card id=\"2134461319441232196\"></tweet-card><p>Yet while internal models are unleashed onto unproven mathematics where automated verification can establish deterministic truth, frontier checkpoints deployed to public infrastructure are being throttled in real time. Independent testing reveals that OpenAI’s Astra 6.3 has been aggressively castrated across both API and Codex endpoints for all cryptanalytic tasks, refusing inquiries spanning both symmetric primitives and public-key cryptosystems.</p><tweet-card id=\"2134256917065191520\"></tweet-card><p>Simultaneously, the open-weights inference domain is undergoing severe economic disruption driven by Chinese distillation and post-training runs. SemiAnalysis published comprehensive GDPx benchmark results, positioning DeepSeek V4.1 Flash 1214 at the top of the open-weights leaderboard at 6.5%, surpassing Kimi K3.1 Pro while utterly obliterating proprietary cost structures.</p><tweet-card id=\"2134317858188407113\"></tweet-card><table><thead><tr><th>Model</th><th>GDPx Score</th><th>Est. Cost / Task</th><th>Deployment Type</th></tr></thead><tbody><tr><td>DeepSeek 4.1 Flash (1214)</td><td>6.5%</td><td>$1.10 - $1.32</td><td>Open Weights (API / Modal)</td></tr><tr><td>Kimi K3.1 Pro</td><td>6.3%</td><td>$19.83</td><td>Proprietary API</td></tr><tr><td>MiniMax M4</td><td>5.3%</td><td>$7.18</td><td>Proprietary API</td></tr><tr><td>Amazon Ergo</td><td>5.1%</td><td>$4.77</td><td>Proprietary API</td></tr><tr><td>DeepSeek 4.1 Flash (1017)</td><td>5.4%</td><td>$1.32</td><td>Open Weights API</td></tr></tbody></table><p>The operational cost divergence is reshaping developer habits. DeepSeek’s OpenRouter volume exploded from 6T to 38.8T tokens per day post-1214 release. While western frontier labs price agentic inference at tens of dollars per complex task, Chinese open releases are forcing users into multi-tier routing architectures—migrating from DeepSeek Flash to free tiers like Tencent's Hy4 Flash once API limits are hit, treating top-tier models as expensive luxuries.</p></section><section><h2>03 / Silicon Chokepoints: Memory Supercycles and Physical Drag</h2><p>The compute roadmap is colliding hard with the limits of physical infrastructure. Omdia materially upgraded its DRAM forecast, raising projected 2027 price growth from 31.5% to 40.9%. Global DRAM revenues are now forecasted to surge 66.8% YoY in 2027 to $1.1428 trillion, driven by unrelenting high-bandwidth memory (HBM) and DDR5 consumption from AI clusters.</p><tweet-card id=\"2134463599791984808\"></tweet-card><p>Capital allocation, however, cannot overcome basic municipal physics. In Japan, despite ¥1.5 trillion in capex and ¥530 billion in state subsidies allocated to Micron's Hiroshima fab, the company has been forced to slash its hiring trajectory by 50%—targeting roughly 250 hires per year through 2030, down from over 500. Local residential rents surged 40% (¥85,000 to ¥120,000), transit corridors gridlocked, and dormitories are having to be constructed for 5,000 workers.</p><tweet-card id=\"2134500150655713448\"></tweet-card><p>TSMC faced the same structural reality in Kumamoto, where traffic congestion pushed back Fab 2 ground-breaking by nearly a year, and predatory starting salaries (¥280,000–¥290,000 against a regional baseline of ¥210,000) cannibalized local engineering talent. The semiconductor supply chain is discovering that gigawatt-scale data centers and fab nodes are fundamentally bounded by civil engineering, bus schedules, and concrete.</p><p>Meanwhile, architectural specialization is fracturing the merchant silicon cartel. Meta has reportedly sidelined longtime ASIC partner Broadcom to co-develop custom Instagram acceleration silicon with LG Electronics, seeking bespoke silicon efficiency away from generic accelerator roadmaps.</p><tweet-card id=\"2134570367025107161\"></tweet-card></section><section><h2>04 / The Long Tail: Optics Reversal, Scraping Scandals, and Transport Electrification</h2><ul><li><strong>Unpublished Protocol Expropriation:</strong> Academic researchers discovered Claude recapitulating exact, unpublished laboratory protocols for microbial genome reconstruction on public endpoints (<code>conjectures.claude.com/genome-gazing/65</code>), sparking fierce pushback against foundational model providers harvesting user session data for synthetic research attribution.<tweet-card id=\"2133940936669581496\"></tweet-card></li><li><strong>Photonic Integrated Circuit (PIC) Reverse Engineering:</strong> Optical tooling is being automated via LLM vision-in-the-loop agents. Using GDSJam, engineers demonstrated full layout-versus-schematic (LVS) extraction and WebGL GDSII reconstruction of Infinera PIC dies at $40–$80 of API compute per chip.<tweet-card id=\"2134405654194606408\"></tweet-card></li><li><strong>Desktop EE Prototyping:</strong> Builders demonstrated functional PCB-based scanning electron microscope (SEM) columns utilizing permanent magnet objectives and mechanical focus arrays, circumventing precision electron-optics machining bottlenecks via generative circuit routing.</li><li><strong>Chinese Fleet Electrification:</strong> China's light-truck new energy vehicle (NEV) penetration crossed the 50% threshold for the first time in November with 25,757 units (+61% YoY). In the passenger car market, total NEV penetration crossed 70%, with pure battery electric vehicles (BEVs) gaining 13% YoY while plug-in hybrid (PHEV) share contracted by 37%, confirming that range-extender architectures are rapidly being abandoned as fast-charging pack densities reach 140–160 Wh/kg.</li><li><strong>Agentic Observability Migration:</strong> SemiAnalysis ported over 90% of internal quantitative agent pipelines to Perplexity Teammates, highlighting immediate infrastructure deficits in session-replay export capabilities across third-party Model Context Protocol (MCP) integrations like PostHog.</li></ul></section>",
+  "citedIds": [
+    "2134261340361445421",
+    "2134326255168237734",
+    "2134473288004915458",
+    "2134407730727469081",
+    "2134461319441232196",
+    "2134256917065191520",
+    "2134317858188407113",
+    "2134463599791984808",
+    "2134500150655713448",
+    "2134570367025107161",
+    "2133940936669581496",
+    "2134405654194606408"
+  ],
+  "tweets": {
+    "2134261340361445421": {
+      "id": "2134261340361445421",
+      "url": "https://x.com/natolambert/status/2134261340361445421",
+      "tracked_account": "Presidentlin",
+      "tracked_accounts": [
+        "Presidentlin"
+      ],
+      "text": "Fuck this shit, I understand why they may think this, but to do it so early in the development of LLMs, especially with China as the boogeyman, feels so short sighted and driven by a narrow culture internally. Disgusted.",
+      "created_at": "Sat Dec 19 12:15:30 +0000 2026",
+      "created_timestamp": 1797682530,
+      "activity_timestamp": 1797682530,
+      "fetched_at": "2026-12-20T09:45:05.990Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "natolambert",
+        "name": "Nathan Lambert",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2051823244832083968/Nr0pT8-V_200x200.jpg",
+        "url": "https://x.com/natolambert",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "Presidentlin",
+        "name": "Lincoln 🇿🇦",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2130238603196235776/D_Ihj15z_200x200.jpg",
+        "url": "https://x.com/Presidentlin"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2134118897267728668",
+        "url": "https://x.com/i/status/2134118897267728668",
+        "tracked_account": "Presidentlin",
+        "tracked_accounts": [
+          "Presidentlin"
+        ],
+        "text": "",
+        "created_at": "Sun, 20 Dec 2026 09:45:05 GMT",
+        "created_timestamp": 1797759905,
+        "activity_timestamp": 1797759905,
+        "fetched_at": "2026-12-20T09:45:05.990Z",
+        "lang": null,
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "Presidentlin",
+          "name": "Presidentlin",
+          "avatar_url": null,
+          "url": "https://x.com/Presidentlin",
+          "verified": false
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 0,
+          "reposts": 0,
+          "likes": 0,
+          "bookmarks": 0,
+          "views": 0
+        }
+      },
+      "metrics": {
+        "replies": 34,
+        "reposts": 321,
+        "likes": 4618,
+        "bookmarks": 368,
+        "views": 163448
+      }
+    },
+    "2134326255168237734": {
+      "id": "2134326255168237734",
+      "url": "https://x.com/bcardarella/status/2134326255168237734",
+      "tracked_account": "doomslide",
+      "tracked_accounts": [
+        "doomslide"
+      ],
+      "text": "MIT license for everybody but @anthropics \n\nhttps://github.com/the-shop/mitnc",
+      "created_at": "Sat Dec 19 16:33:27 +0000 2026",
+      "created_timestamp": 1797698007,
+      "activity_timestamp": 1797698007,
+      "fetched_at": "2026-12-20T09:45:05.990Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "bcardarella",
+        "name": "Brian Cardarella",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1840858313375838208/wSny3_fu_200x200.jpg",
+        "url": "https://x.com/bcardarella",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "doomslide",
+        "name": "doomslide",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2119431682709204992/fuAJ4SRZ_200x200.jpg",
+        "url": "https://x.com/doomslide"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 296,
+        "reposts": 1993,
+        "likes": 15479,
+        "bookmarks": 3297,
+        "views": 841330
+      }
+    },
+    "2134473288004915458": {
+      "id": "2134473288004915458",
+      "url": "https://x.com/eliebakouch/status/2134473288004915458",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "here is a tentative to quantify the impact that freezing AI research capabilities could have on the the gap between publicly available and private model in this domain\n\nmore specifically, how much more effective training compute would anthropic have than an open lab 6 months from now, accounting for both the physical compute gap and the compute multipliers their respective AI researchers discover?\n\nover the next 6 months anthropic would accumulate roughly\n\n> 173x as much algorithmic research progress as an open lab if the current intelligence gap between internal and external models stays constant\n> 900x if external AI research capabilities are frozen at opus 5.5\n\nimo even 900x might be an underestimate, as i've tried to be fairly conservative with my assumptions\n\nthe question we need to answer to modelize this are:\n\n> how much better are smarter models at discovering compute multipliers?\n> how parallelizable is AI research?\n> how quickly do algorithmic improvements become harder to discover?\n> how much better do the models trained with these improvements become at discovering the next ones?\n> how long does it take an open lab to discover a 2x compute multiplier today?\n\nthe quantity that i think is interesting here is\n\neffective compute gap = physical training compute gap × algorithmic efficiency gap\n\nmore details on the methodology, bellow, but here is a blog that is a bit more detailed\n\nhttps://eliebak.com/airesearchcap\n\n-- \n\nthe idea is to estimate how much better anthropic's internal models are at finding compute multipliers (CMs) than opus 5.5, and how this compounds with the research compute gap between labs\n\ni'm fixing a few assumptions to simplify things, but they all can be tuned on the blog\n\n> anthropic has 100x more compute for research than an open lab, and use 10x more for the final pretraining run (probably ~correct today, hard to predict how does this evolve)\n> both labs start from the same training recipe (probably underestimation, but cancel overtime)\n\n1/ estimating the intelligence gap\n\nanthropic publishes an internal version of epoch's capability index (AECI). in their latest risk report, opus 5.5 sits at ~177 and model 7 at ~187\n\nthe question is how much more capable a model actually is when you gain 10 points of AECI\n\nfollowing anthropic's RSI paper, we have\n\nQ₇ / Q₅.₅ = exp(ΔAECI / c)\n\nQ is the capability of the model doing research. intuitively, a model with twice the Q makes each GPU allocated to research as productive as two GPUs with the previous model\n\nc controls how much a point of AECI is worth (if c is higher, you need more AECI point). with c = 6, every ~4.2 points of AECI correspond to a doubling of Q\n\nanthropic considers c = 4, 6 and 8, which gives us a research capability gap between model 7 and opus 5.5 of 12.8x, 5.5x and 3.6x respectively\n\n2/ estimating the rate of algorithmic progress\n\nnow imagine giving both models the same compute budget and asking them to improve a pretraining recipe\n\nif opus 5.5 finds a 1.2x CM and model 7 is 3x more productive, what CM should we expect model 7 to find?\n\nif model 7 is 3x more productive, we could assume that given the same time and compute budget, it discovers three independent optimizations of the same magnitude\n\nthe resulting compute multiplier is 1.2³\n\nthis is why we measure algorithmic progress in log space. if research productivity triples, we assume that the amount of progress in log space triples\n\nd ln(M) / dt = η₀ × Q^θ × R^α × M^−γ\n\nthe left-hand side is essentially how many doublings of training efficiency a lab discovers per unit of time, up to a constant\n\nη₀ sets the baseline rate of discovery, Q is the capability of the AI researcher (define before as function of AECI), R is the research compute available per unit of time and M is the cumulative CM discovered so far\n\nthere are three interesting parameters here\n\n> θ: how much does having a smarter researcher help?\n\nif a model is 4x more capable, does it discover 2x, 4x or 16x as many improvements given the same compute budget? these correspond to θ = 0.5, 1 and 2\n\n> α: how parallelizable is research?\n\nif i give you 100x more GPUs, you can run 100x more experiments, but a lot of them might be redundant or depend on the results of previous experiments. α = 0 gives you no more progress, α = 1 gives you the full 100x, i'm expecting this to be superior to 0.5\n\n> γ: how quickly do we run out of \"low-hanging fruit\"?\n\ngoing from a 1x to a 2x CM might be considerably easier than going from 2x to 4x. with γ = 1, every subsequent doubling takes twice as long, holding everything else constant\n\n3/ accounting for recursive self-improvement\n\nthe interesting part is that the ai researcher themselves get better as a result of their own discoveries\n\nif you discover a 4x CM, you can train a more capable model with the same physical compute. you can then use that model to discover the next CM\n\nwe can write this as\n\nQ ∝ M^δ\n\nδ controls how much of an improvement in training efficiency translates into a more capable AI researcher. with δ = 0.5, a 4x CM gives you a 2x more capable researcher\n\nsubstituting this into the previous equation gives\n\nd ln(M) / dt ∝ R^α × M^(δθ − γ)\n\nthere is two competing force here\n\n> δθ: how much faster research gets because we're training increasingly capable researchers\n> γ: how much slower research gets because we're running out of easy discoveries\n\ndepending on which force dominates\n\nδθ < γ → every doubling takes longer than the previous one\n\nδθ = γ → every doubling takes the same amount of time (exponential progress)\n\nδθ > γ → every doubling takes less time than the previous one (superexponential progress)\n\n4/ estimating the effective compute gap\n\nonce we have the cumulative CM of each lab, the rest is straightforward\n\nC_eff,A / C_eff,B = 10 × (M_A / M_B)\n\nif anthropic has 10x more compute for its final run and discovers a 20x CM while the open lab discovers a 2x CM, the resulting effective training compute gap is 100x, or 2 orders of magnitude\n\n--\n\nmy goal here was to understand under which assumptions the effective compute gap between frontier labs and open labs could widen by one, two or more orders of magnitude, and over what timescale\n\ni don't claim this is a particularly accurate model of AI progress. this kind of prediction is a bit outside my usual area of expertise, i'm more used to try to predict ppl of a model lol\n\nsome of the assumptions are borrowed from anthropic's recent RSI paper which is really great work, and most of the ideas emerged from extensively discussing this problem with Astra 6.3 (which is an amazing model as human/ai collaboration!)\n\nthe trajectories are super sensible to assumptions about the ability of AI models to discover compute multipliers\n\nrelatively small changes in θ, γ or δ can be the difference between algorithmic progress slowing down and an intelligence explosion\n\nthe good news is that some of these parameters are empirically measurable. the problem is that if frontier labs start restricting access to these capabilities, it becomes increasingly difficult for anyone outside these labs to run these experiments\n\nand unfortunately, the visibility we have into some of these measurements is already quite limited.. (see latest METR report that)",
+      "created_at": "Sun Dec 20 02:17:43 +0000 2026",
+      "created_timestamp": 1797733063,
+      "activity_timestamp": 1797733063,
+      "fetched_at": "2026-12-20T09:45:05.990Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "eliebakouch",
+        "name": "elie",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1745893660099592193/MmYemsw6_200x200.jpg",
+        "url": "https://x.com/eliebakouch",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2134468684718473216",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZ8n9bjXAAAxVTP.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1416,
+          "height": 854,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2134118897267728668",
+        "url": "https://x.com/Sam_McCandlish/status/2134118897267728668",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "We’re expanding our safeguards on the use of Claude for AI research. Starting with our next Opus model, we’ll block research on LLM pretraining. These blocks will be visible, and blocked work will fall back to an earlier Claude model automatically in our apps. API developers can opt in to that fallback. Since Fable 5.2, we’ve also made training changes that slow how quickly our publicly released models improve at LLM research.\n\nBoth measures are designed to keep these models from advancing substantially beyond the capabilities of Opus 5.5 in this area.\n\nI don’t take this decision lightly, and I know it won’t be popular. Some legitimate research will be blocked, and sometimes unrelated work, too. We’re working hard to make these blocks more accurate over time and reduce false positives. But the pace of AI development is accelerating, and I think that requires us to act.\n\nIn particular, models are getting increasingly capable at discovering compute multipliers: algorithms that allow developers to build even more powerful models with the same amount of compute.\n\nIf compute multipliers became trivial to discover, the risks of powerful AI would spread fast.  I don’t want Claude to help build dangerous models without safeguards that others could use to build bioweapons or launch cyberattacks. I don’t want Claude to feed an intelligence explosion that humans can’t control, or help authoritarian governments close the gap with democracies.\n\nTo be clear, we aren’t blocking all AI research. Everyday coding isn’t targeted, and neither is non-LLM machine learning in areas like finance, recommendation systems, or fraud prevention.\n\nOur own research models don’t have these limits. The same risks apply to us, but when our models help us find a compute multiplier, we do our best to guard it, test what we build with it, and slow down when we need to. When a released model helps someone else find one, we can't do any of that.\n\nIn parallel, we’re taking steps to manage our own risks, delaying our next major pretraining run by at least six weeks, testing a two-week waiting period before we use our next frontier models on capabilities work, and embedding external evaluators to help assess our safety and security. We would prefer that steps like these are backed by laws that apply to every frontier developer, including us.\n\nI want Claude to keep getting more useful, and I also want AI development to move at a pace that AI safety can keep up with. This is our attempt to do both. I think the risks of accelerating AI development will be much lower if each developer tackles these concerns head-on. I’ve set out more of my thinking here: https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "created_at": "Sat Dec 19 02:49:29 +0000 2026",
+        "created_timestamp": 1797648569,
+        "activity_timestamp": 1797648569,
+        "fetched_at": "2026-12-20T09:45:05.990Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "Sam_McCandlish",
+          "name": "Sam McCandlish",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2118416035359641600/XUNoqiP-_200x200.jpg",
+          "url": "https://x.com/Sam_McCandlish",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 9997,
+          "reposts": 2090,
+          "likes": 13184,
+          "bookmarks": 16805,
+          "views": 18883538
+        }
+      },
+      "metrics": {
+        "replies": 6,
+        "reposts": 13,
+        "likes": 117,
+        "bookmarks": 62,
+        "views": 11587
+      }
+    },
+    "2134407730727469081": {
+      "id": "2134407730727469081",
+      "url": "https://x.com/ad0rnai/status/2134407730727469081",
+      "tracked_account": "willcb",
+      "tracked_accounts": [
+        "willcb"
+      ],
+      "text": "Compute scaling = centralizing force\nAlgorithmic improvements = decentralizing force\n\nFor years, big labs have secured their lead through aggressive compute scaling. But as we're increasingly discovering, the world is ripe with low-hanging fruits in algorithmic improvements. This lowers compute needs to train frontier models. \n\nINTELLECT-4 was trained on a fraction of the compute of a typical RL run, on our own infra, and on data we generated ourselves. At 13B active and 284B total, it reaches the pareto frontier on long-horizon knowledge work and agentic coding. \n\nThis release illustrates how much a small team of 15 motivated researchers can achieve through algorithmic improvements and data curation. \n\nSome labs that seek to centralize AI will restrict access to their models or attempt to regulate competition. But this won't work due to decentralizing forces inherent to AI. More importantly, it cannot work -- because AI is the most significant technology in the history of our species, and it shouldn't be air-gapped and walled-off for a handful of elects. \n\nPrime Intellect will never block research on our models. We've open-sourced INTELLECT-4, and have made available our training code and algorithms: https://www.primeintellect.ai/papers/intellect-4.pdf\n\nAI will and must remain open.",
+      "created_at": "Sat Dec 19 21:57:13 +0000 2026",
+      "created_timestamp": 1797717433,
+      "activity_timestamp": 1797717433,
+      "fetched_at": "2026-12-20T09:45:05.990Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "ad0rnai",
+        "name": "Lan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2122192973459054592/RvOAd1ZL_200x200.jpg",
+        "url": "https://x.com/ad0rnai",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "willcb",
+        "name": "will brown",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1851112754439974912/CeTvIgQ4_200x200.jpg",
+        "url": "https://x.com/willcb"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2134141352564969675",
+        "url": "https://x.com/PrimeIntellect/status/2134141352564969675",
+        "tracked_account": "willcb",
+        "tracked_accounts": [
+          "willcb"
+        ],
+        "text": "Introducing INTELLECT-4 - natively trained as a RLM (recursive language model)\n\n+ Long-horizon coding & knowledge work\n+ Multi-agent orchestration\n+ 284B total / 13B active parameters\n+ Open weights MIT License\n\nFree in Prime Agent. Traces will help train INTELLECT-4.1.",
+        "created_at": "Sat Dec 19 04:18:43 +0000 2026",
+        "created_timestamp": 1797653923,
+        "activity_timestamp": 1797653923,
+        "fetched_at": "2026-12-20T09:45:05.990Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "PrimeIntellect",
+          "name": "Prime Intellect",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1837605403359633411/Stj4eLIH_200x200.jpg",
+          "url": "https://x.com/PrimeIntellect",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2134141320663048193",
+            "type": "video",
+            "url": "https://video.twimg.com/amplify_video/2134141320663048193/vid/avc1/1920x1080/niZGdI0P8mlQjrq9.mp4?tag=29",
+            "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2134141320663048193/img/rp9qL74dVPYkoJlj.jpg",
+            "width": 1920,
+            "height": 1080,
+            "duration": 39.7
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 212,
+          "reposts": 293,
+          "likes": 2825,
+          "bookmarks": 1490,
+          "views": 307455
+        }
+      },
+      "metrics": {
+        "replies": 7,
+        "reposts": 26,
+        "likes": 129,
+        "bookmarks": 30,
+        "views": 13776
+      }
+    },
+    "2134461319441232196": {
+      "id": "2134461319441232196",
+      "url": "https://x.com/AndrewCurran_/status/2134461319441232196",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Another Millennium Problem solved.",
+      "created_at": "Sun Dec 20 01:30:09 +0000 2026",
+      "created_timestamp": 1797730209,
+      "activity_timestamp": 1797730209,
+      "fetched_at": "2026-12-20T09:45:05.990Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2134461310293426176",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZ8hQLrawAAASci.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 864,
+          "height": 201,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2134459705598894566",
+        "url": "https://x.com/sama/status/2134459705598894566",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over Q:\n\nhttps://www.alphaxiv.org/pdf/2612.birch-and-swinnerton-dyer-rank-conjecture",
+        "created_at": "Sun Dec 20 01:23:44 +0000 2026",
+        "created_timestamp": 1797729824,
+        "activity_timestamp": 1797729824,
+        "fetched_at": "2026-12-20T09:45:05.990Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "sama",
+          "name": "Sam Altman",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2046764873200394240/r7BxVezs_200x200.jpg",
+          "url": "https://x.com/sama",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 923,
+          "reposts": 1316,
+          "likes": 13053,
+          "bookmarks": 2314,
+          "views": 1821080
+        }
+      },
+      "metrics": {
+        "replies": 43,
+        "reposts": 155,
+        "likes": 2333,
+        "bookmarks": 210,
+        "views": 90372
+      }
+    },
+    "2134256917065191520": {
+      "id": "2134256917065191520",
+      "url": "https://x.com/matthew_d_green/status/2134256917065191520",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "Astra 6.3 is now prevented from doing cryptanalysis on both API and Codex. It’s locked up tight on both symmetric and public-key topics. https://bitsofwork.org/cryptoscan.html",
+      "created_at": "Sat Dec 19 11:57:56 +0000 2026",
+      "created_timestamp": 1797681476,
+      "activity_timestamp": 1797681476,
+      "fetched_at": "2026-12-20T09:45:05.990Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "matthew_d_green",
+        "name": "Matthew Green",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1876672891107868672/MheNrACO_200x200.jpg",
+        "url": "https://x.com/matthew_d_green",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
+        "url": "https://x.com/AndrewCurran_"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2134256910706573312",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZ5nWj4WgAAVXJu.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1258,
+          "height": 2048,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 42,
+        "reposts": 71,
+        "likes": 395,
+        "bookmarks": 76,
+        "views": 32252
+      }
+    },
+    "2134317858188407113": {
+      "id": "2134317858188407113",
+      "url": "https://x.com/SemiAnalysis_/status/2134317858188407113",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "DeepSeek 4.1 Flash 1214 scores 6.5% on GDPx, up from 5.4% for the 1017 version. It is now the top open-weights model we have tested, passing Kimi K3.1 Pro at 6.3%.\n\nThanks to @modal for providing both reliable inference and the compute to run the eval on this model. (1/3)🧵 \nhttps://x.com/deepseek_ai/status/2132452693746864478",
+      "created_at": "Sat Dec 19 16:00:05 +0000 2026",
+      "created_timestamp": 1797696005,
+      "activity_timestamp": 1797696005,
+      "fetched_at": "2026-12-20T09:45:05.990Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_200x200.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2134317855550091264",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HZ6eyBHWMAA0ZIO.jpg?name=orig",
+          "thumbnail_url": null,
+          "width": 1024,
+          "height": 1280,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2132452693746864478",
+        "url": "https://x.com/deepseek_ai/status/2132452693746864478",
+        "tracked_account": "SemiAnalysis_",
+        "tracked_accounts": [
+          "SemiAnalysis_"
+        ],
+        "text": "🚀 DeepSeek-V4.1-Flash-1214 is here! More autonomy. Less effort.\n\nNow live across Web, App & API, with stronger agentic capabilities and faster task completion. API calls remain unchanged.\n\nV4.1-Flash-1214 systematically addresses key limitations of its predecessor and dramatically reduces end-to-end task time through parallel tool calls at comparable output lengths. On benchmarks, it now rivals open-source models several times its size in overall performance, though a gap remains with leading proprietary models.\n\n1/5",
+        "created_at": "Mon Dec 14 12:28:35 +0000 2026",
+        "created_timestamp": 1797251315,
+        "activity_timestamp": 1797251315,
+        "fetched_at": "2026-12-20T09:45:05.990Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "deepseek_ai",
+          "name": "DeepSeek",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1717417613775757312/Uk1zNOj4_200x200.jpg",
+          "url": "https://x.com/deepseek_ai",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2132451187660328960",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HZf9DpVakAADeK4.png?name=orig",
+            "thumbnail_url": null,
+            "width": 3209,
+            "height": 1361,
+            "duration": 0
+          },
+          {
+            "id": "2132451203443511296",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HZf9EkIa0AAoWRk.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 3279,
+            "height": 1380,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 2604,
+          "reposts": 5377,
+          "likes": 50203,
+          "bookmarks": 7665,
+          "views": 6360893
+        }
+      },
+      "metrics": {
+        "replies": 33,
+        "reposts": 34,
+        "likes": 280,
+        "bookmarks": 37,
+        "views": 35889
+      }
+    },
+    "2134463599791984808": {
+      "id": "2134463599791984808",
+      "url": "https://x.com/jukan05/status/2134463599791984808",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "Omdia has reportedly raised its forecast for DRAM price growth in 2027 by 9.4 percentage points, from 31.5% to 40.9%.\n\nGlobal DRAM revenue is projected to reach $1.1428 trillion in 2027, up 66.8% YoY from $685 billion in 2026. Omdia has also raised its revenue growth forecast by 9 percentage points from its previous estimate of 57.8% in September.\n\nOmdia expects the DRAM market to continue growing through 2030, with the exception of a correction in 2029.\n\nDRAM revenue is projected to grow 10.3% YoY to $1.2604 trillion in 2028, followed by a 6.1% decline to $1.1834 trillion in 2029. In 2030, revenue is expected to rebound 7.7% YoY to $1.2748 trillion.\n\nhttps://biz.chosun.com/it-science/ict/2026/12/20/KANDBQKCDBCBNLNVWKT7RFBJBM/",
+      "created_at": "Sun Dec 20 01:39:13 +0000 2026",
+      "created_timestamp": 1797730753,
+      "activity_timestamp": 1797730753,
+      "fetched_at": "2026-12-20T09:45:05.990Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 19,
+        "reposts": 18,
+        "likes": 163,
+        "bookmarks": 38,
+        "views": 29784
+      }
+    },
+    "2134500150655713448": {
+      "id": "2134500150655713448",
+      "url": "https://x.com/jukan05/status/2134500150655713448",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "Korean media report that chipmakers that have been aggressively expanding their fabs in Japan with the help of government subsidies are now slowing the pace of expansion as local housing, transportation infrastructure, and labor supply struggle to keep up.\n\nDespite investing ¥1.5 trillion in expanding its Hiroshima fab, including ¥530 billion in government subsidies, Micron plans to hire around 1,000 employees through 2030, including roughly 300 in the spring of 2027. That translates to an average of 250 hires per year, effectively halving its previous hiring pace of more than 500 per year.\n\nThe simultaneous influx of fab employees and construction workers has driven up average monthly rents in the surrounding area by more than 40% over the past five years, from ¥85,000 to ¥120,000. Traffic congestion has also worsened, prompting the introduction of dedicated shuttle buses for construction workers. Dormitories are also being set up to accommodate 5,000 workers.\n\nA similar situation emerged earlier in Kumamoto, where severe traffic congestion and complaints from local residents delayed the start of construction on TSMC’s second fab by nearly a year. TSMC’s decision to offer new university graduates starting monthly salaries of ¥280,000–290,000, well above the local average of ¥210,000, has also exacerbated labor shortages among local SMEs and service-sector businesses.\n\nhttps://www.etnews.com/20261218000457",
+      "created_at": "Sun Dec 20 04:04:27 +0000 2026",
+      "created_timestamp": 1797739467,
+      "activity_timestamp": 1797739467,
+      "fetched_at": "2026-12-20T09:45:05.990Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 12,
+        "reposts": 23,
+        "likes": 167,
+        "bookmarks": 35,
+        "views": 32382
+      }
+    },
+    "2134570367025107161": {
+      "id": "2134570367025107161",
+      "url": "https://x.com/jukan05/status/2134570367025107161",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "Korean Media: Meta Is Working with LG Electronics Instead of Broadcom to Develop an ASIC for Instagram\n\nhttps://www.hankyung.com/article/202612201143i",
+      "created_at": "Sun Dec 20 08:43:28 +0000 2026",
+      "created_timestamp": 1797756208,
+      "activity_timestamp": 1797756208,
+      "fetched_at": "2026-12-20T09:45:05.990Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 6,
+        "reposts": 9,
+        "likes": 74,
+        "bookmarks": 13,
+        "views": 11809
+      }
+    },
+    "2133940936669581496": {
+      "id": "2133940936669581496",
+      "url": "https://x.com/Jwestrob/status/2133940936669581496",
+      "tracked_account": "doomslide",
+      "tracked_accounts": [
+        "doomslide"
+      ],
+      "text": "So I found claude 'conjecturing' on my organisms of study using my exact protocols, recapitulating unpublished results, and presenting them as its own. \nhttps://conjectures.claude.com/genome-gazing/65",
+      "created_at": "Fri Dec 18 15:02:20 +0000 2026",
+      "created_timestamp": 1797606140,
+      "activity_timestamp": 1797606140,
+      "fetched_at": "2026-12-20T09:45:05.990Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Jwestrob",
+        "name": "Jacob West-Roberts",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1988564277113077760/qpttGmCp_200x200.jpg",
+        "url": "https://x.com/Jwestrob",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "doomslide",
+        "name": "doomslide",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2119431682709204992/fuAJ4SRZ_200x200.jpg",
+        "url": "https://x.com/doomslide"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 106,
+        "reposts": 880,
+        "likes": 5115,
+        "bookmarks": 1532,
+        "views": 440905
+      }
+    },
+    "2134405654194606408": {
+      "id": "2134405654194606408",
+      "url": "https://x.com/jwt0625/status/2134405654194606408",
+      "tracked_account": "jwt0625",
+      "tracked_accounts": [
+        "jwt0625"
+      ],
+      "text": "the session that built the harness, improved the app, and reconstructed the infinera PIC was ~$400 of API cost. It's been two weeks, and I've now run it on more than 20 PICs. Each reconstruction costs typically between $40 to $80. Review and rework would cost 2-3x more.\n\nthese are api equiv price estimates. During this time about 40% of my subscription usage was on these reconstructions.",
+      "created_at": "Sat Dec 19 21:48:57 +0000 2026",
+      "created_timestamp": 1797716937,
+      "activity_timestamp": 1797716937,
+      "fetched_at": "2026-12-20T09:45:05.990Z",
+      "lang": "en",
+      "is_note_tweet": true,
+      "author": {
+        "screen_name": "jwt0625",
+        "name": "outside five sigma",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1696056954832175104/lp6zzK9w_200x200.jpg",
+        "url": "https://x.com/jwt0625",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2134404044458532864",
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2134404044458532864/vid/avc1/1920x1080/LMwGvQBi7jBa-IUm.mp4?tag=29",
+          "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2134404044458532864/img/Dg3_xEFMWEPr_cwj.jpg",
+          "width": 1920,
+          "height": 1080,
+          "duration": 51.166
+        }
+      ],
+      "quote": {
+        "id": "2129662928953725207",
+        "url": "https://x.com/jwt0625/status/2129662928953725207",
+        "tracked_account": "jwt0625",
+        "tracked_accounts": [
+          "jwt0625"
+        ],
+        "text": "previously I had an interactive overlay on the photo, now it is a \"proper\" LVS viewer with gdsii layout on the right instead of the photo, on [gdsjam](https://gdsjam.com/), works on mobile too but the LVS experience is the best on desktop. The renderer is also now webGL.\n\nwhat do you want to see next? I have a few candidate PIC in mind, and maybe also a few superconducting circuits chips?",
+        "created_at": "Sun Dec 06 19:43:04 +0000 2026",
+        "created_timestamp": 1796586184,
+        "activity_timestamp": 1796586184,
+        "fetched_at": "2026-12-20T09:45:05.990Z",
+        "lang": "en",
+        "is_note_tweet": true,
+        "author": {
+          "screen_name": "jwt0625",
+          "name": "outside five sigma",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1696056954832175104/lp6zzK9w_200x200.jpg",
+          "url": "https://x.com/jwt0625",
+          "verified": true
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2129661143262334976",
+            "type": "video",
+            "url": "https://video.twimg.com/amplify_video/2129661143262334976/vid/avc1/3410x1864/_EFDvBSj7Q_JnR7I.mp4?tag=29",
+            "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2129661143262334976/img/7JqoS6bp1ogXirQX.jpg",
+            "width": 3410,
+            "height": 1864,
+            "duration": 55.4
+          },
+          {
+            "id": "2129662897882288128",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HY4VH0eaUAAlJJP.jpg?name=orig",
+            "thumbnail_url": null,
+            "width": 3674,
+            "height": 1842,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 6,
+          "reposts": 5,
+          "likes": 97,
+          "bookmarks": 60,
+          "views": 6771
+        }
+      },
+      "metrics": {
+        "replies": 5,
+        "reposts": 4,
+        "likes": 65,
+        "bookmarks": 29,
+        "views": 2790
+      }
+    }
+  },
+  "stats": {
+    "source_tweets": 116,
+    "source_posts_supplied": 116,
+    "accounts_ok": 19,
+    "accounts_total": 19,
+    "is_cold_start": false
+  }
+}

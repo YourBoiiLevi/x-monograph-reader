@@ -1,13 +1,42 @@
 {
-  "updated_at": "2026-12-20T09:40:32.134Z",
+  "updated_at": "2026-12-20T09:53:55.639Z",
   "latest": {
-    "at": "2026-12-20T09:40:32.134Z",
-    "stage": "error",
-    "status": "failed",
-    "command": "brief",
-    "error": "Only 4/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    "at": "2026-12-20T09:53:55.639Z",
+    "stage": "brief",
+    "status": "ok",
+    "model": "gemini-3.8-flash",
+    "fallback_model": "gemini-3.8-flash",
+    "accounts_total": 19,
+    "accounts_ok": 19,
+    "source_posts": 116,
+    "source_posts_supplied": 116,
+    "cited_posts": 12,
+    "slug": "2026-12-20"
   },
   "history": [
+    {
+      "at": "2026-12-20T09:53:55.639Z",
+      "stage": "brief",
+      "status": "ok",
+      "model": "gemini-3.8-flash",
+      "fallback_model": "gemini-3.8-flash",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "source_posts": 116,
+      "source_posts_supplied": 116,
+      "cited_posts": 12,
+      "slug": "2026-12-20"
+    },
+    {
+      "at": "2026-12-20T09:46:09.483Z",
+      "stage": "fetch",
+      "status": "ok",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "accounts_failed": [],
+      "source_posts": 116,
+      "fetched_at": "2026-12-20T09:45:05.990Z"
+    },
     {
       "at": "2026-12-20T09:40:32.134Z",
       "stage": "error",
@@ -367,29 +396,6 @@
       ],
       "source_posts": 125,
       "fetched_at": "2026-12-15T23:26:57.803Z"
-    },
-    {
-      "at": "2026-12-14T19:48:25.829Z",
-      "stage": "brief",
-      "status": "ok",
-      "model": "gemini-3.8-flash",
-      "fallback_model": "gemini-3.8-flash",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "source_posts": 206,
-      "source_posts_supplied": 206,
-      "cited_posts": 15,
-      "slug": "2026-12-14"
-    },
-    {
-      "at": "2026-12-14T19:38:57.153Z",
-      "stage": "fetch",
-      "status": "ok",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "accounts_failed": [],
-      "source_posts": 206,
-      "fetched_at": "2026-12-14T19:38:19.647Z"
     }
   ]
 }
