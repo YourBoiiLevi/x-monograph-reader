@@ -1,13 +1,20 @@
 {
-  "updated_at": "2026-12-21T11:16:01.566Z",
+  "updated_at": "2026-12-21T11:58:26.058Z",
   "latest": {
-    "at": "2026-12-21T11:16:01.566Z",
+    "at": "2026-12-21T11:58:26.058Z",
     "stage": "error",
     "status": "failed",
-    "command": "brief",
-    "error": "Only 15/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    "command": "fetch",
+    "error": "All account fetches failed; aborting without overwriting state."
   },
   "history": [
+    {
+      "at": "2026-12-21T11:58:26.058Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "fetch",
+      "error": "All account fetches failed; aborting without overwriting state."
+    },
     {
       "at": "2026-12-21T11:16:01.566Z",
       "stage": "error",
@@ -389,19 +396,6 @@
       "status": "failed",
       "command": "brief",
       "error": "Only 17/19 accounts fetched; waiting for a complete source window (minimum 19)."
-    },
-    {
-      "at": "2026-12-16T00:24:03.517Z",
-      "stage": "fetch",
-      "status": "degraded",
-      "accounts_total": 19,
-      "accounts_ok": 17,
-      "accounts_failed": [
-        "SemiAnalysis_",
-        "lithos_graphein"
-      ],
-      "source_posts": 148,
-      "fetched_at": "2026-12-16T00:21:55.149Z"
     }
   ]
 }
