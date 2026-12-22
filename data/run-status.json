@@ -1,13 +1,33 @@
 {
-  "updated_at": "2026-12-21T11:58:26.058Z",
+  "updated_at": "2026-12-22T10:30:53.597Z",
   "latest": {
-    "at": "2026-12-21T11:58:26.058Z",
+    "at": "2026-12-22T10:30:53.597Z",
     "stage": "error",
     "status": "failed",
-    "command": "fetch",
-    "error": "All account fetches failed; aborting without overwriting state."
+    "command": "brief",
+    "error": "Only 17/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-22T10:30:53.597Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 17/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-22T10:30:53.408Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 17,
+      "accounts_failed": [
+        "teortaxesTex",
+        "SemiAnalysis_"
+      ],
+      "source_posts": 219,
+      "fetched_at": "2026-12-22T10:29:21.742Z"
+    },
     {
       "at": "2026-12-21T11:58:26.058Z",
       "stage": "error",
@@ -374,28 +394,6 @@
       "status": "failed",
       "command": "brief",
       "error": "Only 15/19 accounts fetched; waiting for a complete source window (minimum 19)."
-    },
-    {
-      "at": "2026-12-16T14:38:57.328Z",
-      "stage": "fetch",
-      "status": "degraded",
-      "accounts_total": 19,
-      "accounts_ok": 15,
-      "accounts_failed": [
-        "teortaxesTex",
-        "SemiAnalysis_",
-        "lithos_graphein",
-        "Presidentlin"
-      ],
-      "source_posts": 159,
-      "fetched_at": "2026-12-16T14:35:55.116Z"
-    },
-    {
-      "at": "2026-12-16T00:24:03.685Z",
-      "stage": "error",
-      "status": "failed",
-      "command": "brief",
-      "error": "Only 17/19 accounts fetched; waiting for a complete source window (minimum 19)."
     }
   ]
 }
