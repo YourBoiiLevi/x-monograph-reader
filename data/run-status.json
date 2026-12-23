@@ -1,13 +1,39 @@
 {
-  "updated_at": "2026-12-23T10:30:51.536Z",
+  "updated_at": "2026-12-23T11:00:52.813Z",
   "latest": {
-    "at": "2026-12-23T10:30:51.536Z",
+    "at": "2026-12-23T11:00:52.813Z",
     "stage": "error",
     "status": "failed",
     "command": "brief",
-    "error": "Only 8/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    "error": "Only 11/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-23T11:00:52.813Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 11/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-23T11:00:52.541Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 11,
+      "accounts_failed": [
+        "teortaxesTex",
+        "lithos_graphein",
+        "Presidentlin",
+        "AndrewCurran_",
+        "tphuang",
+        "jukan05",
+        "zephyr_z9",
+        "ns123abc"
+      ],
+      "source_posts": 129,
+      "fetched_at": "2026-12-23T10:55:20.829Z"
+    },
     {
       "at": "2026-12-23T10:30:51.536Z",
       "stage": "error",
@@ -384,29 +410,6 @@
       ],
       "source_posts": 9,
       "fetched_at": "2026-12-18T09:50:26.237Z"
-    },
-    {
-      "at": "2026-12-17T10:18:31.904Z",
-      "stage": "brief",
-      "status": "ok",
-      "model": "gemini-3.8-flash",
-      "fallback_model": "gemini-3.8-flash",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "source_posts": 127,
-      "source_posts_supplied": 127,
-      "cited_posts": 12,
-      "slug": "2026-12-17"
-    },
-    {
-      "at": "2026-12-17T10:05:05.824Z",
-      "stage": "fetch",
-      "status": "ok",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "accounts_failed": [],
-      "source_posts": 127,
-      "fetched_at": "2026-12-17T10:04:38.067Z"
     }
   ]
 }
