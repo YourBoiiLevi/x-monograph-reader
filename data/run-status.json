@@ -1,13 +1,42 @@
 {
-  "updated_at": "2026-12-22T11:45:08.018Z",
+  "updated_at": "2026-12-23T10:30:51.536Z",
   "latest": {
-    "at": "2026-12-22T11:45:08.018Z",
+    "at": "2026-12-23T10:30:51.536Z",
     "stage": "error",
     "status": "failed",
-    "command": "fetch",
-    "error": "All account fetches failed; aborting without overwriting state."
+    "command": "brief",
+    "error": "Only 8/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-23T10:30:51.536Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 8/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-23T10:30:51.348Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 8,
+      "accounts_failed": [
+        "teortaxesTex",
+        "SemiAnalysis_",
+        "lithos_graphein",
+        "Presidentlin",
+        "AndrewCurran_",
+        "tphuang",
+        "jukan05",
+        "zephyr_z9",
+        "ns123abc",
+        "synthwavedd",
+        "eliebakouch"
+      ],
+      "source_posts": 93,
+      "fetched_at": "2026-12-23T10:25:17.839Z"
+    },
     {
       "at": "2026-12-22T11:45:08.018Z",
       "stage": "error",
@@ -378,29 +407,6 @@
       "accounts_failed": [],
       "source_posts": 127,
       "fetched_at": "2026-12-17T10:04:38.067Z"
-    },
-    {
-      "at": "2026-12-16T15:28:13.751Z",
-      "stage": "brief",
-      "status": "ok",
-      "model": "gemini-4-hydrogen",
-      "fallback_model": "gemini-3.8-flash",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "source_posts": 204,
-      "source_posts_supplied": 204,
-      "cited_posts": 12,
-      "slug": "2026-12-16"
-    },
-    {
-      "at": "2026-12-16T15:24:30.408Z",
-      "stage": "fetch",
-      "status": "ok",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "accounts_failed": [],
-      "source_posts": 204,
-      "fetched_at": "2026-12-16T15:24:00.877Z"
     }
   ]
 }
