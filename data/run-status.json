@@ -1,13 +1,41 @@
 {
-  "updated_at": "2026-12-24T10:46:11.216Z",
+  "updated_at": "2026-12-24T11:01:12.127Z",
   "latest": {
-    "at": "2026-12-24T10:46:11.216Z",
+    "at": "2026-12-24T11:01:12.127Z",
     "stage": "error",
     "status": "failed",
     "command": "brief",
-    "error": "Only 7/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    "error": "Only 9/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-24T11:01:12.127Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 9/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-24T11:01:11.870Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 9,
+      "accounts_failed": [
+        "teortaxesTex",
+        "SemiAnalysis_",
+        "lithos_graphein",
+        "Presidentlin",
+        "AndrewCurran_",
+        "tphuang",
+        "jukan05",
+        "zephyr_z9",
+        "ns123abc",
+        "doomslide"
+      ],
+      "source_posts": 116,
+      "fetched_at": "2026-12-24T10:55:55.113Z"
+    },
     {
       "at": "2026-12-24T10:46:11.216Z",
       "stage": "error",
@@ -372,34 +400,6 @@
       ],
       "source_posts": 76,
       "fetched_at": "2026-12-19T09:39:14.939Z"
-    },
-    {
-      "at": "2026-12-19T09:30:42.692Z",
-      "stage": "error",
-      "status": "failed",
-      "command": "brief",
-      "error": "Only 9/19 accounts fetched; waiting for a complete source window (minimum 19)."
-    },
-    {
-      "at": "2026-12-19T09:30:42.441Z",
-      "stage": "fetch",
-      "status": "degraded",
-      "accounts_total": 19,
-      "accounts_ok": 9,
-      "accounts_failed": [
-        "teortaxesTex",
-        "SemiAnalysis_",
-        "lithos_graphein",
-        "Presidentlin",
-        "AndrewCurran_",
-        "tphuang",
-        "jukan05",
-        "zephyr_z9",
-        "ns123abc",
-        "synthwavedd"
-      ],
-      "source_posts": 85,
-      "fetched_at": "2026-12-19T09:25:31.136Z"
     }
   ]
 }
