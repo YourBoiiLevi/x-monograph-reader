@@ -1,13 +1,32 @@
 {
-  "updated_at": "2026-12-25T11:15:25.924Z",
+  "updated_at": "2026-12-25T11:32:23.622Z",
   "latest": {
-    "at": "2026-12-25T11:15:25.924Z",
+    "at": "2026-12-25T11:32:23.622Z",
     "stage": "error",
     "status": "failed",
     "command": "brief",
-    "error": "Only 1/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    "error": "Only 18/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-25T11:32:23.622Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 18/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-25T11:32:23.415Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 18,
+      "accounts_failed": [
+        "doomslide"
+      ],
+      "source_posts": 294,
+      "fetched_at": "2026-12-25T11:31:31.891Z"
+    },
     {
       "at": "2026-12-25T11:15:25.924Z",
       "stage": "error",
@@ -385,29 +404,6 @@
       ],
       "source_posts": 42,
       "fetched_at": "2026-12-21T10:52:09.207Z"
-    },
-    {
-      "at": "2026-12-20T09:53:55.639Z",
-      "stage": "brief",
-      "status": "ok",
-      "model": "gemini-3.8-flash",
-      "fallback_model": "gemini-3.8-flash",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "source_posts": 116,
-      "source_posts_supplied": 116,
-      "cited_posts": 12,
-      "slug": "2026-12-20"
-    },
-    {
-      "at": "2026-12-20T09:46:09.483Z",
-      "stage": "fetch",
-      "status": "ok",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "accounts_failed": [],
-      "source_posts": 116,
-      "fetched_at": "2026-12-20T09:45:05.990Z"
     }
   ]
 }
