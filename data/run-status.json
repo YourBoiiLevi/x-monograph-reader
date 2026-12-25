@@ -1,13 +1,49 @@
 {
-  "updated_at": "2026-12-25T10:56:53.649Z",
+  "updated_at": "2026-12-25T11:15:25.924Z",
   "latest": {
-    "at": "2026-12-25T10:56:53.649Z",
+    "at": "2026-12-25T11:15:25.924Z",
     "stage": "error",
     "status": "failed",
     "command": "brief",
     "error": "Only 1/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-25T11:15:25.924Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 1/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-25T11:15:25.659Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 1,
+      "accounts_failed": [
+        "teortaxesTex",
+        "SemiAnalysis_",
+        "lithos_graphein",
+        "Presidentlin",
+        "AndrewCurran_",
+        "tphuang",
+        "zephyr_z9",
+        "ns123abc",
+        "synthwavedd",
+        "eliebakouch",
+        "kalomaze",
+        "xeophon",
+        "willcb",
+        "doomslide",
+        "badlogicgames",
+        "jwt0625",
+        "Lentils80",
+        "dnystedt"
+      ],
+      "source_posts": 20,
+      "fetched_at": "2026-12-25T11:06:18.359Z"
+    },
     {
       "at": "2026-12-25T10:56:53.649Z",
       "stage": "error",
@@ -372,39 +408,6 @@
       "accounts_failed": [],
       "source_posts": 116,
       "fetched_at": "2026-12-20T09:45:05.990Z"
-    },
-    {
-      "at": "2026-12-20T09:40:32.134Z",
-      "stage": "error",
-      "status": "failed",
-      "command": "brief",
-      "error": "Only 4/19 accounts fetched; waiting for a complete source window (minimum 19)."
-    },
-    {
-      "at": "2026-12-20T09:40:31.918Z",
-      "stage": "fetch",
-      "status": "degraded",
-      "accounts_total": 19,
-      "accounts_ok": 4,
-      "accounts_failed": [
-        "Presidentlin",
-        "AndrewCurran_",
-        "tphuang",
-        "jukan05",
-        "zephyr_z9",
-        "ns123abc",
-        "eliebakouch",
-        "kalomaze",
-        "xeophon",
-        "willcb",
-        "doomslide",
-        "badlogicgames",
-        "jwt0625",
-        "Lentils80",
-        "dnystedt"
-      ],
-      "source_posts": 30,
-      "fetched_at": "2026-12-20T09:33:04.383Z"
     }
   ]
 }

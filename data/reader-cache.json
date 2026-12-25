@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25T10:47:41.113Z",
+  "updated_at": "2026-12-25T11:06:18.359Z",
   "retention_days": 7,
-  "count": 1090,
+  "count": 1092,
   "tweets": [
     {
       "id": "2136375319107981686",
@@ -853,6 +853,44 @@
       }
     },
     {
+      "id": "2136321895058522540",
+      "url": "https://x.com/citrini/status/2136321895058522540",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "In honor of the Santa hat being restored to its rightful place atop our logo, we’re offering a Christmas sale until the end of the year. \n\n20% off your subscription forever\n\nMerry Christmas and Happy New Years! \n\nhttps://www.citriniresearch.com/subscribe?coupon=0cee24da",
+      "created_at": "Fri Dec 25 04:43:25 +0000 2026",
+      "created_timestamp": 1798173805,
+      "activity_timestamp": 1798173805,
+      "fetched_at": "2026-12-25T11:06:18.359Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "citrini",
+        "name": "Citrini",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2136158656118902784/HgB6fbNa_200x200.jpg",
+        "url": "https://x.com/citrini",
+        "verified": true
+      },
+      "reposted_by": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 4,
+        "reposts": 6,
+        "likes": 129,
+        "bookmarks": 39,
+        "views": 40836
+      }
+    },
+    {
       "id": "2136317940484182041",
       "url": "https://x.com/teortaxesTex/status/2136317940484182041",
       "tracked_account": "teortaxesTex",
@@ -1261,6 +1299,39 @@
         "likes": 64,
         "bookmarks": 21,
         "views": 9414
+      }
+    },
+    {
+      "id": "2136252365561020870",
+      "url": "https://x.com/jukan05/status/2136252365561020870",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "Merry Christmas!",
+      "created_at": "Fri Dec 25 00:07:08 +0000 2026",
+      "created_timestamp": 1798157228,
+      "activity_timestamp": 1798157228,
+      "fetched_at": "2026-12-25T11:06:18.359Z",
+      "lang": "et",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": true
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 31,
+        "reposts": 3,
+        "likes": 399,
+        "bookmarks": 0,
+        "views": 26942
       }
     },
     {
@@ -3754,7 +3825,7 @@
     {
       "id": "2135950015873081560",
       "url": "https://x.com/jukan05/status/2135950015873081560",
-      "tracked_account": "dnystedt",
+      "tracked_account": "jukan05",
       "tracked_accounts": [
         "dnystedt",
         "jukan05"
@@ -3763,7 +3834,7 @@
       "created_at": "Thu Dec 24 04:05:42 +0000 2026",
       "created_timestamp": 1798085142,
       "activity_timestamp": 1798085142,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -3773,21 +3844,16 @@
         "url": "https://x.com/jukan05",
         "verified": true
       },
-      "reposted_by": {
-        "screen_name": "dnystedt",
-        "name": "Dan Nystedt",
-        "avatar_url": "https://pbs.twimg.com/profile_images/534296422481289217/4qn4a9oA_200x200.jpeg",
-        "url": "https://x.com/dnystedt"
-      },
+      "reposted_by": null,
       "replying_to": null,
       "media": [],
       "quote": null,
       "metrics": {
-        "replies": 17,
-        "reposts": 32,
-        "likes": 231,
-        "bookmarks": 77,
-        "views": 58621
+        "replies": 23,
+        "reposts": 43,
+        "likes": 363,
+        "bookmarks": 116,
+        "views": 111601
       }
     },
     {
@@ -4065,7 +4131,7 @@
       "created_at": "Thu Dec 24 02:31:32 +0000 2026",
       "created_timestamp": 1798079492,
       "activity_timestamp": 1798079492,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -4089,7 +4155,7 @@
         "created_at": "Thu Dec 24 02:24:07 +0000 2026",
         "created_timestamp": 1798079047,
         "activity_timestamp": 1798079047,
-        "fetched_at": "2026-12-24T11:28:31.487Z",
+        "fetched_at": "2026-12-25T11:06:18.359Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -4104,19 +4170,19 @@
         "media": [],
         "quote": null,
         "metrics": {
-          "replies": 23,
-          "reposts": 25,
-          "likes": 303,
-          "bookmarks": 61,
-          "views": 87705
+          "replies": 28,
+          "reposts": 31,
+          "likes": 383,
+          "bookmarks": 78,
+          "views": 127424
         }
       },
       "metrics": {
-        "replies": 13,
+        "replies": 14,
         "reposts": 15,
-        "likes": 197,
-        "bookmarks": 28,
-        "views": 44860
+        "likes": 247,
+        "bookmarks": 34,
+        "views": 59884
       }
     },
     {
@@ -4130,7 +4196,7 @@
       "created_at": "Thu Dec 24 02:24:07 +0000 2026",
       "created_timestamp": 1798079047,
       "activity_timestamp": 1798079047,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -4145,11 +4211,11 @@
       "media": [],
       "quote": null,
       "metrics": {
-        "replies": 23,
-        "reposts": 25,
-        "likes": 303,
-        "bookmarks": 61,
-        "views": 87705
+        "replies": 28,
+        "reposts": 31,
+        "likes": 383,
+        "bookmarks": 78,
+        "views": 127424
       }
     },
     {
@@ -4331,7 +4397,7 @@
       "created_at": "Thu Dec 24 00:52:14 +0000 2026",
       "created_timestamp": 1798073534,
       "activity_timestamp": 1798073534,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -4347,10 +4413,10 @@
       "quote": null,
       "metrics": {
         "replies": 15,
-        "reposts": 19,
-        "likes": 191,
-        "bookmarks": 16,
-        "views": 38603
+        "reposts": 20,
+        "likes": 221,
+        "bookmarks": 18,
+        "views": 46583
       }
     },
     {
@@ -7369,7 +7435,7 @@
       "created_at": "Wed Dec 23 15:07:31 +0000 2026",
       "created_timestamp": 1798038451,
       "activity_timestamp": 1798038451,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -7384,11 +7450,11 @@
       "media": [],
       "quote": null,
       "metrics": {
-        "replies": 78,
-        "reposts": 32,
-        "likes": 812,
-        "bookmarks": 44,
-        "views": 83330
+        "replies": 83,
+        "reposts": 33,
+        "likes": 867,
+        "bookmarks": 47,
+        "views": 92207
       }
     },
     {
@@ -8458,7 +8524,7 @@
     {
       "id": "2135465970013499459",
       "url": "https://x.com/elonmusk/status/2135465970013499459",
-      "tracked_account": "ns123abc",
+      "tracked_account": "jukan05",
       "tracked_accounts": [
         "jukan05",
         "ns123abc"
@@ -8467,7 +8533,7 @@
       "created_at": "Tue Dec 22 20:02:16 +0000 2026",
       "created_timestamp": 1797969736,
       "activity_timestamp": 1798025295,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -8478,20 +8544,20 @@
         "verified": true
       },
       "reposted_by": {
-        "screen_name": "ns123abc",
-        "name": "NIK",
-        "avatar_url": "https://pbs.twimg.com/profile_images/2048822563821035520/7nxCFEnk_200x200.jpg",
-        "url": "https://x.com/ns123abc"
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_200x200.jpg",
+        "url": "https://x.com/jukan05"
       },
       "replying_to": null,
       "media": [],
       "quote": null,
       "metrics": {
-        "replies": 13665,
-        "reposts": 35988,
-        "likes": 305832,
-        "bookmarks": 8857,
-        "views": 8004670
+        "replies": 15016,
+        "reposts": 37341,
+        "likes": 317745,
+        "bookmarks": 9178,
+        "views": 8645174
       }
     },
     {
@@ -10576,7 +10642,7 @@
       "created_at": "Wed Dec 23 09:03:16 +0000 2026",
       "created_timestamp": 1798016596,
       "activity_timestamp": 1798016596,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -10592,10 +10658,10 @@
       "quote": null,
       "metrics": {
         "replies": 32,
-        "reposts": 69,
-        "likes": 702,
-        "bookmarks": 82,
-        "views": 88889
+        "reposts": 70,
+        "likes": 716,
+        "bookmarks": 84,
+        "views": 98195
       }
     },
     {
@@ -10609,7 +10675,7 @@
       "created_at": "Wed Dec 23 08:52:16 +0000 2026",
       "created_timestamp": 1798015936,
       "activity_timestamp": 1798015936,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -10624,11 +10690,11 @@
       "media": [],
       "quote": null,
       "metrics": {
-        "replies": 66,
-        "reposts": 130,
-        "likes": 888,
-        "bookmarks": 182,
-        "views": 178014
+        "replies": 68,
+        "reposts": 131,
+        "likes": 913,
+        "bookmarks": 188,
+        "views": 201848
       }
     },
     {
@@ -11279,7 +11345,7 @@
       "created_at": "Wed Dec 23 04:46:43 +0000 2026",
       "created_timestamp": 1798001203,
       "activity_timestamp": 1798001203,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -11295,10 +11361,10 @@
       "quote": null,
       "metrics": {
         "replies": 59,
-        "reposts": 17,
-        "likes": 574,
-        "bookmarks": 43,
-        "views": 84481
+        "reposts": 18,
+        "likes": 585,
+        "bookmarks": 44,
+        "views": 87794
       }
     },
     {
@@ -11840,7 +11906,7 @@
       "created_at": "Wed Dec 23 02:41:53 +0000 2026",
       "created_timestamp": 1797993713,
       "activity_timestamp": 1797993713,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -11870,11 +11936,11 @@
       ],
       "quote": null,
       "metrics": {
-        "replies": 501,
-        "reposts": 2455,
-        "likes": 11349,
-        "bookmarks": 753,
-        "views": 369737
+        "replies": 518,
+        "reposts": 2507,
+        "likes": 11709,
+        "bookmarks": 770,
+        "views": 390588
       }
     },
     {
@@ -12537,7 +12603,7 @@
       "created_at": "Wed Dec 23 01:34:20 +0000 2026",
       "created_timestamp": 1797989660,
       "activity_timestamp": 1797989660,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -12566,7 +12632,7 @@
         "created_at": "Tue Dec 22 22:37:36 +0000 2026",
         "created_timestamp": 1797979056,
         "activity_timestamp": 1797979056,
-        "fetched_at": "2026-12-24T11:28:31.487Z",
+        "fetched_at": "2026-12-25T11:06:18.359Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -12577,7 +12643,11 @@
           "verified": false
         },
         "reposted_by": null,
-        "replying_to": null,
+        "replying_to": {
+          "screen_name": "saprmarks",
+          "status": "2135505057550602260",
+          "url": "https://x.com/saprmarks/status/2135505057550602260"
+        },
         "media": [
           {
             "id": "2135504589025898496",
@@ -12591,19 +12661,19 @@
         ],
         "quote": null,
         "metrics": {
-          "replies": 1029,
-          "reposts": 2682,
-          "likes": 18241,
-          "bookmarks": 16997,
-          "views": 9237706
+          "replies": 1097,
+          "reposts": 2830,
+          "likes": 19134,
+          "bookmarks": 17769,
+          "views": 9706877
         }
       },
       "metrics": {
-        "replies": 2589,
-        "reposts": 4822,
-        "likes": 47255,
-        "bookmarks": 11084,
-        "views": 7681263
+        "replies": 2713,
+        "reposts": 5062,
+        "likes": 49359,
+        "bookmarks": 11539,
+        "views": 8008993
       }
     },
     {
@@ -12851,7 +12921,7 @@
     {
       "id": "2135538139204829592",
       "url": "https://x.com/jukan05/status/2135538139204829592",
-      "tracked_account": "dnystedt",
+      "tracked_account": "jukan05",
       "tracked_accounts": [
         "dnystedt",
         "jukan05"
@@ -12860,7 +12930,7 @@
       "created_at": "Wed Dec 23 00:49:03 +0000 2026",
       "created_timestamp": 1797986943,
       "activity_timestamp": 1797986943,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -12870,21 +12940,16 @@
         "url": "https://x.com/jukan05",
         "verified": true
       },
-      "reposted_by": {
-        "screen_name": "dnystedt",
-        "name": "Dan Nystedt",
-        "avatar_url": "https://pbs.twimg.com/profile_images/534296422481289217/4qn4a9oA_200x200.jpeg",
-        "url": "https://x.com/dnystedt"
-      },
+      "reposted_by": null,
       "replying_to": null,
       "media": [],
       "quote": null,
       "metrics": {
         "replies": 17,
         "reposts": 44,
-        "likes": 407,
-        "bookmarks": 75,
-        "views": 85830
+        "likes": 410,
+        "bookmarks": 74,
+        "views": 87514
       }
     },
     {
@@ -12898,7 +12963,7 @@
       "created_at": "Wed Dec 23 00:42:29 +0000 2026",
       "created_timestamp": 1797986549,
       "activity_timestamp": 1797986549,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -12927,7 +12992,7 @@
         "created_at": "Tue Dec 22 20:32:30 +0000 2026",
         "created_timestamp": 1797971550,
         "activity_timestamp": 1797971550,
-        "fetched_at": "2026-12-24T11:28:31.487Z",
+        "fetched_at": "2026-12-25T11:06:18.359Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -12963,9 +13028,9 @@
         "metrics": {
           "replies": 28,
           "reposts": 41,
-          "likes": 401,
-          "bookmarks": 119,
-          "views": 108048
+          "likes": 408,
+          "bookmarks": 122,
+          "views": 115693
         }
       },
       "metrics": {
@@ -12973,7 +13038,7 @@
         "reposts": 12,
         "likes": 139,
         "bookmarks": 69,
-        "views": 21555
+        "views": 22158
       }
     },
     {
@@ -13243,7 +13308,7 @@
       "created_at": "Tue Dec 22 23:35:35 +0000 2026",
       "created_timestamp": 1797982535,
       "activity_timestamp": 1797982535,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -13260,9 +13325,9 @@
       "metrics": {
         "replies": 62,
         "reposts": 4,
-        "likes": 293,
-        "bookmarks": 8,
-        "views": 49651
+        "likes": 296,
+        "bookmarks": 7,
+        "views": 51288
       }
     },
     {
@@ -13276,7 +13341,7 @@
       "created_at": "Tue Dec 22 23:22:21 +0000 2026",
       "created_timestamp": 1797981741,
       "activity_timestamp": 1797981741,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -13293,9 +13358,9 @@
       "metrics": {
         "replies": 25,
         "reposts": 29,
-        "likes": 252,
-        "bookmarks": 41,
-        "views": 50163
+        "likes": 255,
+        "bookmarks": 42,
+        "views": 51491
       }
     },
     {
@@ -15746,7 +15811,7 @@
       "created_at": "Tue Dec 22 14:01:03 +0000 2026",
       "created_timestamp": 1797948063,
       "activity_timestamp": 1797948063,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": null,
       "is_note_tweet": false,
       "author": {
@@ -15763,9 +15828,9 @@
       "metrics": {
         "replies": 20,
         "reposts": 19,
-        "likes": 347,
-        "bookmarks": 456,
-        "views": 66908
+        "likes": 349,
+        "bookmarks": 458,
+        "views": 68116
       }
     },
     {
@@ -16123,7 +16188,7 @@
       "created_at": "Tue Dec 22 11:32:18 +0000 2026",
       "created_timestamp": 1797939138,
       "activity_timestamp": 1797939138,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -16147,7 +16212,7 @@
         "created_at": "Mon Dec 21 19:01:19 +0000 2026",
         "created_timestamp": 1797879679,
         "activity_timestamp": 1797879679,
-        "fetched_at": "2026-12-24T11:28:31.487Z",
+        "fetched_at": "2026-12-25T11:06:18.359Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -16162,19 +16227,19 @@
         "media": [],
         "quote": null,
         "metrics": {
-          "replies": 56,
+          "replies": 57,
           "reposts": 4,
-          "likes": 130,
+          "likes": 131,
           "bookmarks": 180,
-          "views": 138338
+          "views": 139575
         }
       },
       "metrics": {
-        "replies": 78,
-        "reposts": 90,
-        "likes": 1141,
+        "replies": 79,
+        "reposts": 91,
+        "likes": 1143,
         "bookmarks": 513,
-        "views": 152204
+        "views": 153499
       }
     },
     {
@@ -16231,7 +16296,7 @@
       "created_at": "Tue Dec 22 11:04:48 +0000 2026",
       "created_timestamp": 1797937488,
       "activity_timestamp": 1797937488,
-      "fetched_at": "2026-12-24T11:28:31.487Z",
+      "fetched_at": "2026-12-25T11:06:18.359Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -16248,9 +16313,9 @@
       "metrics": {
         "replies": 15,
         "reposts": 21,
-        "likes": 226,
+        "likes": 228,
         "bookmarks": 32,
-        "views": 43973
+        "views": 44771
       }
     },
     {
