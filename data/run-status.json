@@ -1,13 +1,49 @@
 {
-  "updated_at": "2026-12-24T11:31:17.102Z",
+  "updated_at": "2026-12-25T10:56:53.649Z",
   "latest": {
-    "at": "2026-12-24T11:31:17.102Z",
+    "at": "2026-12-25T10:56:53.649Z",
     "stage": "error",
     "status": "failed",
     "command": "brief",
-    "error": "Only 15/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    "error": "Only 1/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-25T10:56:53.649Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 1/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-25T10:56:53.444Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 1,
+      "accounts_failed": [
+        "SemiAnalysis_",
+        "lithos_graphein",
+        "Presidentlin",
+        "AndrewCurran_",
+        "tphuang",
+        "jukan05",
+        "zephyr_z9",
+        "ns123abc",
+        "synthwavedd",
+        "eliebakouch",
+        "kalomaze",
+        "xeophon",
+        "willcb",
+        "doomslide",
+        "badlogicgames",
+        "jwt0625",
+        "Lentils80",
+        "dnystedt"
+      ],
+      "source_posts": 19,
+      "fetched_at": "2026-12-25T10:47:41.113Z"
+    },
     {
       "at": "2026-12-24T11:31:17.102Z",
       "stage": "error",
@@ -369,29 +405,6 @@
       ],
       "source_posts": 30,
       "fetched_at": "2026-12-20T09:33:04.383Z"
-    },
-    {
-      "at": "2026-12-19T10:10:32.191Z",
-      "stage": "brief",
-      "status": "ok",
-      "model": "gemini-3.8-flash",
-      "fallback_model": "gemini-3.8-flash",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "source_posts": 230,
-      "source_posts_supplied": 230,
-      "cited_posts": 12,
-      "slug": "2026-12-19"
-    },
-    {
-      "at": "2026-12-19T10:02:13.216Z",
-      "stage": "fetch",
-      "status": "ok",
-      "accounts_total": 19,
-      "accounts_ok": 19,
-      "accounts_failed": [],
-      "source_posts": 230,
-      "fetched_at": "2026-12-19T10:01:43.817Z"
     }
   ]
 }
