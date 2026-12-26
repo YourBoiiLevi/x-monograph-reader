@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T10:17:14.379Z",
+  "updated_at": "2026-12-26T10:37:35.932Z",
   "retention_days": 7,
   "count": 1213,
   "tweets": [
@@ -47,7 +47,7 @@
       "created_at": "Fri Dec 25 18:21:37 +0000 2026",
       "created_timestamp": 1798222897,
       "activity_timestamp": 1798280234,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -69,9 +69,9 @@
       "metrics": {
         "replies": 57,
         "reposts": 46,
-        "likes": 1275,
-        "bookmarks": 75,
-        "views": 26080
+        "likes": 1285,
+        "bookmarks": 77,
+        "views": 26375
       }
     },
     {
@@ -85,7 +85,7 @@
       "created_at": "Fri Dec 25 17:03:59 +0000 2026",
       "created_timestamp": 1798218239,
       "activity_timestamp": 1798280234,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -101,15 +101,19 @@
         "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_200x200.jpg",
         "url": "https://x.com/AndrewCurran_"
       },
-      "replying_to": null,
+      "replying_to": {
+        "screen_name": "elonmusk",
+        "status": "2136222634945790377",
+        "url": "https://x.com/elonmusk/status/2136222634945790377"
+      },
       "media": [],
       "quote": null,
       "metrics": {
-        "replies": 2115,
-        "reposts": 2540,
-        "likes": 39745,
-        "bookmarks": 5044,
-        "views": 6063845
+        "replies": 2124,
+        "reposts": 2558,
+        "likes": 39915,
+        "bookmarks": 5074,
+        "views": 6135817
       }
     },
     {
@@ -622,7 +626,7 @@
       "created_at": "Fri Dec 25 21:00:03 +0000 2026",
       "created_timestamp": 1798232403,
       "activity_timestamp": 1798280234,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -652,11 +656,11 @@
       ],
       "quote": null,
       "metrics": {
-        "replies": 15,
+        "replies": 16,
         "reposts": 24,
-        "likes": 173,
+        "likes": 182,
         "bookmarks": 47,
-        "views": 25812
+        "views": 26303
       }
     },
     {
@@ -670,7 +674,7 @@
       "created_at": "Fri Dec 25 19:36:31 +0000 2026",
       "created_timestamp": 1798227391,
       "activity_timestamp": 1798280234,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -699,7 +703,7 @@
         "created_at": "Fri Dec 25 19:18:23 +0000 2026",
         "created_timestamp": 1798226303,
         "activity_timestamp": 1798226303,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -728,15 +732,15 @@
           "reposts": 3,
           "likes": 19,
           "bookmarks": 8,
-          "views": 5169
+          "views": 5366
         }
       },
       "metrics": {
         "replies": 3,
         "reposts": 9,
-        "likes": 56,
+        "likes": 60,
         "bookmarks": 13,
-        "views": 3970
+        "views": 4158
       }
     },
     {
@@ -750,7 +754,7 @@
       "created_at": "Fri Dec 25 12:00:03 +0000 2026",
       "created_timestamp": 1798200003,
       "activity_timestamp": 1798280234,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -772,9 +776,9 @@
       "metrics": {
         "replies": 3,
         "reposts": 8,
-        "likes": 52,
+        "likes": 55,
         "bookmarks": 11,
-        "views": 3693
+        "views": 3891
       }
     },
     {
@@ -788,7 +792,7 @@
       "created_at": "Fri Dec 25 04:15:35 +0000 2026",
       "created_timestamp": 1798172135,
       "activity_timestamp": 1798280234,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -814,10 +818,10 @@
           "dnystedt"
         ],
         "text": "",
-        "created_at": "Sat, 26 Dec 2026 10:17:14 GMT",
-        "created_timestamp": 1798280234,
-        "activity_timestamp": 1798280234,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "created_at": "Sat, 26 Dec 2026 10:37:35 GMT",
+        "created_timestamp": 1798281455,
+        "activity_timestamp": 1798281455,
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": null,
         "is_note_tweet": false,
         "author": {
@@ -844,7 +848,7 @@
         "reposts": 16,
         "likes": 211,
         "bookmarks": 11,
-        "views": 6765
+        "views": 6777
       }
     },
     {
@@ -858,7 +862,7 @@
       "created_at": "Fri Dec 25 11:28:55 +0000 2026",
       "created_timestamp": 1798198135,
       "activity_timestamp": 1798280234,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -888,11 +892,11 @@
       ],
       "quote": null,
       "metrics": {
-        "replies": 16,
+        "replies": 17,
         "reposts": 15,
-        "likes": 112,
+        "likes": 114,
         "bookmarks": 27,
-        "views": 17791
+        "views": 17962
       }
     },
     {
@@ -1414,7 +1418,7 @@
       "created_at": "Sat Dec 26 06:27:02 +0000 2026",
       "created_timestamp": 1798266422,
       "activity_timestamp": 1798266422,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -1435,10 +1439,10 @@
       "quote": null,
       "metrics": {
         "replies": 0,
-        "reposts": 5,
-        "likes": 14,
-        "bookmarks": 3,
-        "views": 2156
+        "reposts": 6,
+        "likes": 19,
+        "bookmarks": 4,
+        "views": 2509
       }
     },
     {
@@ -1917,7 +1921,7 @@
       "created_at": "Sat Dec 26 03:00:00 +0000 2026",
       "created_timestamp": 1798254000,
       "activity_timestamp": 1798254000,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -1948,10 +1952,10 @@
       "quote": null,
       "metrics": {
         "replies": 5,
-        "reposts": 3,
-        "likes": 38,
-        "bookmarks": 9,
-        "views": 9744
+        "reposts": 4,
+        "likes": 41,
+        "bookmarks": 11,
+        "views": 10047
       }
     },
     {
@@ -2224,7 +2228,7 @@
       "created_at": "Sat Dec 26 01:44:14 +0000 2026",
       "created_timestamp": 1798249454,
       "activity_timestamp": 1798249454,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -2262,7 +2266,7 @@
         "created_at": "Fri Dec 25 23:51:05 +0000 2026",
         "created_timestamp": 1798242665,
         "activity_timestamp": 1798242665,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -2287,11 +2291,11 @@
         ],
         "quote": null,
         "metrics": {
-          "replies": 1169,
-          "reposts": 1192,
-          "likes": 16662,
-          "bookmarks": 1263,
-          "views": 3601091
+          "replies": 1176,
+          "reposts": 1211,
+          "likes": 16905,
+          "bookmarks": 1288,
+          "views": 3686439
         }
       },
       "metrics": {
@@ -2299,7 +2303,7 @@
         "reposts": 1,
         "likes": 19,
         "bookmarks": 1,
-        "views": 3712
+        "views": 3754
       }
     },
     {
@@ -3195,7 +3199,7 @@
       "created_at": "Fri Dec 25 23:51:05 +0000 2026",
       "created_timestamp": 1798242665,
       "activity_timestamp": 1798242665,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -3225,11 +3229,11 @@
       ],
       "quote": null,
       "metrics": {
-        "replies": 1169,
-        "reposts": 1192,
-        "likes": 16662,
-        "bookmarks": 1263,
-        "views": 3601091
+        "replies": 1176,
+        "reposts": 1212,
+        "likes": 16923,
+        "bookmarks": 1289,
+        "views": 3690573
       }
     },
     {
@@ -3544,7 +3548,7 @@
       "created_at": "Fri Dec 25 23:27:03 +0000 2026",
       "created_timestamp": 1798241223,
       "activity_timestamp": 1798241223,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -3565,10 +3569,10 @@
       "quote": null,
       "metrics": {
         "replies": 39,
-        "reposts": 55,
-        "likes": 1313,
-        "bookmarks": 100,
-        "views": 34462
+        "reposts": 56,
+        "likes": 1321,
+        "bookmarks": 102,
+        "views": 34989
       }
     },
     {
@@ -3582,7 +3586,7 @@
       "created_at": "Fri Dec 25 23:17:07 +0000 2026",
       "created_timestamp": 1798240627,
       "activity_timestamp": 1798240627,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -3609,9 +3613,9 @@
       "metrics": {
         "replies": 33,
         "reposts": 18,
-        "likes": 396,
-        "bookmarks": 32,
-        "views": 15373
+        "likes": 398,
+        "bookmarks": 33,
+        "views": 15550
       }
     },
     {
@@ -3706,7 +3710,7 @@
       "created_at": "Fri Dec 25 22:49:38 +0000 2026",
       "created_timestamp": 1798238978,
       "activity_timestamp": 1798238978,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": null,
       "is_note_tweet": false,
       "author": {
@@ -3739,7 +3743,7 @@
         "reposts": 1,
         "likes": 43,
         "bookmarks": 5,
-        "views": 7500
+        "views": 7555
       }
     },
     {
@@ -4472,7 +4476,7 @@
       "created_at": "Fri Dec 25 21:34:30 +0000 2026",
       "created_timestamp": 1798234470,
       "activity_timestamp": 1798234470,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -4515,7 +4519,7 @@
         "created_at": "Fri Dec 25 20:53:23 +0000 2026",
         "created_timestamp": 1798232003,
         "activity_timestamp": 1798232003,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -4526,23 +4530,27 @@
           "verified": true
         },
         "reposted_by": null,
-        "replying_to": null,
+        "replying_to": {
+          "screen_name": "elonmusk",
+          "status": "2136563910790533177",
+          "url": "https://x.com/elonmusk/status/2136563910790533177"
+        },
         "media": [],
         "quote": null,
         "metrics": {
           "replies": 221,
-          "reposts": 275,
-          "likes": 5917,
-          "bookmarks": 483,
-          "views": 1113049
+          "reposts": 276,
+          "likes": 5949,
+          "bookmarks": 485,
+          "views": 1124029
         }
       },
       "metrics": {
         "replies": 44,
         "reposts": 35,
-        "likes": 661,
-        "bookmarks": 149,
-        "views": 41916
+        "likes": 663,
+        "bookmarks": 151,
+        "views": 42196
       }
     },
     {
@@ -4599,7 +4607,7 @@
       "created_at": "Fri Dec 25 20:58:06 +0000 2026",
       "created_timestamp": 1798232286,
       "activity_timestamp": 1798232286,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -4616,9 +4624,9 @@
       "metrics": {
         "replies": 50,
         "reposts": 3,
-        "likes": 279,
+        "likes": 281,
         "bookmarks": 4,
-        "views": 5022
+        "views": 5048
       }
     },
     {
@@ -6317,7 +6325,7 @@
       "created_at": "Thu Dec 24 04:17:45 +0000 2026",
       "created_timestamp": 1798085865,
       "activity_timestamp": 1798198291,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -6356,7 +6364,7 @@
         "created_at": "Thu Dec 24 02:03:47 +0000 2026",
         "created_timestamp": 1798077827,
         "activity_timestamp": 1798077827,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -6375,15 +6383,15 @@
           "reposts": 1138,
           "likes": 7400,
           "bookmarks": 5476,
-          "views": 1984908
+          "views": 1985383
         }
       },
       "metrics": {
         "replies": 86,
         "reposts": 492,
         "likes": 4161,
-        "bookmarks": 1257,
-        "views": 234735
+        "bookmarks": 1256,
+        "views": 234803
       }
     },
     {
@@ -6397,7 +6405,7 @@
       "created_at": "Thu Dec 24 20:44:02 +0000 2026",
       "created_timestamp": 1798145042,
       "activity_timestamp": 1798198291,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -6419,9 +6427,9 @@
       "metrics": {
         "replies": 41,
         "reposts": 130,
-        "likes": 5272,
+        "likes": 5276,
         "bookmarks": 370,
-        "views": 137348
+        "views": 137436
       }
     },
     {
@@ -6435,7 +6443,7 @@
       "created_at": "Thu Dec 24 05:17:25 +0000 2026",
       "created_timestamp": 1798089445,
       "activity_timestamp": 1798198291,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -6467,9 +6475,9 @@
       "metrics": {
         "replies": 89,
         "reposts": 310,
-        "likes": 2273,
-        "bookmarks": 2174,
-        "views": 330743
+        "likes": 2275,
+        "bookmarks": 2175,
+        "views": 330960
       }
     },
     {
@@ -6483,7 +6491,7 @@
       "created_at": "Thu Dec 24 19:39:06 +0000 2026",
       "created_timestamp": 1798141146,
       "activity_timestamp": 1798198291,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -6506,8 +6514,8 @@
         "replies": 40,
         "reposts": 78,
         "likes": 1445,
-        "bookmarks": 369,
-        "views": 75826
+        "bookmarks": 368,
+        "views": 75850
       }
     },
     {
@@ -7548,7 +7556,7 @@
       "created_at": "Thu Dec 24 13:15:00 +0000 2026",
       "created_timestamp": 1798118100,
       "activity_timestamp": 1798198291,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -7582,7 +7590,7 @@
         "reposts": 11,
         "likes": 123,
         "bookmarks": 11,
-        "views": 36837
+        "views": 36867
       }
     },
     {
@@ -7596,7 +7604,7 @@
       "created_at": "Thu Dec 24 16:28:54 +0000 2026",
       "created_timestamp": 1798129734,
       "activity_timestamp": 1798198291,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -7625,7 +7633,7 @@
         "created_at": "Wed Dec 23 18:21:50 +0000 2026",
         "created_timestamp": 1798050110,
         "activity_timestamp": 1798050110,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -7644,7 +7652,7 @@
           "reposts": 28,
           "likes": 256,
           "bookmarks": 74,
-          "views": 48747
+          "views": 48772
         }
       },
       "metrics": {
@@ -7652,7 +7660,7 @@
         "reposts": 28,
         "likes": 205,
         "bookmarks": 38,
-        "views": 19594
+        "views": 19613
       }
     },
     {
@@ -7962,7 +7970,7 @@
       "created_at": "Fri Dec 25 09:34:25 +0000 2026",
       "created_timestamp": 1798191265,
       "activity_timestamp": 1798191265,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -7981,7 +7989,7 @@
         "reposts": 3,
         "likes": 24,
         "bookmarks": 3,
-        "views": 4663
+        "views": 4673
       }
     },
     {
@@ -7995,7 +8003,7 @@
       "created_at": "Fri Dec 25 09:29:43 +0000 2026",
       "created_timestamp": 1798190983,
       "activity_timestamp": 1798190983,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -8014,7 +8022,7 @@
         "reposts": 7,
         "likes": 39,
         "bookmarks": 4,
-        "views": 4313
+        "views": 4323
       }
     },
     {
@@ -8028,7 +8036,7 @@
       "created_at": "Fri Dec 25 09:28:56 +0000 2026",
       "created_timestamp": 1798190936,
       "activity_timestamp": 1798190936,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -8047,7 +8055,7 @@
         "reposts": 6,
         "likes": 22,
         "bookmarks": 4,
-        "views": 3885
+        "views": 3893
       }
     },
     {
@@ -8061,7 +8069,7 @@
       "created_at": "Fri Dec 25 09:25:24 +0000 2026",
       "created_timestamp": 1798190724,
       "activity_timestamp": 1798190724,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -8084,7 +8092,7 @@
         "reposts": 0,
         "likes": 9,
         "bookmarks": 2,
-        "views": 3039
+        "views": 3046
       }
     },
     {
@@ -8098,7 +8106,7 @@
       "created_at": "Fri Dec 25 09:25:12 +0000 2026",
       "created_timestamp": 1798190712,
       "activity_timestamp": 1798190712,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -8117,7 +8125,7 @@
         "reposts": 31,
         "likes": 182,
         "bookmarks": 40,
-        "views": 17346
+        "views": 17385
       }
     },
     {
@@ -8131,7 +8139,7 @@
       "created_at": "Fri Dec 25 09:24:34 +0000 2026",
       "created_timestamp": 1798190674,
       "activity_timestamp": 1798190674,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -8150,7 +8158,7 @@
         "reposts": 6,
         "likes": 40,
         "bookmarks": 9,
-        "views": 5484
+        "views": 5494
       }
     },
     {
@@ -8613,7 +8621,7 @@
       "created_at": "Fri Dec 25 08:11:44 +0000 2026",
       "created_timestamp": 1798186304,
       "activity_timestamp": 1798186304,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -8637,7 +8645,7 @@
         "created_at": "Wed Jun 09 15:07:36 +0000 2021",
         "created_timestamp": 1623251256,
         "activity_timestamp": 1623251256,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -8664,7 +8672,7 @@
         "reposts": 11,
         "likes": 147,
         "bookmarks": 11,
-        "views": 4656
+        "views": 4667
       }
     },
     {
@@ -9218,7 +9226,7 @@
       "created_at": "Fri Dec 25 07:03:06 +0000 2026",
       "created_timestamp": 1798182186,
       "activity_timestamp": 1798182186,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -9237,7 +9245,7 @@
         "reposts": 24,
         "likes": 1021,
         "bookmarks": 47,
-        "views": 31806
+        "views": 31855
       }
     },
     {
@@ -10538,7 +10546,7 @@
       "created_at": "Fri Dec 25 04:01:10 +0000 2026",
       "created_timestamp": 1798171270,
       "activity_timestamp": 1798171270,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -10558,11 +10566,11 @@
       "media": [],
       "quote": null,
       "metrics": {
-        "replies": 1310,
-        "reposts": 6733,
-        "likes": 45233,
-        "bookmarks": 7540,
-        "views": 3907918
+        "replies": 1315,
+        "reposts": 6757,
+        "likes": 45376,
+        "bookmarks": 7577,
+        "views": 3930604
       }
     },
     {
@@ -10774,7 +10782,7 @@
       "created_at": "Fri Dec 25 03:02:01 +0000 2026",
       "created_timestamp": 1798167721,
       "activity_timestamp": 1798167721,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -10803,7 +10811,7 @@
         "created_at": "Thu Dec 24 20:59:00 +0000 2026",
         "created_timestamp": 1798145940,
         "activity_timestamp": 1798145940,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "ja",
         "is_note_tweet": false,
         "author": {
@@ -10831,8 +10839,8 @@
           "replies": 91,
           "reposts": 295,
           "likes": 2062,
-          "bookmarks": 1100,
-          "views": 855108
+          "bookmarks": 1099,
+          "views": 855508
         }
       },
       "metrics": {
@@ -10840,7 +10848,7 @@
         "reposts": 15,
         "likes": 119,
         "bookmarks": 136,
-        "views": 13197
+        "views": 13228
       }
     },
     {
@@ -11024,7 +11032,7 @@
       "created_at": "Fri Dec 25 00:15:23 +0000 2026",
       "created_timestamp": 1798157723,
       "activity_timestamp": 1798157723,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": null,
       "is_note_tweet": false,
       "author": {
@@ -11048,7 +11056,7 @@
         "created_at": "Fri Dec 25 00:05:48 +0000 2026",
         "created_timestamp": 1798157148,
         "activity_timestamp": 1798157148,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "lt",
         "is_note_tweet": false,
         "author": {
@@ -11059,23 +11067,27 @@
           "verified": true
         },
         "reposted_by": null,
-        "replying_to": null,
+        "replying_to": {
+          "screen_name": "elonmusk",
+          "status": "2136251151515300060",
+          "url": "https://x.com/elonmusk/status/2136251151515300060"
+        },
         "media": [],
         "quote": null,
         "metrics": {
           "replies": 1111,
           "reposts": 1111,
-          "likes": 11437,
-          "bookmarks": 411,
-          "views": 727888
+          "likes": 11448,
+          "bookmarks": 413,
+          "views": 729356
         }
       },
       "metrics": {
         "replies": 2,
         "reposts": 3,
-        "likes": 76,
+        "likes": 77,
         "bookmarks": 2,
-        "views": 4121
+        "views": 4124
       }
     },
     {
@@ -11122,7 +11134,7 @@
       "created_at": "Fri Dec 25 00:05:48 +0000 2026",
       "created_timestamp": 1798157148,
       "activity_timestamp": 1798157148,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "lt",
       "is_note_tweet": false,
       "author": {
@@ -11138,15 +11150,19 @@
         "avatar_url": "https://pbs.twimg.com/profile_images/2048822563821035520/7nxCFEnk_200x200.jpg",
         "url": "https://x.com/ns123abc"
       },
-      "replying_to": null,
+      "replying_to": {
+        "screen_name": "elonmusk",
+        "status": "2136251151515300060",
+        "url": "https://x.com/elonmusk/status/2136251151515300060"
+      },
       "media": [],
       "quote": null,
       "metrics": {
         "replies": 1111,
         "reposts": 1111,
-        "likes": 11437,
-        "bookmarks": 411,
-        "views": 727888
+        "likes": 11448,
+        "bookmarks": 413,
+        "views": 729356
       }
     },
     {
@@ -11217,7 +11233,7 @@
       "created_at": "Thu Dec 24 23:57:44 +0000 2026",
       "created_timestamp": 1798156664,
       "activity_timestamp": 1798156664,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -11251,7 +11267,7 @@
         "created_at": "Thu Dec 24 03:17:19 +0000 2026",
         "created_timestamp": 1798082239,
         "activity_timestamp": 1798082239,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -11279,16 +11295,16 @@
           "replies": 71,
           "reposts": 63,
           "likes": 725,
-          "bookmarks": 213,
-          "views": 89069
+          "bookmarks": 214,
+          "views": 89110
         }
       },
       "metrics": {
         "replies": 31,
         "reposts": 44,
-        "likes": 708,
+        "likes": 709,
         "bookmarks": 133,
-        "views": 32864
+        "views": 32900
       }
     },
     {
@@ -11516,7 +11532,7 @@
       "created_at": "Thu Dec 24 22:39:30 +0000 2026",
       "created_timestamp": 1798151970,
       "activity_timestamp": 1798151970,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -11540,7 +11556,7 @@
         "created_at": "Thu Dec 24 22:08:59 +0000 2026",
         "created_timestamp": 1798150139,
         "activity_timestamp": 1798150139,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -11555,11 +11571,11 @@
         "media": [],
         "quote": null,
         "metrics": {
-          "replies": 3483,
-          "reposts": 3387,
-          "likes": 57691,
-          "bookmarks": 4018,
-          "views": 8698596
+          "replies": 3487,
+          "reposts": 3393,
+          "likes": 57792,
+          "bookmarks": 4029,
+          "views": 8714091
         }
       },
       "metrics": {
@@ -11567,7 +11583,7 @@
         "reposts": 13,
         "likes": 443,
         "bookmarks": 23,
-        "views": 28309
+        "views": 28328
       }
     },
     {
@@ -11783,7 +11799,7 @@
       "created_at": "Thu Dec 24 21:55:20 +0000 2026",
       "created_timestamp": 1798149320,
       "activity_timestamp": 1798149320,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -11802,7 +11818,7 @@
         "reposts": 5,
         "likes": 138,
         "bookmarks": 5,
-        "views": 12832
+        "views": 12844
       }
     },
     {
@@ -11816,7 +11832,7 @@
       "created_at": "Thu Dec 24 21:35:18 +0000 2026",
       "created_timestamp": 1798148118,
       "activity_timestamp": 1798148118,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -11844,7 +11860,7 @@
         "created_at": "Thu Dec 24 19:16:24 +0000 2026",
         "created_timestamp": 1798139784,
         "activity_timestamp": 1798139784,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -11855,7 +11871,11 @@
           "verified": true
         },
         "reposted_by": null,
-        "replying_to": null,
+        "replying_to": {
+          "screen_name": "happysmash27",
+          "status": "2136061295434911813",
+          "url": "https://x.com/happysmash27/status/2136061295434911813"
+        },
         "media": [],
         "quote": null,
         "metrics": {
@@ -11863,7 +11883,7 @@
           "reposts": 9,
           "likes": 284,
           "bookmarks": 35,
-          "views": 31726
+          "views": 31746
         }
       },
       "metrics": {
@@ -11885,7 +11905,7 @@
       "created_at": "Thu Dec 24 21:29:52 +0000 2026",
       "created_timestamp": 1798147792,
       "activity_timestamp": 1798147792,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -11922,7 +11942,7 @@
       "created_at": "Thu Dec 24 21:19:31 +0000 2026",
       "created_timestamp": 1798147171,
       "activity_timestamp": 1798147171,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -11956,7 +11976,7 @@
         "created_at": "Thu Dec 24 20:36:56 +0000 2026",
         "created_timestamp": 1798144616,
         "activity_timestamp": 1798144616,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -11975,7 +11995,7 @@
           "reposts": 5,
           "likes": 172,
           "bookmarks": 13,
-          "views": 41903
+          "views": 41925
         }
       },
       "metrics": {
@@ -11983,7 +12003,7 @@
         "reposts": 26,
         "likes": 783,
         "bookmarks": 114,
-        "views": 54929
+        "views": 54961
       }
     },
     {
@@ -13839,7 +13859,7 @@
       "created_at": "Wed Dec 23 21:57:51 +0000 2026",
       "created_timestamp": 1798063071,
       "activity_timestamp": 1798111711,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -13863,7 +13883,7 @@
         "reposts": 149,
         "likes": 1101,
         "bookmarks": 81,
-        "views": 24480
+        "views": 24486
       }
     },
     {
@@ -13877,7 +13897,7 @@
       "created_at": "Wed Dec 23 17:58:59 +0000 2026",
       "created_timestamp": 1798048739,
       "activity_timestamp": 1798111711,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -13916,7 +13936,7 @@
         "created_at": "Wed Dec 23 08:34:39 +0000 2026",
         "created_timestamp": 1798014879,
         "activity_timestamp": 1798014879,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -13933,9 +13953,9 @@
         "metrics": {
           "replies": 265,
           "reposts": 469,
-          "likes": 5319,
+          "likes": 5320,
           "bookmarks": 4345,
-          "views": 1020189
+          "views": 1020348
         }
       },
       "metrics": {
@@ -13957,7 +13977,7 @@
       "created_at": "Wed Dec 23 17:50:25 +0000 2026",
       "created_timestamp": 1798048225,
       "activity_timestamp": 1798111711,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -13986,7 +14006,7 @@
         "created_at": "Wed Dec 23 13:10:00 +0000 2026",
         "created_timestamp": 1798031400,
         "activity_timestamp": 1798031400,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -14013,9 +14033,9 @@
         "metrics": {
           "replies": 277,
           "reposts": 183,
-          "likes": 5843,
+          "likes": 5844,
           "bookmarks": 663,
-          "views": 590557
+          "views": 590704
         }
       },
       "metrics": {
@@ -14465,7 +14485,7 @@
       "created_at": "Wed Dec 23 10:21:01 +0000 2026",
       "created_timestamp": 1798021261,
       "activity_timestamp": 1798108786,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -14504,7 +14524,7 @@
         "created_at": "Mon Nov 16 14:51:51 +0000 2026",
         "created_timestamp": 1794840711,
         "activity_timestamp": 1794840711,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -14523,7 +14543,7 @@
           "reposts": 4,
           "likes": 23,
           "bookmarks": 7,
-          "views": 9609
+          "views": 9610
         }
       },
       "metrics": {
@@ -14531,7 +14551,7 @@
         "reposts": 13,
         "likes": 39,
         "bookmarks": 27,
-        "views": 8041
+        "views": 8042
       }
     },
     {
@@ -15639,7 +15659,7 @@
       "created_at": "Thu Dec 24 06:50:31 +0000 2026",
       "created_timestamp": 1798095031,
       "activity_timestamp": 1798095031,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -15658,7 +15678,7 @@
         "reposts": 6,
         "likes": 42,
         "bookmarks": 8,
-        "views": 4988
+        "views": 4994
       }
     },
     {
@@ -15672,7 +15692,7 @@
       "created_at": "Thu Dec 24 06:49:37 +0000 2026",
       "created_timestamp": 1798094977,
       "activity_timestamp": 1798094977,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -15691,7 +15711,7 @@
         "reposts": 10,
         "likes": 42,
         "bookmarks": 9,
-        "views": 9206
+        "views": 9211
       }
     },
     {
@@ -15705,7 +15725,7 @@
       "created_at": "Thu Dec 24 05:30:52 +0000 2026",
       "created_timestamp": 1798090252,
       "activity_timestamp": 1798090252,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "ja",
       "is_note_tweet": false,
       "author": {
@@ -15739,7 +15759,7 @@
         "reposts": 12,
         "likes": 34,
         "bookmarks": 2,
-        "views": 4118
+        "views": 4121
       }
     },
     {
@@ -15897,7 +15917,7 @@
       "created_at": "Thu Dec 24 04:33:39 +0000 2026",
       "created_timestamp": 1798086819,
       "activity_timestamp": 1798086819,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -15919,9 +15939,9 @@
       "metrics": {
         "replies": 357,
         "reposts": 494,
-        "likes": 6101,
+        "likes": 6105,
         "bookmarks": 835,
-        "views": 451353
+        "views": 451621
       }
     },
     {
@@ -16214,7 +16234,7 @@
       "created_at": "Thu Dec 24 03:13:10 +0000 2026",
       "created_timestamp": 1798081990,
       "activity_timestamp": 1798081990,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -16238,7 +16258,7 @@
         "reposts": 67,
         "likes": 418,
         "bookmarks": 59,
-        "views": 36110
+        "views": 36156
       }
     },
     {
@@ -16252,7 +16272,7 @@
       "created_at": "Thu Dec 24 03:02:14 +0000 2026",
       "created_timestamp": 1798081334,
       "activity_timestamp": 1798081334,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -16286,7 +16306,7 @@
         "created_at": "Thu Dec 24 02:10:09 +0000 2026",
         "created_timestamp": 1798078209,
         "activity_timestamp": 1798078209,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -16305,7 +16325,7 @@
           "reposts": 45,
           "likes": 346,
           "bookmarks": 128,
-          "views": 52609
+          "views": 52637
         }
       },
       "metrics": {
@@ -16313,7 +16333,7 @@
         "reposts": 24,
         "likes": 187,
         "bookmarks": 32,
-        "views": 8548
+        "views": 8549
       }
     },
     {
@@ -16847,7 +16867,7 @@
       "created_at": "Thu Dec 24 00:43:39 +0000 2026",
       "created_timestamp": 1798073019,
       "activity_timestamp": 1798073019,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -17554,7 +17574,7 @@
       "created_at": "Wed Dec 23 22:06:13 +0000 2026",
       "created_timestamp": 1798063573,
       "activity_timestamp": 1798063573,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -17588,7 +17608,7 @@
         "created_at": "Wed Dec 23 20:56:00 +0000 2026",
         "created_timestamp": 1798059360,
         "activity_timestamp": 1798059360,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -17603,11 +17623,11 @@
         "media": [],
         "quote": null,
         "metrics": {
-          "replies": 10932,
+          "replies": 10933,
           "reposts": 7024,
-          "likes": 53733,
+          "likes": 53744,
           "bookmarks": 24091,
-          "views": 15605328
+          "views": 15610159
         }
       },
       "metrics": {
@@ -17615,7 +17635,7 @@
         "reposts": 92,
         "likes": 659,
         "bookmarks": 83,
-        "views": 25185
+        "views": 25192
       }
     },
     {
@@ -17979,7 +17999,7 @@
       "created_at": "Wed Dec 23 19:45:56 +0000 2026",
       "created_timestamp": 1798055156,
       "activity_timestamp": 1798055156,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -18013,7 +18033,7 @@
         "created_at": "Tue Dec 22 18:00:32 +0000 2026",
         "created_timestamp": 1797962432,
         "activity_timestamp": 1797962432,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -18038,11 +18058,11 @@
         ],
         "quote": null,
         "metrics": {
-          "replies": 1667,
-          "reposts": 391,
-          "likes": 1937,
+          "replies": 1669,
+          "reposts": 392,
+          "likes": 1938,
           "bookmarks": 424,
-          "views": 960788
+          "views": 961181
         }
       },
       "metrics": {
@@ -18050,7 +18070,7 @@
         "reposts": 69,
         "likes": 758,
         "bookmarks": 32,
-        "views": 14842
+        "views": 14846
       }
     },
     {
@@ -21330,7 +21350,7 @@
       "created_at": "Tue Dec 22 21:45:25 +0000 2026",
       "created_timestamp": 1797975925,
       "activity_timestamp": 1798025295,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -21369,11 +21389,11 @@
       ],
       "quote": null,
       "metrics": {
-        "replies": 2373,
-        "reposts": 14399,
-        "likes": 84961,
-        "bookmarks": 6204,
-        "views": 5294072
+        "replies": 2374,
+        "reposts": 14398,
+        "likes": 84965,
+        "bookmarks": 6205,
+        "views": 5295671
       }
     },
     {
@@ -23541,7 +23561,7 @@
       "created_at": "Wed Dec 23 08:08:55 +0000 2026",
       "created_timestamp": 1798013335,
       "activity_timestamp": 1798013335,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -23565,7 +23585,7 @@
         "created_at": "Tue Dec 22 21:45:25 +0000 2026",
         "created_timestamp": 1797975925,
         "activity_timestamp": 1797975925,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -23599,11 +23619,11 @@
         ],
         "quote": null,
         "metrics": {
-          "replies": 2373,
-          "reposts": 14399,
-          "likes": 84961,
-          "bookmarks": 6204,
-          "views": 5294072
+          "replies": 2374,
+          "reposts": 14398,
+          "likes": 84965,
+          "bookmarks": 6205,
+          "views": 5295671
         }
       },
       "metrics": {
@@ -23925,7 +23945,7 @@
       "created_at": "Wed Dec 23 05:40:27 +0000 2026",
       "created_timestamp": 1798004427,
       "activity_timestamp": 1798004427,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -25536,7 +25556,7 @@
       "created_at": "Wed Dec 23 01:09:01 +0000 2026",
       "created_timestamp": 1797988141,
       "activity_timestamp": 1797988141,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -25552,15 +25572,19 @@
         "avatar_url": "https://pbs.twimg.com/profile_images/2048822563821035520/7nxCFEnk_200x200.jpg",
         "url": "https://x.com/ns123abc"
       },
-      "replying_to": null,
+      "replying_to": {
+        "screen_name": "karpathy",
+        "status": "2135423469009678683",
+        "url": "https://x.com/karpathy/status/2135423469009678683"
+      },
       "media": [],
       "quote": null,
       "metrics": {
         "replies": 180,
         "reposts": 508,
-        "likes": 6973,
+        "likes": 6974,
         "bookmarks": 786,
-        "views": 341667
+        "views": 341808
       }
     },
     {
@@ -65465,7 +65489,7 @@
       "created_at": "Sun Nov 29 15:25:28 +0000 2026",
       "created_timestamp": 1795965928,
       "activity_timestamp": 1795965928,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": null,
       "is_note_tweet": false,
       "author": {
@@ -65493,7 +65517,7 @@
         "created_at": "Fri Sep 11 22:17:04 +0000 2026",
         "created_timestamp": 1789165024,
         "activity_timestamp": 1789165024,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -65522,7 +65546,7 @@
           "reposts": 26,
           "likes": 518,
           "bookmarks": 105,
-          "views": 143419
+          "views": 143420
         }
       },
       "metrics": {
@@ -65544,7 +65568,7 @@
       "created_at": "Sun Nov 29 15:25:26 +0000 2026",
       "created_timestamp": 1795965926,
       "activity_timestamp": 1795965926,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -65605,7 +65629,7 @@
         "created_at": "Sun Nov 29 12:08:28 +0000 2026",
         "created_timestamp": 1795954108,
         "activity_timestamp": 1795954108,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -65643,7 +65667,7 @@
           "reposts": 214,
           "likes": 2724,
           "bookmarks": 529,
-          "views": 295556
+          "views": 295558
         }
       },
       "metrics": {
@@ -65665,7 +65689,7 @@
       "created_at": "Wed Nov 25 19:22:42 +0000 2026",
       "created_timestamp": 1795634562,
       "activity_timestamp": 1795879398,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -65699,7 +65723,7 @@
         "reposts": 18,
         "likes": 424,
         "bookmarks": 64,
-        "views": 35199
+        "views": 35204
       }
     },
     {
@@ -65713,7 +65737,7 @@
       "created_at": "Wed Nov 25 13:27:02 +0000 2026",
       "created_timestamp": 1795613222,
       "activity_timestamp": 1795879398,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -65747,7 +65771,7 @@
         "reposts": 33,
         "likes": 1367,
         "bookmarks": 349,
-        "views": 66439
+        "views": 66440
       }
     },
     {
@@ -65761,7 +65785,7 @@
       "created_at": "Mon Nov 23 16:06:36 +0000 2026",
       "created_timestamp": 1795449996,
       "activity_timestamp": 1795879398,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -65809,7 +65833,7 @@
       "created_at": "Fri Nov 20 15:19:25 +0000 2026",
       "created_timestamp": 1795187965,
       "activity_timestamp": 1795879398,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": null,
       "is_note_tweet": false,
       "author": {
@@ -65848,7 +65872,7 @@
         "created_at": "Fri Nov 20 14:51:50 +0000 2026",
         "created_timestamp": 1795186310,
         "activity_timestamp": 1795186310,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -65877,7 +65901,7 @@
           "reposts": 570,
           "likes": 6170,
           "bookmarks": 1057,
-          "views": 679538
+          "views": 679541
         }
       },
       "metrics": {
@@ -65899,7 +65923,7 @@
       "created_at": "Fri Nov 20 01:31:41 +0000 2026",
       "created_timestamp": 1795138301,
       "activity_timestamp": 1795879398,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -65938,7 +65962,7 @@
         "created_at": "Tue Nov 17 01:38:40 +0000 2026",
         "created_timestamp": 1794879520,
         "activity_timestamp": 1794879520,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -65989,7 +66013,7 @@
       "created_at": "Thu Nov 19 16:02:33 +0000 2026",
       "created_timestamp": 1795104153,
       "activity_timestamp": 1795879398,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -66023,7 +66047,7 @@
         "reposts": 10,
         "likes": 427,
         "bookmarks": 23,
-        "views": 28165
+        "views": 28166
       }
     },
     {
@@ -66037,7 +66061,7 @@
       "created_at": "Wed Nov 18 18:18:01 +0000 2026",
       "created_timestamp": 1795025881,
       "activity_timestamp": 1795879398,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -66085,7 +66109,7 @@
       "created_at": "Wed Nov 18 08:05:59 +0000 2026",
       "created_timestamp": 1794989159,
       "activity_timestamp": 1795879398,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -66124,7 +66148,7 @@
         "created_at": "Wed Nov 18 06:14:20 +0000 2026",
         "created_timestamp": 1794982460,
         "activity_timestamp": 1794982460,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": null,
         "is_note_tweet": false,
         "author": {
@@ -66153,7 +66177,7 @@
           "reposts": 2,
           "likes": 70,
           "bookmarks": 6,
-          "views": 46875
+          "views": 46876
         }
       },
       "metrics": {
@@ -66161,7 +66185,7 @@
         "reposts": 40,
         "likes": 851,
         "bookmarks": 80,
-        "views": 149378
+        "views": 149379
       }
     },
     {
@@ -66175,7 +66199,7 @@
       "created_at": "Tue Nov 17 21:42:57 +0000 2026",
       "created_timestamp": 1794951777,
       "activity_timestamp": 1795879398,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": true,
       "author": {
@@ -66241,7 +66265,7 @@
       "created_at": "Tue Nov 17 18:02:17 +0000 2026",
       "created_timestamp": 1794938537,
       "activity_timestamp": 1795879398,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -66280,7 +66304,7 @@
         "created_at": "Tue Nov 17 17:45:58 +0000 2026",
         "created_timestamp": 1794937558,
         "activity_timestamp": 1794937558,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -66340,7 +66364,7 @@
       "created_at": "Sat Nov 21 19:15:14 +0000 2026",
       "created_timestamp": 1795288514,
       "activity_timestamp": 1795288514,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -66364,7 +66388,7 @@
         "created_at": "Sat Nov 21 18:19:28 +0000 2026",
         "created_timestamp": 1795285168,
         "activity_timestamp": 1795285168,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": true,
         "author": {
@@ -66405,7 +66429,7 @@
       "created_at": "Thu Nov 19 21:27:50 +0000 2026",
       "created_timestamp": 1795123670,
       "activity_timestamp": 1795123670,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -66438,7 +66462,7 @@
       "created_at": "Thu Nov 19 05:23:09 +0000 2026",
       "created_timestamp": 1795065789,
       "activity_timestamp": 1795065789,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -66481,7 +66505,7 @@
       "created_at": "Thu Nov 19 01:37:58 +0000 2026",
       "created_timestamp": 1795052278,
       "activity_timestamp": 1795052278,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -66515,7 +66539,7 @@
         "created_at": "Thu Nov 19 01:26:13 +0000 2026",
         "created_timestamp": 1795051573,
         "activity_timestamp": 1795051573,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
@@ -66566,7 +66590,7 @@
       "created_at": "Thu Nov 19 01:26:13 +0000 2026",
       "created_timestamp": 1795051573,
       "activity_timestamp": 1795051573,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -66609,7 +66633,7 @@
       "created_at": "Wed Nov 18 22:22:16 +0000 2026",
       "created_timestamp": 1795040536,
       "activity_timestamp": 1795040536,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -66661,7 +66685,7 @@
       "created_at": "Wed Nov 18 21:30:54 +0000 2026",
       "created_timestamp": 1795037454,
       "activity_timestamp": 1795037454,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -66704,7 +66728,7 @@
       "created_at": "Wed Nov 18 20:46:24 +0000 2026",
       "created_timestamp": 1795034784,
       "activity_timestamp": 1795034784,
-      "fetched_at": "2026-12-26T10:17:14.379Z",
+      "fetched_at": "2026-12-26T10:37:35.932Z",
       "lang": "en",
       "is_note_tweet": false,
       "author": {
@@ -66728,7 +66752,7 @@
         "created_at": "Wed Nov 18 20:45:21 +0000 2026",
         "created_timestamp": 1795034721,
         "activity_timestamp": 1795034721,
-        "fetched_at": "2026-12-26T10:17:14.379Z",
+        "fetched_at": "2026-12-26T10:37:35.932Z",
         "lang": "en",
         "is_note_tweet": false,
         "author": {
