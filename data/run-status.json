@@ -1,13 +1,32 @@
 {
-  "updated_at": "2026-12-25T11:32:23.622Z",
+  "updated_at": "2026-12-26T10:18:07.007Z",
   "latest": {
-    "at": "2026-12-25T11:32:23.622Z",
+    "at": "2026-12-26T10:18:07.007Z",
     "stage": "error",
     "status": "failed",
     "command": "brief",
     "error": "Only 18/19 accounts fetched; waiting for a complete source window (minimum 19)."
   },
   "history": [
+    {
+      "at": "2026-12-26T10:18:07.007Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 18/19 accounts fetched; waiting for a complete source window (minimum 19)."
+    },
+    {
+      "at": "2026-12-26T10:18:06.823Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 18,
+      "accounts_failed": [
+        "doomslide"
+      ],
+      "source_posts": 302,
+      "fetched_at": "2026-12-26T10:17:14.379Z"
+    },
     {
       "at": "2026-12-25T11:32:23.622Z",
       "stage": "error",
@@ -371,39 +390,6 @@
       ],
       "source_posts": 115,
       "fetched_at": "2026-12-21T11:13:06.385Z"
-    },
-    {
-      "at": "2026-12-21T11:00:30.491Z",
-      "stage": "error",
-      "status": "failed",
-      "command": "brief",
-      "error": "Only 4/19 accounts fetched; waiting for a complete source window (minimum 19)."
-    },
-    {
-      "at": "2026-12-21T11:00:30.290Z",
-      "stage": "fetch",
-      "status": "degraded",
-      "accounts_total": 19,
-      "accounts_ok": 4,
-      "accounts_failed": [
-        "teortaxesTex",
-        "SemiAnalysis_",
-        "lithos_graphein",
-        "Presidentlin",
-        "AndrewCurran_",
-        "tphuang",
-        "zephyr_z9",
-        "synthwavedd",
-        "eliebakouch",
-        "kalomaze",
-        "xeophon",
-        "willcb",
-        "doomslide",
-        "badlogicgames",
-        "jwt0625"
-      ],
-      "source_posts": 42,
-      "fetched_at": "2026-12-21T10:52:09.207Z"
     }
   ]
 }
