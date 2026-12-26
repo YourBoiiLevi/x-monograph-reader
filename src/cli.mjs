@@ -41,7 +41,7 @@ async function main() {
     if (!opts.dates?.length) {
       throw new Error('Backfill requires --dates=YYYY-MM-DD[,YYYY-MM-DD].');
     }
-    await runFetch(opts);
+    await runFetch({ ...opts, fullFetch: true });
     const generated = [];
     for (const targetDate of opts.dates) {
       const brief = await runBrief({ targetDate, deferState: true, dryRun: opts.dryRun });

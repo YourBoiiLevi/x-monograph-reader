@@ -249,14 +249,68 @@ export async function generateBriefFromTweets(
   return { ...validateAndNormalizeBrief(parsed, tweetsById), model: selectedModel, sourcePostsSupplied: promptPayload.length };
 }
 
+export function shouldGenerateDailyBrief(batch, {
+  now = new Date(),
+  minAccounts = Number(process.env.BRIEF_MIN_ACCOUNTS ?? Math.max(1, Math.ceil((batch.accounts_total || 1) * 0.72))),
+  maxPerDay = Number(process.env.BRIEF_MAX_PER_DAY ?? 2),
+  upgradeMinAccounts = Number(process.env.BRIEF_UPGRADE_MIN_ACCOUNTS ?? 2),
+} = {}) {
+  const total = Number(batch.accounts_total ?? 0);
+  const ok = Number(batch.accounts_ok ?? 0);
+  const todayUtc = now.toISOString().slice(0, 10);
+
+  if (ok < minAccounts) {
+    return {
+      action: 'error',
+      reason: `Only ${ok}/${total} accounts fetched; waiting for minimum ${minAccounts}.`,
+    };
+  }
+
+  if (batch.date && batch.date === todayUtc) {
+    const briefsToday = Number(batch.briefs_generated_today ?? 0);
+    const prevOk = Number(batch.last_brief_accounts_ok ?? 0);
+
+    if (briefsToday >= maxPerDay) {
+      return {
+        action: 'skip',
+        reason: `Already generated ${briefsToday}/${maxPerDay} briefs for ${todayUtc}; skipping.`,
+      };
+    }
+
+    if (briefsToday > 0 && prevOk >= total && total > 0) {
+      return {
+        action: 'skip',
+        reason: `${todayUtc} already has a complete (${prevOk}/${total}) brief; skipping.`,
+      };
+    }
+
+    if (briefsToday > 0) {
+      const gained = ok - prevOk;
+      const reachedComplete = total > 0 && ok >= total && prevOk < total;
+      if (!reachedComplete && gained < upgradeMinAccounts) {
+        return {
+          action: 'skip',
+          reason: `${todayUtc} brief already covers ${prevOk}/${total}; current coverage is ${ok}/${total} (+${gained} < ${upgradeMinAccounts}). Waiting for more coverage before regenerating.`,
+        };
+      }
+    }
+  }
+
+  return { action: 'generate', reason: '' };
+}
+
 export async function runBrief({
   pendingBatchPath = PATHS.pendingBatch,
+  dailyProgressPath = PATHS.dailyProgress,
   statePath = PATHS.state,
+  runStatusPath = PATHS.runStatus,
   briefsDir = PATHS.briefsDir,
   apiKey = process.env.GEMINI_API_KEY,
   dryRun = false,
   targetDate = null,
   deferState = false,
+  now = new Date(),
+  generateFn = generateBriefFromTweets,
 } = {}) {
   const batch = readJson(pendingBatchPath, null);
   if (!batch || !Array.isArray(batch.tweets)) {
@@ -278,9 +332,20 @@ export async function runBrief({
     return null;
   }
 
-  const requiredAccounts = Number(process.env.BRIEF_MIN_ACCOUNTS ?? batch.accounts_total ?? 0);
-  if (batch.accounts_ok < requiredAccounts) {
-    throw new Error(`Only ${batch.accounts_ok}/${batch.accounts_total} accounts fetched; waiting for a complete source window (minimum ${requiredAccounts}).`);
+  if (targetDate) {
+    const requiredAccounts = Number(process.env.BRIEF_MIN_ACCOUNTS ?? Math.max(1, Math.ceil((batch.accounts_total || 1) * 0.72)));
+    if (batch.accounts_ok < requiredAccounts) {
+      throw new Error(`Only ${batch.accounts_ok}/${batch.accounts_total} accounts fetched; waiting for minimum ${requiredAccounts}.`);
+    }
+  } else {
+    const decision = shouldGenerateDailyBrief(batch, { now });
+    if (decision.action === 'error') {
+      throw new Error(decision.reason);
+    }
+    if (decision.action === 'skip') {
+      console.log(`[brief] ${decision.reason}`);
+      return null;
+    }
   }
 
   // A previously completed date is still included in a recovery window so its
@@ -290,10 +355,9 @@ export async function runBrief({
     return { processedTweetIds: sourceTweets.map((tweet) => String(tweet.id)), skippedExisting: true };
   }
 
-  console.log(`[brief] Synthesizing ${sourceTweets.length} new tweets with ${process.env.BRIEF_PRIMARY_MODEL || GEMINI_MODEL}...`);
-  const validated = await generateBriefFromTweets(sourceTweets, { apiKey });
+  console.log(`[brief] Synthesizing ${sourceTweets.length} tweets (${batch.accounts_ok}/${batch.accounts_total} accounts) with ${process.env.BRIEF_PRIMARY_MODEL || GEMINI_MODEL}...`);
+  const validated = await generateFn(sourceTweets, { apiKey });
 
-  const now = new Date();
   const slug = nextBriefSlug(briefsDir, targetDate ? new Date(`${targetDate}T12:00:00.000Z`) : now);
   const tweetsById = new Map(sourceTweets.map((t) => [String(t.id), t]));
   const archivedTweets = {};
@@ -301,6 +365,7 @@ export async function runBrief({
     archivedTweets[id] = tweetsById.get(id);
   }
 
+  const isUpgrade = !targetDate && Number(batch.briefs_generated_today ?? 0) > 0;
   const briefRecord = {
     slug,
     date: slug.slice(0, 10),
@@ -319,6 +384,7 @@ export async function runBrief({
       accounts_ok: batch.accounts_ok,
       accounts_total: batch.accounts_total,
       is_cold_start: Boolean(batch.is_cold_start),
+      is_upgrade: isUpgrade,
     },
   };
 
@@ -333,24 +399,48 @@ export async function runBrief({
         seen_ids: Array.isArray(batch.next_seen_ids) ? batch.next_seen_ids : state.seen_ids,
       };
       writeJson(statePath, nextState);
-      // Clear pending tweets so repeated `npm run brief` does not duplicate the same batch.
-      writeJson(pendingBatchPath, { ...batch, tweets: [], consumed_at: now.toISOString() });
+
+      const nextBriefsToday = Number(batch.briefs_generated_today ?? 0) + 1;
+      const existingProgress = readJson(dailyProgressPath, () => null);
+      if (existingProgress && batch.date && existingProgress.date === batch.date) {
+        writeJson(dailyProgressPath, {
+          ...existingProgress,
+          briefs_generated: nextBriefsToday,
+          last_brief_accounts_ok: batch.accounts_ok,
+          last_brief_at: now.toISOString(),
+          last_brief_slug: slug,
+          updated_at: now.toISOString(),
+        });
+      }
+
+      // Keep accumulated tweets in pending-batch only as metadata for same-day upgrades;
+      // update counters so repeated `npm run brief` does not duplicate the same coverage.
+      writeJson(pendingBatchPath, {
+        ...batch,
+        briefs_generated_today: nextBriefsToday,
+        last_brief_accounts_ok: batch.accounts_ok,
+        consumed_at: now.toISOString(),
+      });
     }
-    recordRunEvent({
-      stage: 'brief',
-      status: 'ok',
-      model: validated.model,
-      fallback_model: process.env.BRIEF_FALLBACK_MODEL || FALLBACK_GEMINI_MODEL,
-      accounts_total: batch.accounts_total,
-      accounts_ok: batch.accounts_ok,
-      source_posts: batch.tweets.length,
-      source_posts_supplied: validated.sourcePostsSupplied,
-      cited_posts: validated.citedIds.length,
-      slug,
-    });
+    recordRunEvent(
+      {
+        stage: 'brief',
+        status: batch.accounts_ok >= batch.accounts_total ? 'ok' : 'degraded',
+        model: validated.model,
+        fallback_model: process.env.BRIEF_FALLBACK_MODEL || FALLBACK_GEMINI_MODEL,
+        accounts_total: batch.accounts_total,
+        accounts_ok: batch.accounts_ok,
+        source_posts: batch.tweets.length,
+        source_posts_supplied: validated.sourcePostsSupplied,
+        cited_posts: validated.citedIds.length,
+        is_upgrade: isUpgrade,
+        slug,
+      },
+      runStatusPath
+    );
   }
 
-  console.log(`[brief] Generated ${slug} ("${validated.title}"), cited ${validated.citedIds.length} tweets.`);
+  console.log(`[brief] Generated ${slug} ("${validated.title}"), cited ${validated.citedIds.length} tweets (${batch.accounts_ok}/${batch.accounts_total} accounts).`);
   return { ...briefRecord, processedTweetIds: sourceTweets.map((tweet) => String(tweet.id)) };
 }
 
