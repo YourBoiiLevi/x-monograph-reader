@@ -1,20 +1,44 @@
 {
-  "updated_at": "2026-12-28T12:43:59.055Z",
+  "updated_at": "2026-12-28T13:06:04.447Z",
   "latest": {
-    "at": "2026-12-28T12:43:59.055Z",
-    "stage": "brief",
+    "at": "2026-12-28T13:06:04.447Z",
+    "stage": "fetch",
     "status": "degraded",
-    "model": "gemini-4-hydrogen",
-    "fallback_model": "gemini-3.8-flash",
     "accounts_total": 19,
     "accounts_ok": 18,
+    "accounts_fetched_this_run": 0,
+    "accounts_carried": 18,
+    "accounts_failed": [
+      "kalomaze"
+    ],
+    "providers": {
+      "vxtwitter": 16,
+      "fxtwitter": 2
+    },
+    "vx_backup_triggered": false,
     "source_posts": 217,
-    "source_posts_supplied": 217,
-    "cited_posts": 12,
-    "is_upgrade": false,
-    "slug": "2026-12-28"
+    "fetched_at": "2026-12-28T13:05:25.639Z"
   },
   "history": [
+    {
+      "at": "2026-12-28T13:06:04.447Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 18,
+      "accounts_fetched_this_run": 0,
+      "accounts_carried": 18,
+      "accounts_failed": [
+        "kalomaze"
+      ],
+      "providers": {
+        "vxtwitter": 16,
+        "fxtwitter": 2
+      },
+      "vx_backup_triggered": false,
+      "source_posts": 217,
+      "fetched_at": "2026-12-28T13:05:25.639Z"
+    },
     {
       "at": "2026-12-28T12:43:59.055Z",
       "stage": "brief",
@@ -442,22 +466,6 @@
       "status": "failed",
       "command": "brief",
       "error": "Only 14/19 accounts fetched; waiting for a complete source window (minimum 19)."
-    },
-    {
-      "at": "2026-12-23T11:30:50.251Z",
-      "stage": "fetch",
-      "status": "degraded",
-      "accounts_total": 19,
-      "accounts_ok": 14,
-      "accounts_failed": [
-        "teortaxesTex",
-        "SemiAnalysis_",
-        "lithos_graphein",
-        "Presidentlin",
-        "AndrewCurran_"
-      ],
-      "source_posts": 190,
-      "fetched_at": "2026-12-23T11:28:15.093Z"
     }
   ]
 }
