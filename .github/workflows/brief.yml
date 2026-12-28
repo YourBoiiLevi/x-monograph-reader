@@ -13,11 +13,11 @@ on:
       primary_model:
         description: "Primary Gemini model (optional override)"
         required: false
-        default: "gemini-4-hydrogen"
+        default: "gemini-helium"
       fallback_model:
         description: "Fallback Gemini model (optional override)"
         required: false
-        default: "gemini-3.8-flash"
+        default: "gemini-4-hydrogen"
       backfill_dates:
         description: "Optional comma-separated UTC dates to rebuild (for example 2026-12-01,2026-12-02)"
         required: false
