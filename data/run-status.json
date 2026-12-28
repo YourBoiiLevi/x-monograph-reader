@@ -1,20 +1,50 @@
 {
-  "updated_at": "2026-12-27T11:52:40.338Z",
+  "updated_at": "2026-12-28T12:20:18.742Z",
   "latest": {
-    "at": "2026-12-27T11:52:40.338Z",
-    "stage": "brief",
-    "status": "degraded",
-    "model": "gemini-4-hydrogen",
-    "fallback_model": "gemini-3.8-flash",
-    "accounts_total": 19,
-    "accounts_ok": 16,
-    "source_posts": 285,
-    "source_posts_supplied": 285,
-    "cited_posts": 12,
-    "is_upgrade": false,
-    "slug": "2026-12-27"
+    "at": "2026-12-28T12:20:18.742Z",
+    "stage": "error",
+    "status": "failed",
+    "command": "brief",
+    "error": "Only 7/19 accounts fetched; waiting for minimum 14."
   },
   "history": [
+    {
+      "at": "2026-12-28T12:20:18.742Z",
+      "stage": "error",
+      "status": "failed",
+      "command": "brief",
+      "error": "Only 7/19 accounts fetched; waiting for minimum 14."
+    },
+    {
+      "at": "2026-12-28T12:20:18.479Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 7,
+      "accounts_fetched_this_run": 7,
+      "accounts_carried": 0,
+      "accounts_failed": [
+        "teortaxesTex",
+        "SemiAnalysis_",
+        "lithos_graphein",
+        "ns123abc",
+        "eliebakouch",
+        "kalomaze",
+        "willcb",
+        "doomslide",
+        "badlogicgames",
+        "jwt0625",
+        "Lentils80",
+        "dnystedt"
+      ],
+      "providers": {
+        "vxtwitter": 5,
+        "fxtwitter": 2
+      },
+      "vx_backup_triggered": true,
+      "source_posts": 92,
+      "fetched_at": "2026-12-28T11:51:13.223Z"
+    },
     {
       "at": "2026-12-27T11:52:40.338Z",
       "stage": "brief",
@@ -414,35 +444,6 @@
       ],
       "source_posts": 129,
       "fetched_at": "2026-12-23T10:55:20.829Z"
-    },
-    {
-      "at": "2026-12-23T10:30:51.536Z",
-      "stage": "error",
-      "status": "failed",
-      "command": "brief",
-      "error": "Only 8/19 accounts fetched; waiting for a complete source window (minimum 19)."
-    },
-    {
-      "at": "2026-12-23T10:30:51.348Z",
-      "stage": "fetch",
-      "status": "degraded",
-      "accounts_total": 19,
-      "accounts_ok": 8,
-      "accounts_failed": [
-        "teortaxesTex",
-        "SemiAnalysis_",
-        "lithos_graphein",
-        "Presidentlin",
-        "AndrewCurran_",
-        "tphuang",
-        "jukan05",
-        "zephyr_z9",
-        "ns123abc",
-        "synthwavedd",
-        "eliebakouch"
-      ],
-      "source_posts": 93,
-      "fetched_at": "2026-12-23T10:25:17.839Z"
     }
   ]
 }
