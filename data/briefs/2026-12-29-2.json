@@ -1,0 +1,250 @@
+{
+  "slug": "2026-12-29-2",
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T12:32:13.938Z",
+  "model": "gemini-4-hydrogen",
+  "title": "MiniMax M4, 2nm Congestion, and Claude Desktop's Telemetry Stumble",
+  "subtitle": "Early GB300 inference numbers for open-weight sparse MoEs collide with TSMC 2nm bottlenecks, skeptical scrutiny of Beijing GPU claims, and a developer trust crisis over client-side fingerprinting.",
+  "tldr": [
+    "MiniMax M4 (2.74T total, 66B active MoE) hit ~900 tok/s/user single-session and 130+ tok/s/user at 960 concurrent sessions on NVIDIA GB300 NVL72 via 4x KV-cache compression (MSA2) and SSD offloading (MFlashKV), while Kimi K3.2 Flash launched with 1M context at $0.006/MTok cached input.",
+    "TSMC 2nm and A16 capacity constraints stretching past 2028 forced Nvidia to adjust supporting chiplets on Feynman ahead of Q1 2027 wafer hikes (+5-10% leading-edge, +20% mature-node PMICs), even as TrendForce cut 1Q27 DRAM (+3-8% QoQ) and NAND (-3% to -8% QoQ) forecasts on chilled cloud procurement.",
+    "Lithography reality checked Beijing's MUSA 2026 hype: while Moore Threads claimed a 6% training edge over GB200 NVL72 on Kimi 3.1 Pro, ASML NXT:1980Di's ~2.5nm overlay ceiling traps domestic fabs near 7nm/40nm pitch and forces multi-die stacking workarounds.",
+    "Anthropic disabled undocumented client fingerprinting in Claude Desktop after developer backlash over covert telemetry, amplifying wider debates over frontier lab governance, alignment bias, and whether interpretability-first architectures like SoLU merely launder model complexity.",
+    "Agentic tooling kept pushing past diff walls into simulation and industrial automation: Amp shifted to file-by-file review, Tencent's Hypa doubled robotics task success by reusing coding harnesses, and AI paper-auditing coincided with major academic repository shutdowns."
+  ],
+  "tags": [
+    "AI Systems",
+    "Silicon",
+    "Inference",
+    "Policy",
+    "Developer Tools"
+  ],
+  "bodyHtml": "<section><h2>01 / Inference Throughput, Open-Weight MoEs, and the Chinese Silicon Check</h2><h3>MiniMax M4 on GB300 NVL72 and the KV-Cache Crunch</h3><p>Pre-release <code>AgentX</code> benchmarks on <code>NVIDIA GB300 NVL72</code> show open-weight sparse MoEs aggressively trading HBM residency for storage hierarchy tricks. MiniMax's upcoming <code>M4</code>—a <code>2.74T</code>-parameter MoE with <code>66B</code> active parameters per token—cuts per-token, per-layer KV cache footprint by <code>4x</code> over <code>M3</code> via <code>MSA2</code> and extends GPU memory into NVMe SSDs through <code>MFlashKV</code>. Measured at P90 interactivity on agentic coding workloads, both <code>vLLM</code> and <code>SGLang</code> delivered around <code>900 tok/s/user</code> at concurrency 1 and stayed above <code>130 tok/s/user</code> at <code>960</code> concurrent sessions through disaggregated prefill/decode, custom low-latency kernels, and multi-level KV offloading.</p><tweet-card id=\"2137604729249362291\"></tweet-card><table><thead><tr><th>Inference Engine (GB300 NVL72)</th><th>Concurrency (CC)</th><th>User Speed (P90)</th><th>Cluster / GPU Throughput</th><th>Key Optimizations</th></tr></thead><tbody><tr><td><code>SGLang</code></td><td>1 session</td><td>886.8 tok/s/user</td><td>1,342 tok/s/GPU</td><td>Low-latency kernels, sparse attention</td></tr><tr><td><code>vLLM</code></td><td>960 sessions</td><td>136 tok/s/user</td><td>Disaggregated prefill/decode</td><td>SSD KV offloading, sparse attention</td></tr><tr><td><code>SGLang</code></td><td>1,800 sessions</td><td>114.3 tok/s/user</td><td>150.2K tok/s/GPU</td><td>Multi-level KV cache offloading</td></tr><tr><td><code>SGLang</code></td><td>2,432 sessions</td><td>98.6 tok/s/user</td><td>174.6K tok/s/GPU</td><td>Multi-level KV cache offloading</td></tr></tbody></table><h3>API Pricing Compression and Year-End Model Cadence</h3><p>On the hosted inference front, Moonshot put <code>Kimi K3.2 Flash</code> live on its API with a <code>1M</code>-token context window, native image and video ingestion, and aggressive prefix economics: <code>$0.30/MTok</code> input, <code>$0.006/MTok</code> cached input (a 50x discount built for sprawling agent loops), and <code>$1.20/MTok</code> output. Google's Antigravity team reset Gemini quotas without shifting weekly refresh timers for a final year-end push around <code>Neon</code> and <code>Helium</code>, while widespread <code>DeepSeek</code> API anomalies triggered shadow-launch chatter—though <code>@teortaxesTex</code> noted zero fingerprint changes and pointed back to the Lunar New Year window.</p><h3>MUSA 2026, Enflame Concentration, and the 7nm Overlay Wall</h3><p>At Beijing's MUSA 2026 Developer Conference, Moore Threads claimed its domestic GPU outperforms an <code>NVIDIA GB200 NVL72</code> by <code>6%</code> on <code>Kimi 3.1 Pro</code> training—a claim semiconductor analyst <code>@jukan05</code> openly doubted as too good to be true, separately cautioning against treating unverified Chinese blogger predictions as sourced reporting. Meanwhile, conference slides touted a Chinese gaming GPU packing <code>96GB VRAM</code>, <code>57.6 TFLOPS</code> FP32, <code>920 TFLOPS</code> FP4, and <code>920 GB/s</code> memory bandwidth (which, as <code>@zephyr_z9</code> quickly calculated on basic <code>8 Gb = 1GB</code> math, puts a nominal gaming card at <code>$1,500</code> on memory alone).</p><tweet-card id=\"2137779397197521021\"></tweet-card><p>Harder supply-chain receipts offer a clearer check on domestic substitution. According to <a href=\"https://www.scmp.com/tech/tech-trends/article/3379566/tencent-buys-us322m-enflame-chips-and-services-eyes-more-through-2028-amid-us-curbs\">SCMP reporting</a> on an <code>Enflame Technology</code> filing, <code>Tencent</code> bought <code>2.16 billion yuan</code> (<code>$322.1M</code>) in chips and services from January through November—accounting for <code>86%</code> of Enflame's revenue, with plans extending through <code>2028</code>. On the gray market, <code>@zephyr_z9</code> noted that <code>B300/GB300</code> smuggling prices in China have stopped climbing as domestic XPU and HBM yields improve (or stockpiles cushion demand) and Ascend supposedly hits a <code>50%</code> perf-per-dollar edge. Yet <code>@lithos_graphein</code> dismantled panic over Huawei <code>14A</code>-class patterning patents: pinned to <code>ASML NXT:1980Di</code> immersion scanners rated around <code>2.5nm</code> matched-machine overlay (even the 7nm-dedicated <code>NXT:2000i</code> at <code>~2nm</code> MMO struggled to yield before <code>250W</code> EUV arrived), Chinese fabs cannot reliably yield past <code>TSMC N6/N7</code> or roughly <code>40nm</code> pitch (<code>20nm</code> metal lines). Regardless of ALD tricks, overlay physics leaves Huawei one practical endgame: stacking 7nm dies under its <code>Tau Scaling Law</code> patent.</p><tweet-card id=\"2137585447769416036\"></tweet-card><aside class=\"callout\"><p class=\"callout-label\">SIGNAL</p><p>Keynote slides in Beijing now routinely claim rack-scale parity with Blackwell, yet actual fab tooling keeps domestic monolithic logic pinned near 7nm due to immersion overlay limits. Track advanced packaging and die-stacking yields—not headline lithography patents—for real domestic compute scaling.</p></aside></section><section><h2>02 / Foundry Allocation, Memory Economics, and Interconnect Bottlenecks</h2><h3>TSMC 2nm Congestion, Feynman Reshuffling, and 2027 Wafer Inflation</h3><p>Leading-edge foundry supply remains the hard governor on next-generation accelerator roadmaps. Per Taiwan supply-chain reports, <code>TSMC</code> <code>2nm</code> and <code>A16</code> capacity is tight enough—with <code>Meta</code> now joining a queue extending past <code>2028</code>—that <code>Nvidia</code> adjusted the design of its post-Rubin <code>Feynman</code> GPU, likely shifting supporting chiplets onto less congested nodes. Pricing power tracks the queue: <a href=\"https://money.udn.com/money/story/5612/9967294?dark_mode=1\">Economic Daily News</a> reported TSMC plans <code>5%–10%</code> price increases on advanced nodes in <code>Q1 2027</code> alongside <code>10%–15%</code> surcharges for HPC buyers (<code>Nvidia</code>, <code>AMD</code>, <code>Broadcom</code>) ordering beyond committed volumes.</p><tweet-card id=\"2137725717731500034\"></tweet-card><p>Wafer inflation is also hitting trailing nodes. Mature-node foundries are set to lift Q1 2027 pricing roughly <code>20%</code> on surging AI server <code>PMIC</code> demand, with <code>Powerchip</code> citing orders migrating from China to Taiwan and <code>UMC</code> named as a beneficiary—forcing Taiwanese IC design houses to prepare downstream price hikes of their own. At the system level, Nvidia's reported plan to rent compute rather than sell GPUs to curb smuggling would drop upfront cost per <code>Rubin</code> rack from <code>$10M</code> (for a full Nvidia-supplied rack) to <code>$3M</code>, shifting revenue away from <code>Gigabyte</code>, <code>Asustek</code>, and <code>Pegatron</code> toward <code>Foxconn</code> and <code>Wistron</code>. Separately, <code>@elonmusk</code> pushed back against claims of preferential pricing and confirmed xAI is developing the <code>Starmind</code> version of <code>Vera Rubin</code> with Nvidia.</p><h3>Memory Margins Outpace Foundry While 1Q27 Forecasts Split</h3><p><a href=\"https://www.trendforce.com.tw/presscenter/news/20261229-13374.html\">TrendForce's 1Q27 memory outlook</a> captured a sharp split between DRAM and NAND driven by export policy: U.S. bans on remote access and advanced-node wafer-start curbs pushed Chinese cloud providers and overseas neoclouds to slash server procurement plans. TrendForce trimmed conventional <code>DRAM</code> growth to <code>+3–8% QoQ</code> (server, PC, graphics, and mobile still edging up; consumer flat) and cut overall <code>NAND Flash</code> to a <code>3–8% QoQ</code> decline (worsening from its November 19 call of flat to down <code>5%</code>), with <code>enterprise SSDs</code> the lone category holding flat and raw NAND wafers dropping steepest. Almost simultaneously, the Pentagon removed China's largest DRAM maker <code>CXMT</code> from its Chinese military companies list following an August court ruling—a move <code>@zephyr_z9</code> dryly flagged for its timing given Apple's reported lobbying to qualify CXMT chips.</p><tweet-card id=\"2137807264887300569\"></tweet-card><p>Even with softer 1Q27 pricing momentum, memory makers still enjoy peak cycle returns. Semiconductor analyst <code>@SKundojjala</code> calculated that memory vendors currently earn <code>2–4x</code> TSMC's operating profit per dollar of depreciation and carry <code>20 percentage points</code> higher gross margins—with <code>SK Hynix</code> operating profit up <code>6.5x y/y</code> against just a <code>17%</code> rise in depreciation, compared to TSMC's EUV-driven <code>$3.9</code> operating profit per depreciation dollar (echoing 2017–18 before new memory fab depreciation hit). Meanwhile, optical interconnect bottlenecks are tightening: mainland optical transceiver spot prices rose <code>10%</code> on <code>800G</code> modules and <code>25–30%</code> on <code>1.6T</code> modules amid a year-long shortage of high-speed <code>DSPs</code> and accelerating 2027 Chinese demand.</p><details class=\"monograph-details\"><summary>Supply Chain &amp; Semicap Data: China Exposure, Silicon Photonics, and Power Forecasts</summary><ul><li><strong>Semicap China Revenue Compression:</strong> Since the mid-2024 peak, China's revenue share fell at <code>13</code> of <code>19</code> equipment vendors (<code>ASML</code> <code>42%</code> to <code>23%</code>, <code>Kokusai</code> <code>50%</code> to <code>32%</code>, <code>Veeco</code> <code>34%</code> to <code>18%</code>, <code>Tokyo Electron</code> <code>47%</code> to <code>32%</code>), while mature-node and packaging suppliers remain heavily exposed (<code>ACMR</code> <code>99%</code>, <code>KLIC</code> <code>57%</code>, <code>Nikon</code> <code>48%</code>, <code>Axcelis</code> <code>41%</code>, <code>SCREEN</code> <code>39%</code>; top-5 overall sit between <code>23%</code> and <code>32%</code>).</li><li><strong>Taiwan Silicon Photonics &amp; Power Expansion:</strong> Taiwan formed a 20-company CPO",
+  "citedIds": [
+    "2137604729249362291",
+    "2137779397197521021",
+    "2137585447769416036",
+    "2137725717731500034",
+    "2137807264887300569"
+  ],
+  "tweets": {
+    "2137604729249362291": {
+      "id": "2137604729249362291",
+      "url": "https://x.com/SemiAnalysis_/status/2137604729249362291",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "MiniMax M4 is now on InferenceX\n\nA little post-Christmas gift for you, ahead of M4’s open weight release 🎁 \n\nM4 is a 2.74T parameter MoE model with 66B active parameters per token.\nMSA2 cuts the KV cache footprint per token per layer by 4× compared to M3. With MFlashKV, MiniMax takes this a step further, using SSDs as an extension of GPU memory for long context inference.\n\nOn GB300 NVL72, M4 reaches: \n🚅  ~900 tok/s/user with a single session\n🔥  130+ tok/s/user at 960 concurrent sessions on both engines\n\nBoth measured at P90 interactivity on AgentX’s agentic coding workload.\n\nHuge shoutout to the @MiniMax__AI , @Inferact, and @RadixArk teams for making these early benchmarks possible!!\n\nFull Pareto curves below👇",
+      "created_at": "Mon Dec 28 17:40:56 +0000 2026",
+      "created_timestamp": 1798479656,
+      "activity_timestamp": 1798479656,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_normal.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": null,
+          "type": "photo",
+          "url": "https://pbs.twimg.com/card_img/2137601492542484480/TKtxfGrJ?format=jpg&name=800x419",
+          "thumbnail_url": null,
+          "width": 800,
+          "height": 419,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 30,
+        "reposts": 8,
+        "likes": 117,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137779397197521021": {
+      "id": "2137779397197521021",
+      "url": "https://x.com/jukan05/status/2137779397197521021",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "I’m watching today’s presentation from Moore Threads, and this is really interesting.\n\nMoore Threads claims that its GPU delivers 6% higher 'training' performance than the GB200 NVL72 on Kimi 3.1 Pro.\n\nI’m having a hard time believing this… Doesn’t that sound too good to be true?",
+      "created_at": "Tue Dec 29 05:15:00 +0000 2026",
+      "created_timestamp": 1798521300,
+      "activity_timestamp": 1798521300,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_normal.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2137779391958839296",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HarrB9HbcAA3SRW.jpg",
+          "thumbnail_url": "https://pbs.twimg.com/media/HarrB9HbcAA3SRW.jpg",
+          "width": 1440,
+          "height": 1080,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 45,
+        "reposts": 18,
+        "likes": 290,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137585447769416036": {
+      "id": "2137585447769416036",
+      "url": "https://x.com/lithos_graphein/status/2137585447769416036",
+      "tracked_account": "dnystedt",
+      "tracked_accounts": [
+        "dnystedt"
+      ],
+      "text": "Folks, Huawei has no viable path to making 14A-class metal/via patterns, let alone the contact-to-active-gate layer, which is the hardest layer on a logic chip.\n\nWith the ASML NXT:1980Di systems in their fab network, they are stuck around TSMC N6/N7 territory. The NXT:1980Di was used during TSMC's 7nm development, and while it could pattern tight metal interconnects, it could not reliably yield them because its matched-machine overlay spec was too loose (~2.5nm). Even the purpose-built 7nm immersion tool, the NXT:2000i with an MMO around 2nm, struggled to yield well once it arrived for production. That overlay wall is what pushed the industry to EUV once source power finally hit 250W and made it the more cost-effective, higher-yielding option.\n\nThat is why Huawei is stuck making what is essentially a 7nm-class chip with poor yields. Their only real option is stacking those 7nm dies, ergo the real endgame: Huawei's Tau Scaling Law + Patent.\n\nSo don't panic and lose your sh/t over a patent explaining how to print something small. It has no game plan to address overlay for a reason. Ever since ALD was introduced, there have been any number of ways to get down to even High-NA EUV-like geometries with immersion lithography, but the practical limit is still about 40nm pitch (20nm metal line) due to overlay.",
+      "created_at": "Mon Dec 28 16:24:19 +0000 2026",
+      "created_timestamp": 1798475059,
+      "activity_timestamp": 1798475059,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "lithos_graphein",
+        "name": "🌿 lithos",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2129468229428862976/G6M07w17_normal.png",
+        "url": "https://x.com/lithos_graphein",
+        "verified": false
+      },
+      "reposted_by": {
+        "screen_name": "dnystedt",
+        "name": "Dan Nystedt",
+        "avatar_url": "https://pbs.twimg.com/profile_images/534296422481289217/4qn4a9oA_normal.jpeg",
+        "url": "https://x.com/dnystedt"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2137584906741977088",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/Hao6JbOXkAAioVo.png",
+          "thumbnail_url": "https://pbs.twimg.com/media/Hao6JbOXkAAioVo.png",
+          "width": 479,
+          "height": 405,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 28,
+        "reposts": 35,
+        "likes": 262,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137725717731500034": {
+      "id": "2137725717731500034",
+      "url": "https://x.com/dnystedt/status/2137725717731500034",
+      "tracked_account": "dnystedt",
+      "tracked_accounts": [
+        "dnystedt"
+      ],
+      "text": "TSMC's 2nm family capacity, including for A16, is so tight that Nvidia had to adjust the design of the next-gen Feynman GPU (likely change nodes for supporting chiplets), the Economic Daily News reports, citing unnamed supply chain sources. Meta is said to have joined the queue for TSMC 2nm, which runs past 2028. $TSM $NVDA #Semiconductors",
+      "created_at": "Tue Dec 29 01:41:42 +0000 2026",
+      "created_timestamp": 1798508502,
+      "activity_timestamp": 1798508502,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "dnystedt",
+        "name": "Dan Nystedt",
+        "avatar_url": "https://pbs.twimg.com/profile_images/534296422481289217/4qn4a9oA_normal.jpeg",
+        "url": "https://x.com/dnystedt",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 15,
+        "reposts": 8,
+        "likes": 86,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137807264887300569": {
+      "id": "2137807264887300569",
+      "url": "https://x.com/jukan05/status/2137807264887300569",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "TrendForce’s 1Q27 Memory Price Outlook\n\nConventional DRAM prices are expected to rise 3–8% QoQ, while overall NAND Flash prices are expected to decline 3–8% QoQ. The NAND outlook has deteriorated from TrendForce’s November 19 forecast of flat to down 5% QoQ.\n\nTrendForce has also revised down its forecast for DRAM price growth.\n\nThe U.S. ban on remote access and restrictions on advanced-node wafer starts have prompted Chinese cloud providers and overseas neocloud operators to significantly scale back their server procurement plans. Consumer demand also remains weak.\n\nBy DRAM product category, server DRAM prices are expected to continue rising, while PC and graphics DRAM prices are forecast to edge higher. Mobile DRAM prices are also expected to rise despite declining shipments, while consumer DRAM prices are expected to remain flat.\n\nOn the NAND side, enterprise SSDs are the only major product category expected to see flat pricing. Prices across all other major categories are forecast to decline, with NAND wafers expected to see the steepest drop.",
+      "created_at": "Tue Dec 29 07:05:45 +0000 2026",
+      "created_timestamp": 1798527945,
+      "activity_timestamp": 1798527945,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_normal.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2137807260177113089",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HasEYGUboAE3bZK.jpg",
+          "thumbnail_url": "https://pbs.twimg.com/media/HasEYGUboAE3bZK.jpg",
+          "width": 1080,
+          "height": 560,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 19,
+        "reposts": 22,
+        "likes": 166,
+        "bookmarks": 0,
+        "views": 0
+      }
+    }
+  },
+  "stats": {
+    "source_tweets": 141,
+    "source_posts_supplied": 141,
+    "accounts_ok": 19,
+    "accounts_total": 19,
+    "is_cold_start": false,
+    "is_upgrade": true
+  }
+}

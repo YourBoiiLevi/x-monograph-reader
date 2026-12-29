@@ -1,24 +1,51 @@
 {
-  "updated_at": "2026-12-29T11:41:53.942Z",
+  "updated_at": "2026-12-29T12:35:59.090Z",
   "latest": {
-    "at": "2026-12-29T11:41:53.942Z",
-    "stage": "fetch",
-    "status": "degraded",
+    "at": "2026-12-29T12:35:59.090Z",
+    "stage": "brief",
+    "status": "ok",
+    "model": "gemini-4-hydrogen",
+    "fallback_model": "gemini-3.8-flash",
     "accounts_total": 19,
-    "accounts_ok": 18,
-    "accounts_fetched_this_run": 0,
-    "accounts_carried": 18,
-    "accounts_failed": [
-      "kalomaze"
-    ],
-    "providers": {
-      "vxtwitter": 18
-    },
-    "vx_backup_triggered": false,
-    "source_posts": 130,
-    "fetched_at": "2026-12-29T11:41:18.615Z"
+    "accounts_ok": 19,
+    "source_posts": 141,
+    "source_posts_supplied": 141,
+    "cited_posts": 5,
+    "is_upgrade": true,
+    "slug": "2026-12-29-2"
   },
   "history": [
+    {
+      "at": "2026-12-29T12:35:59.090Z",
+      "stage": "brief",
+      "status": "ok",
+      "model": "gemini-4-hydrogen",
+      "fallback_model": "gemini-3.8-flash",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "source_posts": 141,
+      "source_posts_supplied": 141,
+      "cited_posts": 5,
+      "is_upgrade": true,
+      "slug": "2026-12-29-2"
+    },
+    {
+      "at": "2026-12-29T12:32:13.669Z",
+      "stage": "fetch",
+      "status": "ok",
+      "accounts_total": 19,
+      "accounts_ok": 19,
+      "accounts_fetched_this_run": 1,
+      "accounts_carried": 18,
+      "accounts_failed": [],
+      "providers": {
+        "vxtwitter": 18,
+        "fxtwitter": 1
+      },
+      "vx_backup_triggered": false,
+      "source_posts": 141,
+      "fetched_at": "2026-12-29T12:32:13.080Z"
+    },
     {
       "at": "2026-12-29T11:41:53.942Z",
       "stage": "fetch",
@@ -445,36 +472,6 @@
       ],
       "source_posts": 116,
       "fetched_at": "2026-12-24T10:55:55.113Z"
-    },
-    {
-      "at": "2026-12-24T10:46:11.216Z",
-      "stage": "error",
-      "status": "failed",
-      "command": "brief",
-      "error": "Only 7/19 accounts fetched; waiting for a complete source window (minimum 19)."
-    },
-    {
-      "at": "2026-12-24T10:46:11.017Z",
-      "stage": "fetch",
-      "status": "degraded",
-      "accounts_total": 19,
-      "accounts_ok": 7,
-      "accounts_failed": [
-        "teortaxesTex",
-        "SemiAnalysis_",
-        "lithos_graphein",
-        "Presidentlin",
-        "AndrewCurran_",
-        "tphuang",
-        "jukan05",
-        "zephyr_z9",
-        "ns123abc",
-        "synthwavedd",
-        "eliebakouch",
-        "doomslide"
-      ],
-      "source_posts": 92,
-      "fetched_at": "2026-12-24T10:39:46.040Z"
     }
   ]
 }
