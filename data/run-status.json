@@ -1,20 +1,42 @@
 {
-  "updated_at": "2026-12-29T11:25:25.588Z",
+  "updated_at": "2026-12-29T11:41:53.942Z",
   "latest": {
-    "at": "2026-12-29T11:25:25.588Z",
-    "stage": "brief",
+    "at": "2026-12-29T11:41:53.942Z",
+    "stage": "fetch",
     "status": "degraded",
-    "model": "gemini-4-hydrogen",
-    "fallback_model": "gemini-3.8-flash",
     "accounts_total": 19,
     "accounts_ok": 18,
+    "accounts_fetched_this_run": 0,
+    "accounts_carried": 18,
+    "accounts_failed": [
+      "kalomaze"
+    ],
+    "providers": {
+      "vxtwitter": 18
+    },
+    "vx_backup_triggered": false,
     "source_posts": 130,
-    "source_posts_supplied": 130,
-    "cited_posts": 12,
-    "is_upgrade": false,
-    "slug": "2026-12-29"
+    "fetched_at": "2026-12-29T11:41:18.615Z"
   },
   "history": [
+    {
+      "at": "2026-12-29T11:41:53.942Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 18,
+      "accounts_fetched_this_run": 0,
+      "accounts_carried": 18,
+      "accounts_failed": [
+        "kalomaze"
+      ],
+      "providers": {
+        "vxtwitter": 18
+      },
+      "vx_backup_triggered": false,
+      "source_posts": 130,
+      "fetched_at": "2026-12-29T11:41:18.615Z"
+    },
     {
       "at": "2026-12-29T11:25:25.588Z",
       "stage": "brief",
@@ -453,13 +475,6 @@
       ],
       "source_posts": 92,
       "fetched_at": "2026-12-24T10:39:46.040Z"
-    },
-    {
-      "at": "2026-12-23T17:55:16.222Z",
-      "stage": "error",
-      "status": "failed",
-      "command": "brief",
-      "error": "Only 4/19 accounts fetched; waiting for a complete source window (minimum 19)."
     }
   ]
 }
