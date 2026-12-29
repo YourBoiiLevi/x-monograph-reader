@@ -1,25 +1,52 @@
 {
-  "updated_at": "2026-12-28T13:06:04.447Z",
+  "updated_at": "2026-12-29T11:25:25.588Z",
   "latest": {
-    "at": "2026-12-28T13:06:04.447Z",
-    "stage": "fetch",
+    "at": "2026-12-29T11:25:25.588Z",
+    "stage": "brief",
     "status": "degraded",
+    "model": "gemini-4-hydrogen",
+    "fallback_model": "gemini-3.8-flash",
     "accounts_total": 19,
     "accounts_ok": 18,
-    "accounts_fetched_this_run": 0,
-    "accounts_carried": 18,
-    "accounts_failed": [
-      "kalomaze"
-    ],
-    "providers": {
-      "vxtwitter": 16,
-      "fxtwitter": 2
-    },
-    "vx_backup_triggered": false,
-    "source_posts": 217,
-    "fetched_at": "2026-12-28T13:05:25.639Z"
+    "source_posts": 130,
+    "source_posts_supplied": 130,
+    "cited_posts": 12,
+    "is_upgrade": false,
+    "slug": "2026-12-29"
   },
   "history": [
+    {
+      "at": "2026-12-29T11:25:25.588Z",
+      "stage": "brief",
+      "status": "degraded",
+      "model": "gemini-4-hydrogen",
+      "fallback_model": "gemini-3.8-flash",
+      "accounts_total": 19,
+      "accounts_ok": 18,
+      "source_posts": 130,
+      "source_posts_supplied": 130,
+      "cited_posts": 12,
+      "is_upgrade": false,
+      "slug": "2026-12-29"
+    },
+    {
+      "at": "2026-12-29T11:19:49.812Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 18,
+      "accounts_fetched_this_run": 18,
+      "accounts_carried": 0,
+      "accounts_failed": [
+        "kalomaze"
+      ],
+      "providers": {
+        "vxtwitter": 18
+      },
+      "vx_backup_triggered": true,
+      "source_posts": 130,
+      "fetched_at": "2026-12-29T11:18:21.467Z"
+    },
     {
       "at": "2026-12-28T13:06:04.447Z",
       "stage": "fetch",
@@ -433,39 +460,6 @@
       "status": "failed",
       "command": "brief",
       "error": "Only 4/19 accounts fetched; waiting for a complete source window (minimum 19)."
-    },
-    {
-      "at": "2026-12-23T17:55:15.967Z",
-      "stage": "fetch",
-      "status": "degraded",
-      "accounts_total": 19,
-      "accounts_ok": 4,
-      "accounts_failed": [
-        "AndrewCurran_",
-        "tphuang",
-        "jukan05",
-        "zephyr_z9",
-        "ns123abc",
-        "synthwavedd",
-        "eliebakouch",
-        "kalomaze",
-        "xeophon",
-        "willcb",
-        "doomslide",
-        "badlogicgames",
-        "jwt0625",
-        "Lentils80",
-        "dnystedt"
-      ],
-      "source_posts": 75,
-      "fetched_at": "2026-12-23T17:47:30.047Z"
-    },
-    {
-      "at": "2026-12-23T11:30:50.448Z",
-      "stage": "error",
-      "status": "failed",
-      "command": "brief",
-      "error": "Only 14/19 accounts fetched; waiting for a complete source window (minimum 19)."
     }
   ]
 }

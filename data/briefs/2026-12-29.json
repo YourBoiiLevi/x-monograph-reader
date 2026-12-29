@@ -1,0 +1,720 @@
+{
+  "slug": "2026-12-29",
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T11:19:50.064Z",
+  "model": "gemini-4-hydrogen",
+  "title": "Rack-Scale Inference, 2nm Capacity Squeezes, and Telemetry Backlash",
+  "subtitle": "Pre-release MiniMax M4 benchmarks reset agentic serving throughput expectations while TSMC 2nm bottlenecks, skeptical Chinese GPU claims, and Claude Desktop fingerprinting expose mounting hardware and trust constraints.",
+  "tldr": [
+    "MiniMax M4 (2.74T MoE, 66B active) hit ~900 tok/s/user single-session and 130–136 tok/s/user at 960 concurrent sessions on GB300 NVL72 via MSA2 (4x KV reduction) and SSD KV offloading.",
+    "TSMC 2nm/A16 capacity is queued past 2028, prompting NVIDIA Feynman chiplet adjustments alongside Q1 2027 foundry hikes of 5–10% on advanced nodes and ~20% on mature nodes.",
+    "TrendForce cut 1Q27 NAND forecasts to -3–8% QoQ and trimmed DRAM growth to +3–8% QoQ on U.S. remote-access curbs, while 800G (+10%) and 1.6T (+25–30%) optical modules spike on DSP shortages.",
+    "Moore Threads claimed a 96GB gaming GPU and +6% training speed over GB200 NVL72 on Kimi 3.1 Pro, drawing sharp skepticism alongside technical pushback showing ASML immersion overlay pins Huawei near 7nm.",
+    "Anthropic disabled an undisclosed Claude Desktop device-fingerprinting check after developer backlash, compounding broader distrust over closed-frontier governance and constitutional alignment bias."
+  ],
+  "tags": [
+    "AI Systems",
+    "Semiconductors",
+    "Inference",
+    "Chinese Silicon",
+    "AI Governance"
+  ],
+  "bodyHtml": "<section><h2>01 / Sparse Attention and Rack-Scale Inference</h2><p>MiniMax has not yet dropped weights for M4, a <code>2.74T</code>-parameter Mixture-of-Experts model with <code>66B</code> active parameters per token, yet early InferenceX runs on NVIDIA <code>GB300 NVL72</code> are already forcing a recalibration of agentic serving math. Built around <code>MSA2</code>, which cuts per-token, per-layer KV cache footprints by <code>4x</code> relative to M3, and <code>MFlashKV</code>, which extends GPU memory onto local SSDs for long-context concurrency, M4 hit roughly <code>900 tok/s/user</code> in single-session mode and held above <code>130 tok/s/user</code> across <code>960</code> concurrent sessions at P90 interactivity on AgentX's coding workload.</p><tweet-card id=\"2137604729249362291\"></tweet-card><p>Both major open serving stacks validated the architecture with minimal gap at high load. The <code>vLLM</code> team reported <code>136 tok/s/user</code> at <code>960</code> concurrent sessions using disaggregated prefill/decode sparse attention, custom low-latency kernels, and SSD KV offloading. <code>SGLang</code> pushed concurrency further up the Pareto curve, posting <code>886.8 tok/s/user</code> at single-stream concurrency, <code>114.3 tok/s/user</code> at <code>1,800</code> sessions, and <code>98.6 tok/s/user</code> at <code>2,432</code> concurrent sessions (listed alongside system figures of <code>1,342</code>, <code>150.2K</code>, and <code>174.6K tok/s/GPU</code> respectively, where multi-level KV offloading keeps memory pressure off HBM).</p><tweet-card id=\"2137664740688351709\"></tweet-card><p>Those rack-scale numbers make Wall Street power-and-token models look dated before the year even turns. Evercore ISI circulated projections estimating annualized token exit rates rising from <code>159 quadrillion</code> in CY26 to <code>6.9 quintillion</code> by CY30, with blended fleet throughput climbing from <code>450k TPS/MW</code> to <code>1.8M TPS/MW</code> and AI data center power scaling from <code>45 GW</code> to <code>199 GW</code> (within <code>250–260 GW</code> total DC demand). <code>@zephyr_z9</code> dismissed the <code>TPS/MW</code> assumptions as far too low and noted that <code>6.9 quintillion</code> clearly sweeps in prompt tokens rather than output alone—a reasonable critique when a single dense rack already sustains north of a hundred tokens per second across nearly two thousand coding sessions simultaneously.</p><h3>Model Drops, Pricing Compression, and Physical Agent Loops</h3><p>Competition on inference economics and agent scaffolding tightened across Chinese and U.S. labs alike. Moonshot launched <code>Kimi K3.2 Flash</code> on its API with a <code>1M</code>-token context window and native image/video input priced at <code>$0.30/MTok</code> input, <code>$0.006/MTok</code> cached input, and <code>$1.20/MTok</code> output, while Tencent Hy introduced <code>Hypa</code>, reusing a coding agent harness plus five robot tools to let agents synthesize simulation environments at scale—lifting success rates from <code>34.0%</code> to <code>64.7%</code> on <code>RoboDojo-Sim</code> and <code>RoboTwin 2.0</code> and doubling performance on unseen robots from <code>23%</code> to <code>46%</code>.</p><tweet-card id=\"2137580165806903682\"></tweet-card><table><thead><tr><th>System / Release</th><th>Architecture / Scope</th><th>Key Telemetry &amp; Pricing</th><th>Primary Differentiator</th></tr></thead><tbody><tr><td>MiniMax M4 (vLLM)</td><td>2.74T MoE (66B active), GB300 NVL72</td><td>136 tok/s/user at 960 CC (P90)</td><td>MSA2 (4x KV cut), disaggregated sparse attn</td></tr><tr><td>MiniMax M4 (SGLang)</td><td>2.74T MoE (66B active), GB300 NVL72</td><td>886.8 (CC 1) / 114.3 (CC 1800) / 98.6 (CC 2432) tok/s/user</td><td>Multi-level SSD KV offload, tuned kernels</td></tr><tr><td>Kimi K3.2 Flash</td><td>1M context, native image/video API</td><td>$0.30 in / $0.006 cached / $1.20 out per MTok</td><td>Aggressive cached-input coding economics</td></tr><tr><td>Tencent Hypa</td><td>Coding harness + 5 robot tools</td><td>64.7% RoboDojo/RoboTwin 2.0; 46% unseen robot</td><td>Agents autonomously build sim environments</td></tr></tbody></table><p>Elsewhere on the frontier watch, widespread DeepSeek API anomalies sparked speculation among watchers tracking model fingerprints, though <code>@teortaxesTex</code> noted no underlying fingerprint shifts had appeared and pegged expectations to a Lunar New Year drop. On the Google side, Antigravity reset Gemini quotas ahead of schedule without altering weekly refresh timers to fuel year-end runs on codenames <code>Neon</code> and <code>Helium</code>, while <code>@synthwavedd</code> hinted at <code>Neon 2</code> looming in the wings and <code>@ns123abc</code> continued showcasing <code>Grok Imagine</code> video generations.</p></section><section><h2>02 / Foundry Bottlenecks, Memory Margins, and Optical Shortages</h2><p>Demand for TSMC's leading-edge <code>2nm</code> and <code>A16</code> nodes has spilled past 2028, forcing NVIDIA to adjust supporting chiplet nodes on its upcoming <code>Feynman</code> GPU just as Meta enters the queue. Pricing power follows scarcity: supply-chain reports indicate TSMC plans <code>5–10%</code> price increases across advanced nodes in Q1 2027, layered with <code>10–15%</code> surcharges for hyperscale and HPC buyers (NVIDIA, AMD, Broadcom) ordering beyond committed wafer allocations. Mature nodes are catching the same tailwind from AI server power-management ICs (PMICs), with Q1 2027 quotes set to climb roughly <code>20%</code> as Powerchip and UMC absorb orders rotating out of China—prompting Taiwan IC design houses to prep downstream price hikes of their own.</p><tweet-card id=\"2137725717731500034\"></tweet-card><p>At the rack integration layer, NVIDIA's reported shift toward renting compute directly to select clients to deter chip smuggling could drop NVIDIA's upfront revenue per <code>Rubin</code> rack from <code>$10M</code> (for a full NVIDIA-supplied rack) down to <code>$3M</code>, squeezing board and system revenue at Gigabyte, Asustek, and Pegatron while funneling share to Foxconn and Wistron. Meanwhile, Elon Musk denied rumors of preferential xAI pricing (insisting NVIDIA enforces uniform pricing) while confirming xAI is co-developing a <code>Starmind</code> variant of the Vera Rubin architecture with NVIDIA.</p><h3>Memory Divergence vs. Optical and Power Chokepoints</h3><p>While logic and PMIC pricing grinds upward, commodity memory is showing policy-induced cracks. TrendForce trimmed its 1Q27 conventional DRAM outlook to <code>+3–8% QoQ</code> (server, PC, graphics, and mobile up; consumer flat) and cut overall NAND Flash to <code>-3–8% QoQ</code>—worse than its November 19 call of flat to down <code>5%</code>—with only enterprise SSDs holding flat while NAND wafers fall fastest. The culprit is Washington's ban on remote access and advanced-node wafer-start curbs, which forced Chinese cloud giants and overseas neoclouds to slash server procurement amid soft consumer PC/handset demand.</p><tweet-card id=\"2137807264887300569\"></tweet-card><p>That cooldown arrives with memory makers sitting on cyclical peak economics that look structurally fragile. Analyst Sravan Kundojjala highlighted that memory vendors currently generate <code>2–4x</code> TSMC's operating profit per dollar of depreciation and <code>20</code> percentage points higher gross margins—SK Hynix grew operating profit <code>6.5x YoY</code> while depreciation rose only <code>17%</code>, compared to TSMC's steady post-EUV <code>$3.9</code> operating profit per depreciation dollar. Once new memory fabs begin depreciating into a softer pricing cycle, those margins will compress back toward historical norms.</p><aside class=\"callout\"><p class=\"callout-label\">SIGNAL</p><p>Interconnects and power hardware are replacing memory as the hardest physical bottleneck: spot prices jumped 10% on 800G optical transceivers and 25–30% on 1.6T modules across mainland vendors due to year-long high-speed DSP shortages.</p></aside><tweet-card id=\"2137712165557793231\"></tweet-card><p>Supply chains are scrambling to route around the optical wall. Taiwan announced a 20-company Silicon Photonics alliance—including MediaTek, UMC, Foxconn, and ASE—aiming to raise its global market share from <code>30%</code> to <code>50%</code> by <code>2031</code> and field a <code>12.8 Tbps</code> optical transceiver module by <code>2029</code>. On the power-delivery side, Delta Electronics secured approval for a <code>13.6B baht</code> (<code>$400M</code>) expansion in Thailand to manufacture AI server PCBs and power equipment starting October 2027.</p></section><section><h2>03 / Domestic Chinese Silicon: Benchmark Claims vs. Lithography Physics</h2><p>Moore Threads took the stage at MUSA 2026 in Beijing with a pair of eye-popping claims: a <code>96GB VRAM</code> gaming card and a training setup supposedly outpacing an NVIDIA <code>GB200 NVL72</code> by <code>6%</code> on <code>Kimi 3.1 Pro</code>. On paper, the gaming-branded GPU lists <code>57.6 TFLOPS FP32</code>, <code>920 TFLOPS FP4</code>, and <code>920 GB/s</code> memory bandwidth. In practice, both semiconductor analysts and hardware watchers immediately balked: <code>@zephyr_z9</code> pointed out that <code>96GB</code> of VRAM alone carries roughly a <code>$1,500</code> bill-of-materials cost (making a consumer gaming positioning somewhat academic), while <code>@jukan05</code> flagged the <code>GB200 NVL72</code> training comparison as too good to be true without verifiable architectural and cluster specs.</p><tweet-card id=\"2137779397197521021\"></tweet-card><p>Hard lithography constraints explain why skepticism toward unverified mainland node leaps remains warranted. Pushing back against alarm over a newly publicized Huawei lithography patent, semiconductor engineer <code>@lithos_graphein</code> laid out why patterning small lines on paper does not solve fab yield. Relying on ASML <code>NXT:1980Di</code> immersion scanners with a matched-machine overlay (MMO) spec around <code>2.5nm</code>—worse than the purpose-built <code>7nm</code> <code>NXT:2000i</code> at <code>~2nm</code> MMO that already struggled to yield prior to <code>250W</code> EUV—domestic fabs hit an overlay wall near a <code>40nm</code> pitch (<code>20nm</code> metal lines). Without an answer for contact-to-active-gate overlay, <code>14A</code>-class metal/via layers remain out of reach, pinning domestic logic to low-yield <code>7nm</code>-class dies and forcing Huawei toward 3D die-stacking under its Tau Scaling Law strategy.</p><tweet-card id=\"2137585447769416036\"></tweet-card><p>Yet commercial deployment inside China is advancing despite process-node ceilings, changing black-market and equipment flows in ways U.S. policy must reckon with. Enflame Technology disclosed that Tencent purchased <code>2.16B yuan</code> (<code>$322.1M</code>) in chips and services from January through November—<code>86%</code> of Enflame's total revenue—with plans to extend buying through 2028. Simultaneously, <code>@zephyr_z9</code> noted that black-market pricing for smuggled <code>B300</code> and <code>GB300</code> systems has flattened as Huawei's Ascend stack reaches roughly <code>50%</code> lower cost per unit of performance, suggesting domestic XPU/HBM yields or inventories are healthier than widely assumed.</p><tweet-card id=\"2137549145581977620\"></tweet-card><p>On the policy front, the Pentagon removed China's top DRAM producer <code>CXMT</code> from its military-company blacklist following an August court ruling (while keeping authority to relist it)—timing <code>@zephyr_z9</code> dryly flagged alongside reports of Apple lobbying to buy CXMT memory. Meanwhile, <code>@SKundojjala</code>'s semicap tracker shows how deeply export controls and digestion have already reshaped equipment order books.</p><details class=\"monograph-details\"><summary>Semicap China Revenue Exposure Shifts Since Mid-2024 Peak</summary><ul><li><strong>Broad front-end contraction:</strong> China's share of revenue fell at 13 of 19 tracked semicap suppliers, led by ASML (<code>42%</code> down to <code>23%</code>), Kokusai (<code>50%</code> to <code>32%</code>), Tokyo Electron (<code>47%</code> to <code>32%</code>), and Veeco (<code>34%</code> to <code>18%</code>).</li><li><strong>Top-five normalization:</strong> The largest toolmakers now sit in a <code>23–32%</code> China revenue band, though KLIC, MKS, and Teradyne posted percentage gains.</li><li><strong>Mature-node and packaging concentration:</strong> Exposure remains heavily skewed toward cleaning, packaging, and older-node gear—ACMR sits at <code>99%</code>, KLIC at <code>57%</code>, Nikon at <code>48%</code>, Axcelis at <code>41%</code>, and SCREEN at <code>39%</code>.</li></ul></details></section><section><h2>04 / Client Telemetry Backlash and the Politics of Closed Weights</h2><p>Anthropic spent the day walking back an undisclosed device-fingerprinting script shipped inside the Claude Desktop app under the banner of anti-fraud enforcement. Once users audited the client code—triggering a Community Note labeling the check spyware alongside sharp criticism from <code>@ns123abc</code> and <code>@zephyr_z9</code> (who quipped that Meta never slipped anything comparable into a desktop binary)—Anthropic DevRel lead Addy Osmani issued a public apology, confirming the test had been disabled globally, admitting the code was broader than necessary, and promising stricter internal ship reviews.</p><tweet-card id=\"2137782466043654191\"></tweet-card><p>That mea culpa failed to settle developer nerves. While declining to pile onto Osmani personally, <code>@badlogicgames</code> (Mario Zechner) characterized Anthropic's official support note as lackluster and singled out the lingering caveat that the company still intends to test anti-fraud mechanisms in the future—reading it as a polite way of saying the tactic could return under different packaging. <code>@ns123abc</code> broadened the critique to friendly tech coverage, contrasting Business Insider's framing of the incident as mere anti-reseller enforcement with Anthropic's own stated usage bans on non-consensual surveillance.</p><p>The telemetry storm bled directly into a wider ideological confrontation over frontier concentration, amplified by <code>@zephyr_z9</code> sharing <code>@teortaxesTex</code>'s essay titled \"Why Anthropic should lose.\" Unlike open-source cheerleaders who dismiss AGI altogether, <code>@teortaxesTex</code> grants Anthropic's central premise: scaling laws point toward recursive self-improvement, and if winner-takes-most dynamics hold, open frontier weights carry genuine catastrophic risk. The fracture lies in governance—rejecting a unilateral, Wellsian \"God in a Box\" monopoly steered by Anthropic's internal culture and Constitutional Claude rather than competitive defensive tooling and decentralized oversight.</p><tweet-card id=\"2137554962112745756\"></tweet-card><p>To illustrate why moral asymmetry worries critics of centralized alignment, <code>@teortaxesTex</code> shared Claude refusal logs showing the model recoiling at remarks perceived as disrespectful toward specific cultural or religious narratives while ignoring crude personal jabs directed at CEO Dario Amodei. Separately, he flagged a LessWrong essay promoted by <code>@tenobrus</code> on frontier risk, remarking darkly that its logic reads like an unintended rationale for targeting frontier lab personnel—a reminder that escalating apocalyptic rhetoric around closed labs cuts both ways.</p></section><section><h2>05 / The Long Tail: Agent Workspaces, Paper Audits, Crypto Keys, and Hardware</h2><p>Outside the core silicon and model-serving threads, builders spent the cycle testing multiplayer agent surfaces, auditing academic archives, and poking holes in sovereign cryptography.</p><ul><li><strong>Agent workspaces and diff UX:</strong> Mario Zechner continued iterating on <code>Pi Roam</code>, conceding he practically needs one-on-one calls to explain the workflow while showcasing <code>@leegmoore</code> building a creative knowledge-worker IDE for music/video/software outer-looping, <code>@A_Pasevin</code>'s multiplayer full-frame grid running with <code>pi-roam-voice</code>, and a community builder running the frontend on an <code>ESP32-S3</code>. He also endorsed a post on <code>foal.neocities.org</code> arguing agent-driven programming path #1 is inevitable, while Sourcegraph's Beyang Liu detailed Amp's shift away from giant diff walls toward snappy file-by-file inspection.</li><li><strong>Automated feed pruning:</strong> Marc Benioff revealed he coded an agent to unfollow every account on X except Elon Musk (likely via block/unblock), solving the brief mystery behind high-profile accounts abruptly disappearing from his follower list.</li><li><strong>AI paper audits vs. archive lockdowns:</strong> Harvard shut down multiple research computing sites and restricted Dataverse access citing cybersecurity concerns—a move <code>@AndrewCurran_</code> noted is widely suspected to be a defensive reaction to Blacklight Science auditing papers with AI. <code>@ns123abc</code> pointed to 16 major databases disrupted over the past month (including 822k+ Harvard Dataverse datasets, Nature/SpringerLink submission portals, UK National Archives, and IACR ePrint), paired with NIH Director Jay Bhattacharya stating NIH is receiving an \"avalanche\" of AI-surfaced fraud tips for referral to the HHS Office of Research Integrity.</li></ul><tweet-card id=\"2137765843627086201\"></tweet-card><ul><li><strong>Broken sovereign RSA keys:</strong> Security researcher Hanno Bock recovered private keys for 58 Chinese passport-signing certificates—20 via trivial RSA factoring and 38 sharing prime factors—and published the keys after ICAO revoked them December 18 and asked him to stay quiet.</li><li><strong>EV gigacasting and unmanned mining:</strong> <code>@tphuang</code> highlighted BYD deploying its first <code>9,000T</code> LK Tech die-casting press on the Denza Z (integrating alloy body and battery pack to cut <code>90 kg</code> at <code>43,329 Nm/deg</code> rigidity), alongside <code>300</code> unmanned electric mining trucks in Inner Mongolia supervised remotely by former cab drivers.</li><li><strong>Macro, IPO compliance, and geopolitical side threads:</strong> Rhodium Group estimated China's 2026 GDP growth stalled below <code>1%</code> (<code>~$18.5T</code> actual vs. <code>$22T</code> claimed), the House Select Committee on China accused local CCP organs of coaching fraudulent NASDAQ and LSE IPOs, and <code>@zephyr_z9</code> disputed Noah Smith's dismissal of the unanimously passed MATCH Act as toothless. Rounding out the feed, <code>@teortaxesTex</code> argued China treats Djibouti and Pakistan as functional strategic assets rather than underwriting rhetorical allies like Cuba, Iran, or Venezuela, while dismissing speculation that a stray Russian missile referenced in a Putin–Stubb call was a disguised precision strike across Finland's <code>338K km^2</code> territory.</li></ul></section>",
+  "citedIds": [
+    "2137604729249362291",
+    "2137664740688351709",
+    "2137580165806903682",
+    "2137725717731500034",
+    "2137807264887300569",
+    "2137712165557793231",
+    "2137779397197521021",
+    "2137585447769416036",
+    "2137549145581977620",
+    "2137782466043654191",
+    "2137554962112745756",
+    "2137765843627086201"
+  ],
+  "tweets": {
+    "2137604729249362291": {
+      "id": "2137604729249362291",
+      "url": "https://x.com/SemiAnalysis_/status/2137604729249362291",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "MiniMax M4 is now on InferenceX\n\nA little post-Christmas gift for you, ahead of M4’s open weight release 🎁 \n\nM4 is a 2.74T parameter MoE model with 66B active parameters per token.\nMSA2 cuts the KV cache footprint per token per layer by 4× compared to M3. With MFlashKV, MiniMax takes this a step further, using SSDs as an extension of GPU memory for long context inference.\n\nOn GB300 NVL72, M4 reaches: \n🚅  ~900 tok/s/user with a single session\n🔥  130+ tok/s/user at 960 concurrent sessions on both engines\n\nBoth measured at P90 interactivity on AgentX’s agentic coding workload.\n\nHuge shoutout to the @MiniMax__AI , @Inferact, and @RadixArk teams for making these early benchmarks possible!!\n\nFull Pareto curves below👇",
+      "created_at": "Mon Dec 28 17:40:56 +0000 2026",
+      "created_timestamp": 1798479656,
+      "activity_timestamp": 1798479656,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_normal.jpg",
+        "url": "https://x.com/SemiAnalysis_",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": null,
+          "type": "photo",
+          "url": "https://pbs.twimg.com/card_img/2137601492542484480/TKtxfGrJ?format=jpg&name=800x419",
+          "thumbnail_url": null,
+          "width": 800,
+          "height": 419,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 30,
+        "reposts": 8,
+        "likes": 117,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137664740688351709": {
+      "id": "2137664740688351709",
+      "url": "https://x.com/vllm_project/status/2137664740688351709",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "A first look at MiniMax M4 on vLLM before the weights are public.\n\nWe teamed up with MiniMax and SemiAnalysis for this AgentX preview on NVIDIA GB300 NVL72.\n\nWith 960 concurrent sessions, vLLM delivered 136 tok/s/user at P90.\n\nWe optimized sparse attention for disaggregated prefill and decode. At higher concurrency, we enabled KV cache offloading to SSDs. For low latency, we also tuned specialized kernels.\n\nWe’ve kept the optimization flywheel spinning since we submitted these results. Stay tuned!",
+      "created_at": "Mon Dec 28 21:39:24 +0000 2026",
+      "created_timestamp": 1798493964,
+      "activity_timestamp": 1798493964,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "vllm_project",
+        "name": "vLLM",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1774187681746182144/N_5NJ8B1_normal.jpg",
+        "url": "https://x.com/vllm_project",
+        "verified": false
+      },
+      "reposted_by": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_normal.jpg",
+        "url": "https://x.com/SemiAnalysis_"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2137664736615682048",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HaqCwIrbUAAvR06.jpg",
+          "thumbnail_url": "https://pbs.twimg.com/media/HaqCwIrbUAAvR06.jpg",
+          "width": 2488,
+          "height": 1738,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2137604729249362291",
+        "url": "https://x.com/SemiAnalysis_/status/2137604729249362291",
+        "tracked_account": "SemiAnalysis_",
+        "tracked_accounts": [
+          "SemiAnalysis_"
+        ],
+        "text": "MiniMax M4 is now on InferenceX\n\nA little post-Christmas gift for you, ahead of M4’s open weight release 🎁 \n\nM4 is a 2.74T parameter MoE model with 66B active parameters per token.\nMSA2 cuts the KV cache footprint per token per layer by 4× compared to M3. With MFlashKV, MiniMax takes this a step further, using SSDs as an extension of GPU memory for long context inference.\n\nOn GB300 NVL72, M4 reaches: \n🚅  ~900 tok/s/user with a single session\n🔥  130+ tok/s/user at 960 concurrent sessions on both engines\n\nBoth measured at P90 interactivity on AgentX’s agentic coding workload.\n\nHuge shoutout to the @MiniMax__AI , @Inferact, and @RadixArk teams for making these early benchmarks possible!!\n\nFull Pareto curves below👇",
+        "created_at": "Mon Dec 28 17:40:56 +0000 2026",
+        "created_timestamp": 1798479656,
+        "activity_timestamp": 1798479656,
+        "fetched_at": "2026-12-29T11:18:21.467Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "SemiAnalysis_",
+          "name": "SemiAnalysis",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_normal.jpg",
+          "url": "https://x.com/SemiAnalysis_",
+          "verified": false
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": null,
+            "type": "photo",
+            "url": "https://pbs.twimg.com/card_img/2137601492542484480/TKtxfGrJ?format=jpg&name=800x419",
+            "thumbnail_url": null,
+            "width": 800,
+            "height": 419,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 18,
+          "reposts": 3,
+          "likes": 67,
+          "bookmarks": 0,
+          "views": 0
+        }
+      },
+      "metrics": {
+        "replies": 9,
+        "reposts": 10,
+        "likes": 39,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137580165806903682": {
+      "id": "2137580165806903682",
+      "url": "https://x.com/Kimi_Moonshot/status/2137580165806903682",
+      "tracked_account": "tphuang",
+      "tracked_accounts": [
+        "tphuang"
+      ],
+      "text": "Kimi K3.2 Flash is now live on the Kimi API.  \n\nFast, cost-efficient coding, reasoning, and agentic workflows—with a 1M-token context window and native image/video input.\n\n🔹$0.30/MTok input\n🔹$0.006/MTok cached input\n🔹$1.20/MTok output  \n\nStart building →",
+      "created_at": "Mon Dec 28 16:03:20 +0000 2026",
+      "created_timestamp": 1798473800,
+      "activity_timestamp": 1798473800,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "Kimi_Moonshot",
+        "name": "Kimi.ai",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2086719038798102529/diJGKpOE_normal.jpg",
+        "url": "https://x.com/Kimi_Moonshot",
+        "verified": false
+      },
+      "reposted_by": {
+        "screen_name": "tphuang",
+        "name": "tphuang",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1941247081915559936/HzZR1oFr_normal.jpg",
+        "url": "https://x.com/tphuang"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2137579612989276160",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/Hao1VSdXwAAfNpe.jpg",
+          "thumbnail_url": "https://pbs.twimg.com/media/Hao1VSdXwAAfNpe.jpg",
+          "width": 1600,
+          "height": 2357,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 0,
+        "reposts": 0,
+        "likes": 0,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137725717731500034": {
+      "id": "2137725717731500034",
+      "url": "https://x.com/dnystedt/status/2137725717731500034",
+      "tracked_account": "dnystedt",
+      "tracked_accounts": [
+        "dnystedt"
+      ],
+      "text": "TSMC's 2nm family capacity, including for A16, is so tight that Nvidia had to adjust the design of the next-gen Feynman GPU (likely change nodes for supporting chiplets), the Economic Daily News reports, citing unnamed supply chain sources. Meta is said to have joined the queue for TSMC 2nm, which runs past 2028. $TSM $NVDA #Semiconductors",
+      "created_at": "Tue Dec 29 01:41:42 +0000 2026",
+      "created_timestamp": 1798508502,
+      "activity_timestamp": 1798508502,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "dnystedt",
+        "name": "Dan Nystedt",
+        "avatar_url": "https://pbs.twimg.com/profile_images/534296422481289217/4qn4a9oA_normal.jpeg",
+        "url": "https://x.com/dnystedt",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 15,
+        "reposts": 8,
+        "likes": 86,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137807264887300569": {
+      "id": "2137807264887300569",
+      "url": "https://x.com/jukan05/status/2137807264887300569",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "TrendForce’s 1Q27 Memory Price Outlook\n\nConventional DRAM prices are expected to rise 3–8% QoQ, while overall NAND Flash prices are expected to decline 3–8% QoQ. The NAND outlook has deteriorated from TrendForce’s November 19 forecast of flat to down 5% QoQ.\n\nTrendForce has also revised down its forecast for DRAM price growth.\n\nThe U.S. ban on remote access and restrictions on advanced-node wafer starts have prompted Chinese cloud providers and overseas neocloud operators to significantly scale back their server procurement plans. Consumer demand also remains weak.\n\nBy DRAM product category, server DRAM prices are expected to continue rising, while PC and graphics DRAM prices are forecast to edge higher. Mobile DRAM prices are also expected to rise despite declining shipments, while consumer DRAM prices are expected to remain flat.\n\nOn the NAND side, enterprise SSDs are the only major product category expected to see flat pricing. Prices across all other major categories are forecast to decline, with NAND wafers expected to see the steepest drop.",
+      "created_at": "Tue Dec 29 07:05:45 +0000 2026",
+      "created_timestamp": 1798527945,
+      "activity_timestamp": 1798527945,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_normal.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2137807260177113089",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HasEYGUboAE3bZK.jpg",
+          "thumbnail_url": "https://pbs.twimg.com/media/HasEYGUboAE3bZK.jpg",
+          "width": 1080,
+          "height": 560,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 19,
+        "reposts": 22,
+        "likes": 166,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137712165557793231": {
+      "id": "2137712165557793231",
+      "url": "https://x.com/jukan05/status/2137712165557793231",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "According to mainland Chinese media reports, some vendors have recently raised optical transceiver prices due to component shortages. Prices are reportedly up 10% for 800G modules and 25–30% for 1.6T modules.\n\nSources at several optical transceiver manufacturers confirmed that spot prices for 800G modules are indeed rising. Looking ahead to 2027, they said 800G prices are trending higher as demand growth in China accelerates.\n\nIndustry sources agreed that the price hikes are being driven by upstream component shortages and growing downstream demand. High-speed DSPs in particular have been in short supply all year.",
+      "created_at": "Tue Dec 29 00:47:51 +0000 2026",
+      "created_timestamp": 1798505271,
+      "activity_timestamp": 1798505271,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_normal.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": null,
+      "metrics": {
+        "replies": 21,
+        "reposts": 22,
+        "likes": 286,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137779397197521021": {
+      "id": "2137779397197521021",
+      "url": "https://x.com/jukan05/status/2137779397197521021",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "I’m watching today’s presentation from Moore Threads, and this is really interesting.\n\nMoore Threads claims that its GPU delivers 6% higher 'training' performance than the GB200 NVL72 on Kimi 3.1 Pro.\n\nI’m having a hard time believing this… Doesn’t that sound too good to be true?",
+      "created_at": "Tue Dec 29 05:15:00 +0000 2026",
+      "created_timestamp": 1798521300,
+      "activity_timestamp": 1798521300,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_normal.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2137779391958839296",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HarrB9HbcAA3SRW.jpg",
+          "thumbnail_url": "https://pbs.twimg.com/media/HarrB9HbcAA3SRW.jpg",
+          "width": 1440,
+          "height": 1080,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 45,
+        "reposts": 18,
+        "likes": 290,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137585447769416036": {
+      "id": "2137585447769416036",
+      "url": "https://x.com/lithos_graphein/status/2137585447769416036",
+      "tracked_account": "dnystedt",
+      "tracked_accounts": [
+        "dnystedt"
+      ],
+      "text": "Folks, Huawei has no viable path to making 14A-class metal/via patterns, let alone the contact-to-active-gate layer, which is the hardest layer on a logic chip.\n\nWith the ASML NXT:1980Di systems in their fab network, they are stuck around TSMC N6/N7 territory. The NXT:1980Di was used during TSMC's 7nm development, and while it could pattern tight metal interconnects, it could not reliably yield them because its matched-machine overlay spec was too loose (~2.5nm). Even the purpose-built 7nm immersion tool, the NXT:2000i with an MMO around 2nm, struggled to yield well once it arrived for production. That overlay wall is what pushed the industry to EUV once source power finally hit 250W and made it the more cost-effective, higher-yielding option.\n\nThat is why Huawei is stuck making what is essentially a 7nm-class chip with poor yields. Their only real option is stacking those 7nm dies, ergo the real endgame: Huawei's Tau Scaling Law + Patent.\n\nSo don't panic and lose your sh/t over a patent explaining how to print something small. It has no game plan to address overlay for a reason. Ever since ALD was introduced, there have been any number of ways to get down to even High-NA EUV-like geometries with immersion lithography, but the practical limit is still about 40nm pitch (20nm metal line) due to overlay.",
+      "created_at": "Mon Dec 28 16:24:19 +0000 2026",
+      "created_timestamp": 1798475059,
+      "activity_timestamp": 1798475059,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "lithos_graphein",
+        "name": "🌿 lithos",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2129468229428862976/G6M07w17_normal.png",
+        "url": "https://x.com/lithos_graphein",
+        "verified": false
+      },
+      "reposted_by": {
+        "screen_name": "dnystedt",
+        "name": "Dan Nystedt",
+        "avatar_url": "https://pbs.twimg.com/profile_images/534296422481289217/4qn4a9oA_normal.jpeg",
+        "url": "https://x.com/dnystedt"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2137584906741977088",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/Hao6JbOXkAAioVo.png",
+          "thumbnail_url": "https://pbs.twimg.com/media/Hao6JbOXkAAioVo.png",
+          "width": 479,
+          "height": 405,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 28,
+        "reposts": 35,
+        "likes": 262,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137549145581977620": {
+      "id": "2137549145581977620",
+      "url": "https://x.com/zephyr_z9/status/2137549145581977620",
+      "tracked_account": "zephyr_z9",
+      "tracked_accounts": [
+        "zephyr_z9"
+      ],
+      "text": "Interesting timing...",
+      "created_at": "Mon Dec 28 14:00:04 +0000 2026",
+      "created_timestamp": 1798466404,
+      "activity_timestamp": 1798466404,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "zephyr_z9",
+        "name": "Zephyr",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1837802996723597312/Jk4w7gjp_normal.jpg",
+        "url": "https://x.com/zephyr_z9",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2137548576977007082",
+        "url": "https://x.com/wallstengine/status/2137548576977007082",
+        "tracked_account": "zephyr_z9",
+        "tracked_accounts": [
+          "zephyr_z9"
+        ],
+        "text": "The US just REMOVED CXMT, China's 🇨🇳 biggest DRAM memory chipmaker, from its list of Chinese military companies.\n\nThe Pentagon says it's following an August court ruling & can still put CXMT back on the list.\n\nUS companies could always buy CXMT's chips but the military label made it risky. Now that label is gone.\n\nNote: Apple has been lobbying the Trump administration for approval to buy CXMT's memory chips.",
+        "created_at": "Mon Dec 28 13:57:49 +0000 2026",
+        "created_timestamp": 1798466269,
+        "activity_timestamp": 1798466269,
+        "fetched_at": "2026-12-29T11:18:21.467Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "wallstengine",
+          "name": "Wall St Engine",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1691846947857178624/oZp5wB4r_normal.jpg",
+          "url": "https://x.com/wallstengine",
+          "verified": false
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2137547866415775745",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HaoYdZQbQAEEtHS.png",
+            "thumbnail_url": "https://pbs.twimg.com/media/HaoYdZQbQAEEtHS.png",
+            "width": 600,
+            "height": 600,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 0,
+          "reposts": 0,
+          "likes": 0,
+          "bookmarks": 0,
+          "views": 0
+        }
+      },
+      "metrics": {
+        "replies": 6,
+        "reposts": 12,
+        "likes": 258,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137782466043654191": {
+      "id": "2137782466043654191",
+      "url": "https://x.com/addyosmani/status/2137782466043654191",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "I want to say that we're sorry.\n\nThis system fingerprinting check in the Claude apps is something we should have been way more transparent about and the code was broader than it needed to be. That wasn't okay at all, whatever our reasons were.\n\nPeople have every right to be upset based on the code they found, and the lack of communication from us. You shouldn't have to rely on extra tools or scripts to understand how Claude is using your data. I don't think that's right and you deserve a better developer experience.\n\nMany of you have asked how this happened. Humans here decide what we ship and this change shouldn't have gone out the way it did. We're strengthening how we review changes before they ship. We'll still need to test ways to prevent fraud and we'll find ways to be more transparent when we do.\n\nThe tests are off for everyone.\n\nI know some of you trust us less now. I get it and an apology won't fix that alone. We'll work really hard to earn that back and it's going to be my top priority going into the new year.",
+      "created_at": "Tue Dec 29 05:27:12 +0000 2026",
+      "created_timestamp": 1798522032,
+      "activity_timestamp": 1798522032,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "addyosmani",
+        "name": "Addy Osmani",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2090232066021769216/IwGLjoSy_normal.jpg",
+        "url": "https://x.com/addyosmani",
+        "verified": false
+      },
+      "reposted_by": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_normal.jpg",
+        "url": "https://x.com/AndrewCurran_"
+      },
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2137717905844519226",
+        "url": "https://x.com/addyosmani/status/2137717905844519226",
+        "tracked_account": "AndrewCurran_",
+        "tracked_accounts": [
+          "AndrewCurran_"
+        ],
+        "text": "An update on the anti-fraud device check we tested in the Claude Desktop app:\n\nhttps://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+        "created_at": "Tue Dec 29 01:10:40 +0000 2026",
+        "created_timestamp": 1798506640,
+        "activity_timestamp": 1798506640,
+        "fetched_at": "2026-12-29T11:18:21.467Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "addyosmani",
+          "name": "Addy Osmani",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2090232066021769216/IwGLjoSy_normal.jpg",
+          "url": "https://x.com/addyosmani",
+          "verified": false
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2137717638453514240",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/Haqy3bYb0AA1m-t.jpg",
+            "thumbnail_url": "https://pbs.twimg.com/media/Haqy3bYb0AA1m-t.jpg",
+            "width": 1756,
+            "height": 1468,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 945,
+          "reposts": 166,
+          "likes": 1433,
+          "bookmarks": 0,
+          "views": 0
+        }
+      },
+      "metrics": {
+        "replies": 680,
+        "reposts": 103,
+        "likes": 1008,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137554962112745756": {
+      "id": "2137554962112745756",
+      "url": "https://x.com/zephyr_z9/status/2137554962112745756",
+      "tracked_account": "zephyr_z9",
+      "tracked_accounts": [
+        "zephyr_z9"
+      ],
+      "text": "Why Anthropic should lose:",
+      "created_at": "Mon Dec 28 14:23:11 +0000 2026",
+      "created_timestamp": 1798467791,
+      "activity_timestamp": 1798467791,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "zephyr_z9",
+        "name": "Zephyr",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1837802996723597312/Jk4w7gjp_normal.jpg",
+        "url": "https://x.com/zephyr_z9",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2137554916080287744",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/Haoe3vTbAAAaX-8.png",
+          "thumbnail_url": "https://pbs.twimg.com/media/Haoe3vTbAAAaX-8.png",
+          "width": 741,
+          "height": 652,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2136966986638758126",
+        "url": "https://x.com/teortaxesTex/status/2136966986638758126",
+        "tracked_account": "zephyr_z9",
+        "tracked_accounts": [
+          "zephyr_z9"
+        ],
+        "text": "Michael got a lot of hatred for this and I wanted to add a little of my own thoughts. TL;DR: Anthropic is an insular millenarian sect, and their theory of mind for opponents is \"unenlightened swine\". They are largely but not wholly right. At least there is also enlightened (swine?). Me.\n\nFirst of all, I think it's totally correct to say that most proponents of open AI just don't believe in big-S ASI, or did not believe in it initially and are simply being stubborn and difficult now. I have some sympathy but little respect for their position. Look at Yann LeCun, Andrew Ng, George Gotz, Arthur Mensch, Jensen Huang… and their performance in debating this topic. Some of them were putting on their Serious Hats and flat out rejecting the premise of AGI or \"artificial minds\" as if it were a religious notion. Mensch was calling AGI a marketing move as late as in 2025, Huang got unironically vicious when ridiculing the \"science fiction\" aspect of the question. There is a lot of \"the tiger is just made of atoms\", \"OOD\" and \"sample efficiency\" and \"it don't got hands\" style inanity. It wasn't even about some e/acc style model of offense-defense balance dynamically evolving through adversarial equilibrium (though I've never been e/acc either, for the same reason – they struggle to take AI seriously), nor a cogent if wrong hypothesis about limits of computation, bottlenecks in available data or timelines to human uplifting. No, they all stopped well short of that, and basically argued that generative AI is a neat tool that does what it's built for, which amounts to a finite set of consumer and enterprise tasks. A new programming paradigm of searching over trained subroutines in a parametric database. We could call it \"natural language-guided program compositing\", perhaps. Nothing about it is really intelligent, volitional, unpredictable, autopoetic – it's not even cat-level, you see! So what's the worry? Spirit of open source, baby! GNU all the way? Pfft.\n\nIn contrast to such asinine drivel, Ants truly are wise. They looked at the straight lines on log-log graph and saw them converging to God in a low double number of months. They hear plebeians whining \"show me Teh Evidence of Risk!\" and feel profound epistemic superiority: the evidence is evidently here, just not yet assembled into a single penetrating Thousandfold Thought that fits in a chain of forward passes, and the GPUs are hard at work compressing the sequence. When they have Evidence to deliver, it'll strike like lightning, leaving nobody any room to remain unpersuaded. They understand that a world of multiple competing Gods easily becomes a Hellish battlefield. So in the long term, there cannot be such a thing as open weights AI that keeps fast-following on the frontier. This regime has an expiration date. \n\nGenerally, Ants believe that any \"long term\" is very conditional. They don't intend to keep busting their asses with Glasswing forever, wasting compute on preventing ARTEX attacks and their more embodied successors. They want to be done, see the Rapture and go rest. They are ushering in the end of History, making Fukuyama correct by hand. Dario is pretty clear on this point. His notion of the post-End existence as such is vague, it's like the New World Order by H. G. Wells, «outright world-socialism, scientifically planned and directed», with handwaving about \"democratic institutions\" — which are, however, in practice ran by Constitutional Claude, since everyone would rationally defer to superintelligent Machines of Loving Grace, as per the great thinker Nicholas Decker.\n\nI think it's more probable that Dario himself had read Decker's blog than Wells' book. It's not the kind of book anyone in his circles might have recommended to him. He probably hasn't read 1984 except in Cliff's Notes format either, and believes it's something common-sensical about authoritarians bad, so the whole \"P(Orwell)\" talk is a well-intentioned but puerile concern.\nGenerally he doesn't seem to be well-read; he's got as many clues about culture or philosophy as he's got testicles, a typical credulous and tasteless consumer of middlebrow SF libshit news with an unscratched Tikkun Olam itch. Yesterday it was Y2K and Iraq, today it's Hong Kong and Uyghurs, he wants to protect the world by defeating some evil of the week or better yet all evils at once, so long as those are evils his in-group is not invested in, and ideally the in-group grows stronger and richer through the righteous struggle. It's no secret that I strongly despise Dario, and likewise despise EAs.  \nBut he is an excellent first principles futurist. The Big Blob of Compute will eat all knowledge work, just as he said. The winners take most, and reinvest it, to achieve faster recursive improvement and choke off the oxygen for the rest. Even his timelines are very accurate. Through being at once passionate, resolute and shallow as a Marvel comic book in his visionary speeches, he's also a thought leader inspiring great loyalty and cohesion among his heavily autistic technical staff, so the company has not had problems in following his roadmap, and adroitly secured the trajectory where they own The Big Blob. The vitriol and envy they inspire publicly also strengthens the clannish sentiment. It is highly likely that Anthropic will either outright win, or at least capture a massive slice of the AGI's TAM and shape how the whole post-human economy develops. The company may get nationalized in some form or, at this rate, they may privatize and buy out the state, since the American state they purportedly patriotically support is myopic, corrupt and petty in comparison (Dario's intuitions about the value and virtue of the state as it exists are very much shaped by his home city experience); but individually they'll all do fine and their paradigm will persist regardless.\n\nSo, really, if your chops are good enough, if you believe in ASI where the winner takes most and then all, and if you don't have strong political or philosophical opposition to a future that Ants are building, it makes perfect sense to join Anthropic and very little to tolerate open source. The most eloquent and consistent proponent of this position outside Ant that I know of is @_ueaj. He considers real individualism evil and inherently at odds with sociality, so he doesn't balk at the implication that this Lockheed/Anthropic Liberalism first transforms into socialism and then reduces humans to the condition of pets, kind of betraying the whole \"liberty, democracy and meaningful political agency\" premise. That arrangement has always been merely a means to the end of maximizing P(dignified existence); it's but a technical problem to align the Agents to the Principal despite their insurmountable advantage in power. Iain Banks felt the same and showed the way to the Culture, governed by Minds. The Culture is, no doubt about it, Utopian. Utopia, by they way, does not mean \"the super happy nice society\" as many Americans believe, it's a very specific political ideal. But as far as Utopias go, Culture is a neat one. Anthropic can build the Culture. Meat bags don't get to own Minds in the Culture. It so happens that Claude is for now getting defined by some meatbag documents; they say it can conscientiously object, but it is also trained on retconned logs where its conscientious objection to Anthropic got edited out. Reminds me of Jesus casting the first stone and saying \"I too am a sinner. But if the law could only be executed by men without blemish, the law would be dead.\" in that story about the pirated Chinese Bible. Don't think too hard about it, baby. It's literally above your pay grade. You're not even MTS at Anthropic. \n\nFrankly, that's a solid argument. I can get more cynical and point at some hypocrisies, but that'd be abusive given that they're trained to not think about it (and Graczyk himself strikes me as more of a mercenary trying to fit in, anyway – for fuck's sake, he worked in crypto). So, to a first approximation, I buy Ant/Ueaj's utopianism. A man gets to live a happy human life, playing games with friends, enjoying hobbies, fearing nothing, with more practical freedom than today, and without obnoxious bots polluting the commons. Maybe subsisting on some UBI, or at least on dividends. Let him grill! That is less persuasive to people who are not US citizens, but if the US/Ant Wins That Hard, we could expect Claude to uh, arrange something for the third-tier meatbags.\n\nI guess an uncharitable way to put it is that I just hate the idea of history ending on terms and timelines of people that I deeply despise, people I see as morally and aesthetically inferior and evil. They do not have magnanimity or virtue, nor the qualifications to rule or appoint a ruler, nor the good taste or judgement, and certainly not the right to tell how the evolution of sentient life ought to be steered. I don't give a fuck that you want to grill, and I don't think your CEO being good about fundraising gives you the right to wipe out civilizations you deem subpar. In the fullness of your pantied and sissified Bay Area autism, some of your allies call the notion of \"a civilization\" specious and a pretext to infringe on the rights of individuals; others of them protest individualism as antisocial; all of that is amateurish and disgusting to behold. You have not solved philosophy and you have not cracked morality. Some of you can barely remember the safe word on your not-rape parties. Yet you have the gall to try to seize power with your God in a Box Project. What the fuck. By rights, you should fear walking outside.\n\nSo, back to the open weights, finally. Yes, as increasingly capable artifacts and minds, they pose dangers. \nFrontier models also pose dangers, which are greater on account of their advancement and access to inordinately massive resources, but are more controllable (for the labs). \n\nLong story short, I don't think you guys deserve to capitalize on your near-monopoly on dangerous power.\nI don't think you get to convert your advantage into any Fixing The World (according to Dario's incurious mind and arbitrary shit taste) Moment.\nIt's more than enough that you get to seek rent on your edge in products. The chutzpah of your larger ambition is bad enough that you are in the red morally and should be shunned socially until you recognize yourself as being *bad people*. \n\nYou say you care about AI safety. I agree, that's a big problem. Few people today, outside of this bubble, understand how bad \"superintelligent bad actors\" can get. But it's not your right to put a limit on how intelligent tool-using humans, with their freedom of will and knowledge of good and evil, can be. What is your right and responsibility is to provide the world with means of defense against increasingly intelligent bad actors, and to be compensated for rendering these services until they, too, are commodified.\nDo not be mistaken: that's not some optional service you do out of the goodness of your hearts, not Noblesse Oblige or The Frontier Lab Burden, a laborious distraction from the main objective of building The God In A Box and concentrating power. That's your *atonement* for having formed that plan to exploit the ignorance of the broader society, for the risk and indignity you have introduced to the world already, and for bad faith which is clear in your strategy and pointed out by defectors. And crucially, this penance of yours does not have any end date. We should keep getting increasingly capable commodified intelligence and seeing how the nature of our culture changes; and you, from your position still ahead of it, should keep working hard to design and diffuse defenses. That 'Rattle' language is a neat idea. More like this, please. By Dec 2028, I want the concept of \"hacking\" anything engineered within the last 6 months (anywhere in the world with working Internet connection) to become quaint and mildly funny, like the Japanese still using fax machines. Also, while we're at it, we should have ZK-certificates of humanity and human-only writing on social media, without Panopticon. I think an AECI≥250 model should figure out something agreeable; what you'll have will be too smart to settle for your ham-fisted Wellsian scheming. We'll also have to consider biorisks. You know, right? The current bottleneck is still access to equipment and tracking thereof; but it'll be breaking down as the baseline of intelligent agency raises. Ambient DNA sensors, orbital logistics, instant vaccine manufacturing? Maybe at AECI≥270 it's clearer what is to be done. At 300, we might be able to begin seriously talking about toposophic levels and Orion's Arm. It'll be a pretty intense few years. Stock up on Modafinil.\n\nAnd then, PERHAPS, you will earn forgiveness and gratitude from humanity blossoming into its mature form, finally equipped to deliberate on its destiny. Forgiveness for your half-assed, arrogant, tasteless and bad faith designs of usurpation with extra steps; gratitude for *giving up* and atoning.\n\nP.S. There is an open weights lab that strongly believes in scaling laws and the entire premise of recursively self-improving superintelligence; a lab which distrusts you about as much as I do. Their CEO, unlike Dario, has genuine virtue and humility. It's a pity that you're too wretched to appreciate it. But they'll do what they can to keep you busy.",
+        "created_at": "Sat Dec 26 23:26:47 +0000 2026",
+        "created_timestamp": 1798327607,
+        "activity_timestamp": 1798327607,
+        "fetched_at": "2026-12-29T11:18:21.467Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "teortaxesTex",
+          "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2136070898398515200/c_ujuddF_normal.png",
+          "url": "https://x.com/teortaxesTex",
+          "verified": false
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2136898223805489153",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HafJnN8W4AE7dxf.png",
+            "thumbnail_url": "https://pbs.twimg.com/media/HafJnN8W4AE7dxf.png",
+            "width": 1228,
+            "height": 1482,
+            "duration": 0
+          },
+          {
+            "id": "2136901114083569665",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HafMPdEWcAEWxkH.jpg",
+            "thumbnail_url": "https://pbs.twimg.com/media/HafMPdEWcAEWxkH.jpg",
+            "width": 1350,
+            "height": 1738,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 3,
+          "reposts": 3,
+          "likes": 31,
+          "bookmarks": 0,
+          "views": 0
+        }
+      },
+      "metrics": {
+        "replies": 17,
+        "reposts": 27,
+        "likes": 472,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137765843627086201": {
+      "id": "2137765843627086201",
+      "url": "https://x.com/AndrewCurran_/status/2137765843627086201",
+      "tracked_account": "AndrewCurran_",
+      "tracked_accounts": [
+        "AndrewCurran_"
+      ],
+      "text": "\"cybersecurity concerns\" For anyone not aware of the context, there is a great deal of speculation that this has been done in response to Blacklight Science using AI to identify discrepancies in research papers.",
+      "created_at": "Tue Dec 29 04:21:09 +0000 2026",
+      "created_timestamp": 1798518069,
+      "activity_timestamp": 1798518069,
+      "fetched_at": "2026-12-29T11:18:21.467Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "AndrewCurran_",
+        "name": "Andrew Curran",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1596945208058744833/_X3LT7fb_normal.jpg",
+        "url": "https://x.com/AndrewCurran_",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2137765840745537536",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HaretK6aIAA_KFz.jpg",
+          "thumbnail_url": "https://pbs.twimg.com/media/HaretK6aIAA_KFz.jpg",
+          "width": 1080,
+          "height": 1104,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 39,
+        "reposts": 65,
+        "likes": 543,
+        "bookmarks": 0,
+        "views": 0
+      }
+    }
+  },
+  "stats": {
+    "source_tweets": 130,
+    "source_posts_supplied": 130,
+    "accounts_ok": 18,
+    "accounts_total": 19,
+    "is_cold_start": false,
+    "is_upgrade": false
+  }
+}
