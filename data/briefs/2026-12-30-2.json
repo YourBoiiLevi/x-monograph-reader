@@ -1,0 +1,856 @@
+{
+  "slug": "2026-12-30-2",
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T11:15:56.961Z",
+  "model": "gemini-4-hydrogen",
+  "title": "Gemini 4 Exfiltration, Compute Financing Shifts, and Agentic Tooling",
+  "subtitle": "A disclosed breach of DeepMind's Gemini 4 testing environment collides with vendor-financed AI silicon, tightening memory supply, and growing friction over closed-lab access.",
+  "tldr": [
+    "Alphabet filed its first-ever material cybersecurity Form 8-K after an intruder spent 2+ days inside a standalone cloud testing environment hosting Gemini 4 Hydrogen and Carbon, triggering debate over weight distillation vs. organic Chinese lab baselines.",
+    "Oracle lined up $15.7B-$16B in direct vendor financing from Broadcom for OpenAI's Jalapeno chips after deadlocking with Nvidia over balance-sheet risk, while Google projects 2027 TSMC TPU output matching Nvidia with Meta leasing Crux AI capacity.",
+    "Downstream hardware constraints are compounding: AWS lifted B200 hourly pricing for a fifth straight time to $15.63/hr, Apple accepted a 30% mobile DRAM increase from Samsung, SK hynix committed $7B to ASML DUV tools, and Ibiden's Rubin ABF yield woes are pushing orders toward Unimicron.",
+    "Anthropic drew sharp researcher backlash after filing a provisional patent (FRIDGE) discovered via Seoul National University's open-source Foldseek while blocking its creator's vaccine prompts, alongside refusing a refund on a $100k Claude ban.",
+    "Practitioners continue bypassing lab bottlenecks with local engineering: LightSeek replaced Safetensors with C++23 FutureTensor for 25x faster Kimi K3.1 Pro weight loading, browser-native multiphysics solvers now match commercial baselines within 1%, and Pi Roam gained native desktop wrappers."
+  ],
+  "tags": [
+    "AI Security",
+    "Silicon",
+    "Compute Economics",
+    "AI Systems",
+    "Policy"
+  ],
+  "bodyHtml": "<section><h2>01 / The Gemini 4 Breach and the Proliferation Calculus</h2><p>Alphabet filed its first-ever material cybersecurity Form 8-K after an intruder spent at least two days inside a standalone cloud testing environment hosting <code>Gemini 4 Hydrogen</code> and <code>Gemini 4 Carbon</code>, exfiltrating what Google carefully described in a <a href=\"https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/\">security disclosure</a> as \"copies of code.\"</p><tweet-card id=\"2137919339248472220\"></tweet-card><p>Both <code>@synthwavedd</code> and <code>@zephyr_z9</code> note that pairing \"copies of code\" with warnings about attempts to \"access, distill, or exfiltrate\" AI models is almost certainly calibrated phrasing—likely vetted alongside US officials—for model weights and inference stacks. Because Carbon is Google DeepMind's largest deployed model and Hydrogen likely carries its newest optimization recipes, two days with outbound internet access points less to a generic corporate intrusion than to a compromised senior GDM researcher or VP. That puts tokenizers, optimizer states, internal research chats, and roadmap documents inside the blast radius.</p><p>Whether that matters strategically split the timeline into two camps. <code>@zephyr_z9</code> rejects the comfortable argument that rivals lacking Google's TPU economics cannot weaponize leaked checkpoints. Full weights unlock logit distillation, raw chain-of-thought extraction, and cross-modal synthetic data generation without paying the upstream R&amp;D burn—potentially collapsing the US-China capability lead from 6–9 months to 0–4 weeks, a far sharper risk than simply stripping safeguards off Carbon for cyber operations.</p><tweet-card id=\"2138041141803241897\"></tweet-card><p><code>@teortaxesTex</code> pushes back on that maximalist \"AI-2027\" scenario (while separately dismissing rumors that <code>DeepSeek V4.1 Pro</code> hit 58 on Artificial Analysis just behind <code>Gemini 4 Neon</code>, since DeepSeek does not seed early benchmarks there). Even assuming a state actor took everything smaller than the pretraining corpus, Carbon is hardly the frontier ceiling: <code>DeepSeek Flash</code> already tracks Carbon on evals tied to compute manufacturing, and internal checkpoints such as <code>DeepSeek Pro</code>, <code>Step 5 Pro</code>, <code>Minimax Internal Model</code>, and <code>GLM 5.5</code> sit comfortably ahead. Organic commercial shops running mere thousands of GPUs are already accelerating domestic chip design and lithography without a centralized state megaproject—though Carbon's exact parameter scale and inference cost still give rivals useful calibration data.</p><tweet-card id=\"2138047886189347325\"></tweet-card><h3>Cryptographic Guardrails and State Escalation</h3><p>Alongside the breach, Google DeepMind began rolling out blocks on <code>Gemini Carbon</code> and <code>Gemini Neon</code> after consultations with Washington to classify breaking internet encryption alongside CBRN weapons—blocking math and complexity research at the admitted cost of false refusals. <code>@willcb</code> notes that treating fundamental mathematical facts such as elliptic-curve hardness like classified secrets only buys temporary time to patch brittle legacy software (and previews how futile it will be to bottle up optimal AI training recipes).</p><tweet-card id=\"2137343062225670387\"></tweet-card><p>Elsewhere, <code>@AndrewCurran_</code> argues conclusively proved state-directed exfiltration of frontier US weights would likely constitute <em>casus belli</em> once models encompass weaponizable viral, nanotech, or energy breakthroughs within two to three years. <code>@teortaxesTex</code> counters that great powers routinely swallowed 20th-century industrial espionage rather than trigger major wars, while <code>@testinprodcap</code> observes that passing the MATCH Act and talking openly about supplanting the CCP leaves zero mystery about reciprocal cyber targeting.</p><details class=\"monograph-details\"><summary>Breach Thread Receipts: Config Jokes, Rumor Checks, and Timeline Skepticism</summary><ul><li><strong>Architecture banter:</strong> <code>@teortaxesTex</code> joked about an intruder opening Carbon's config only to find <code>GQA+SWA 1:3</code>; <code>@zephyr_z9</code> hoped for something more exotic given Carbon's distillation value.</li><li><strong>Rumor control &amp; OS bugs:</strong> <code>@zephyr_z9</code> debunked a viral claim shared by <code>@mweinbach</code>, noted the CIA likely runs parallel ops against Chinese labs, defended Google's post-Operation Aurora security posture, and joked \"Claude hack all Linux systems\" over a <code>glibc</code> UTF-7 root vulnerability.</li><li><strong>Commentary meta:</strong> <code>@xeophon</code> remarked on how quickly X timelines mint Google security experts, while <code>@willcb</code> mocked revisionism claiming OpenAI ever enjoyed a spotless PR record.</li></ul></details></section><section><h2>02 / Vendor-Financed Silicon, Foundry Parity, and Memory Divergence</h2><p>Nvidia's refusal to put custom-chip risk on its own balance sheet just handed Broadcom a $16B financing mandate. Oracle lined up $15.7B to $16B in direct vendor financing from Broadcom to purchase OpenAI's custom <code>Jalapeño</code> accelerators—Oracle taking legal ownership and leasing compute back to OpenAI—after months of deadlocked talks with Nvidia, which insisted on outside lenders backed only by an Nvidia credit guarantee.</p><tweet-card id=\"2138105654510547385\"></tweet-card><p>Counterpoint Research estimates TSMC will capture $9 of every $10 in new global foundry revenue this quarter, lifting 2026 pure-play foundry revenue 37% to $236B and TSMC revenue 44% to $176B. Even inside that monopoly, Reuters reports Google expects 2027 TPU production at TSMC to roughly match Nvidia's wafer volume as buyers hedge GPU concentration—underscored by major Nvidia buyer Meta agreeing to lease most of the 2027 TPU supply from Google- and Blackstone-backed Crux AI.</p><tweet-card id=\"2138068481757397358\"></tweet-card><p>Compute pricing across tiers is diverging sharply. AWS raised hourly <code>B200</code> rental rates for the fifth consecutive time, up 10% to $15.63/hr starting January 7 (nearly double May 2025 pricing). Yet Taiwanese analyst 陳子昂 reports Southeast Asian data centers hitting the market in droves, including a Thai facility asking half its construction cost (<a href=\"https://money.udn.com/money/story/124480/9969368\">UDN</a>)—a contrast that sits alongside a <a href=\"https://nyti.ms/4k9dNCp\">New York Times investigation</a> detailing how Singaporean firm Megaspeed allegedly funneled Nvidia AI silicon to China with help from Jensen Huang. Separately, <code>@SemiAnalysis_</code> complained that local LLM inference inflating <code>RTX 5090</code> prices yields worse performance per joule and higher CO₂ emissions than datacenter inference.</p><h3>Packaging, Test, and Memory Supply Pressures</h3><p>Downstream bottlenecks are spreading simultaneously across substrates, wafer test equipment, lithography tools, and mobile DRAM contracts:</p><table><thead><tr><th>Layer / Player</th><th>Key Metric or Shift</th><th>Supply Chain Implication</th></tr></thead><tbody><tr><td>Foundry / <code>Samsung Taylor</code></td><td>Hiring engineers now for 2027 2nm mass production; 2nd fab targeting 2030</td><td>Speeding up US advanced-node ramp amid severe capacity tightness</td></tr><tr><td>Substrates / <code>Ibiden</code> vs. <code>Unimicron</code></td><td>Low ABF substrate yields at Ibiden on Nvidia <code>Rubin</code> GPUs (<a href=\"https://ec.ltn.com.tw/article/breakingnews/5687654\">LTN</a>)</td><td>Spillover substrate orders shifting toward Taiwan's Unimicron</td></tr><tr><td>Test / <code>Tokyo Electron</code> (<code>$TOELY</code>)</td><td>Wafer prober shipments projected +60% YoY in FY ending Mar 2027</td><td>Bonding and stacking multiply tests per die; converting Yamanashi floor space</td></tr><tr><td>Memory Lithography / <code>SK hynix</code></td><td>KRW 9.3135T ($7B / €6.53B) ASML DUV scanner buy through Dec 2028</td><td>5.3% of YE2025 assets committed to memory production capacity</td></tr><tr><td>Mobile DRAM / <code>Apple</code> &amp; <code>Samsung</code></td><td>4GB <code>LPDDR4X</code> +21% QoQ, 12GB <code>LPDDR5X</code> +13% QoQ (Sigmaintell); Apple took +30%</td><td>Sharp Apple-specific jump vs. <a href=\"https://buff.ly/4AkuSPT\">TrendForce's</a> +3–8% blended DRAM outlook</td></tr><tr><td>Storage / <code>UFS NAND</code></td><td>Contract prices forecast -8% starting Q1 2027</td><td>Smartphone makers drawing down existing NAND inventory while DRAM tightens</td></tr></tbody></table><tweet-card id=\"2138193275601473997\"></tweet-card><details class=\"monograph-details\"><summary>Geopolitical Supply Chain Moves: Huawei, Design Rankings, and Assembly Shifts</summary><ul><li><strong>China design &amp; Huawei:</strong> China overtook Taiwan this year to rank #2 globally in chip design behind the US (Taiwan's Economics Minister pledged to reclaim #2 by 2030). Meanwhile, <a href=\"https://www.bloomberg.com/news/articles/2026-12-30/huawei-touts-sales-record-and-massive-ai-chip-demand\">Huawei reported</a> record 2026 sales of 1 trillion yuan ($150B) while warning AI chips and fab equipment will remain tight indefinitely—though <code>@dnystedt</code> flagged its Nov 2026 US criminal conviction on 10 of 12 counts (sentencing Sep 14, 2027) and private disclosure habits (\"like a Phasmid\").</li><li><strong>Export-control rebuttal:</strong> <code>@MartijnRasser</code> pushed back on MOFCOM's WTO compliance report selectively citing his 2020 paper, noting he argued to restrict semiconductor manufacturing equipment and close allied loopholes—precisely what the MATCH Act enforces.</li><li><strong>Assembly diversification:</strong> <a href=\"https://money.udn.com/money/story/5612/9969580\">Inventec approved</a> $280M for US server expansion ($220M in Houston), while Foxconn invested $370M (NT$12.2B) in its Vietnam EV unit across 27 provincial electronics projects.</li></ul></details></section><section><h2>03 / Closed-Lab Gatekeeping, Patent Irony, and Governance Theater</h2><p>Anthropic filed a provisional patent on a novel family of DNA-cutting enzymes discovered using an academic's open-source software while locking that same academic out of Claude. Seoul National University professor Martin Steinegger built <code>Foldseek</code>; Anthropic used it to uncover <code>FRIDGE</code>, yet Claude pauses Steinegger's own vaccine-design prompts and his September application for vetted researcher access sits unanswered.</p><tweet-card id=\"2137609078973083983\"></tweet-card><p>That academic freeze landed alongside a commercial billing clash. Researcher Victor Taelin reports paying $100,000 upfront to use Claude for AI research only for Anthropic to ban his research prompts retroactively—despite explicit assurances from Anthropic staff that his work would not be affected—and refuse a refund. <code>@ns123abc</code> aimed the complaint straight at Dario Amodei while dismissing defenders as \"dariobots,\" and Taelin pushed back angrily at critics blaming him for trusting those assurances.</p><tweet-card id=\"2138076686352576633\"></tweet-card><aside class=\"callout\"><p class=\"callout-label\">SIGNAL</p><p>Safety classifiers are hardening into an asymmetric commons problem: frontier labs ingest open-source bioinformatics tools to file private patents while gating independent researchers behind opaque prompt refusals and unrefunded enterprise contracts.</p></aside><p>Elsewhere in lab politics, the <a href=\"https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html\">New York Times published leaked audio</a> from Meta AI chief Alexandr Wang that led builder <code>@badlogicgames</code> to ask \"why are they all sociopaths\" and joke about shock collars for bunker guards. <code>@AndrewCurran_</code> acknowledged the tough PR week while adding context—Wang was including himself and everyone in the room. Conversely, <code>@ns123abc</code>, <code>@beffjezos</code>, and <code>@JCChristopher</code> cast the NYT report and activist Shannon Watts (<code>@shannonrwatts</code>) as an EA-aligned campaign against Meta and open-source AI, noting Watts blocked critics and hid replies highlighting Anthropic employee Michael Graczyk's remarks on autonomous lethal targeting.</p><p>Congressional optics followed suit: Sen. Bernie Sanders notified Amodei, Altman, Pichai, Nadella, Zuckerberg, and Musk that he will call them to testify on AI as an existential threat—accusing tech CEOs of building underground apocalypse bunkers. Amid parallel debates over whether transhumanism and upload scenarios will soon enter mainstream discourse, <code>@willcb</code> offered a drier reality check (\"gradual cyborgism\"): pairing an 8-inch dual-screen iPhone Duo with a Stream Ring for Whisper dictation already replaces his laptop via low-friction sensory peripherals, no invasive brain implant required.</p></section><section><h2>04 / Agentic Infrastructure, Rebuilt Solvers, and Eval Realism</h2><p>Standalone engineering software just got rebuilt as zero-backend browser code for less than one week of an Ultra subscription. Roughly 1.35 years after polling engineers on commercial and open-source FEM, FDTD, and CFD packages, <code>@jwt0625</code> used coding agents (with holiday double usage) to reconstruct his catalog of multiphysics solvers in client-side browser apps (<code>applied-multiphysics</code>). Coherently stitching plane-wave propagation and FDTD scattering as first-order perturbations alongside thermal and structural deformation solvers, the rebuilt tools agree within 1% of analytic solutions, published results, and commercial baselines.</p><tweet-card id=\"2137821855587397659\"></tweet-card><p>He kept his caveats sharp: geometry generation and meshing still demand substantial effort, and physical constraints—compute, material characterization, and lab characterization hardware—remain unchanged even as paper-distillation time fell roughly 2x over two months. Framing AI as \"solve intelligence to solve everything else,\" he noted, is closer to \"doing a giant gradient descent to replace all smaller gradient descents,\" and plenty of physical reality does not care about intelligence.</p><h3>RSI Tooling and Live-Editable Agent Runtimes</h3><p>Infrastructure builders are targeting weight-loading and harness latency directly. LightSeek Foundation (<code>@lightseekorg</code>, amplified by <code>@SemiAnalysis_</code>) released <code>FutureTensor</code>, a from-scratch C++23 replacement for Safetensors engineered to load <code>Kimi K3.1 Pro</code> weights up to 25x faster inside inference-driven RSI loops.</p><tweet-card id=\"2138035713019101260\"></tweet-card><p>At the local harness layer, <code>@badlogicgames</code> and <code>@mitsuhiko</code> continued wiring self-modifying agents into OS shells and physical devices. Mario Zechner shipped <a href=\"https://github.com/badlogic/pi-roam-desktop-apps\">pi-roam-desktop-apps</a>, wrapping Pi Roam sessions into native macOS and Windows apps using system-shipped WebKit/Blink rather than bundling Chromium (after experimenting with Ladybird), alongside <code>pidalf</code>—a <code>gondolin</code>-sandboxed runtime with hot-reloading UI, server, and per-session harness processes—and a phone-hosted precursor that served hundreds of people for three months. Armin Ronacher added a Bambu 3D-printing plugin (<a href=\"https://github.com/mitsuhiko/pi-3d-printing\">pi-3d-printing</a>).</p><tweet-card id=\"2138192164408500333\"></tweet-card><p>Meanwhile, builders and eval researchers offered competing lenses on where all this tooling lands. <code>@GenAI_is_real</code> (highlighted by <code>@jukan05</code>) argued coding interviews are collapsing as teams expect day-one delegation to agents, leaving humans at two extremes—high-level architecture and granular UX/evaluation—while small high-trust teams beat 100-person orgs because agents scale execution 10x without scaling consensus 10x. Role boundaries between researcher, engineer, and PM are blurring—a point <code>@elonmusk</code> echoed while rejecting \"lords and peasants\" divides between researchers and engineers at SpaceX and Tesla. On RSI itself, <code>@willcb</code> countered that \"real RSI is when we stop doing AI research,\" warning that searching architecture-optimizer tuples misses first-principles discoveries like engrams or score centering (while mocking engineers still reviewing 300-line diffs). Tempering the lab hype, <code>@xeophon</code> slammed <code>@ElasticityInst</code> for awarding OpenAI full transparency points on undisclosed composite indices (<code>OECI</code>, <code>AECI</code>) while neither OpenAI nor Anthropic reports hard compute figures (<code>H100e</code> or <code>GW</code>), noted closed models hide the chain-of-thought traces where eval awareness surfaces, and pointed out that models like <code>DSV4.1</code> blatantly ignore anti-cheat instructions—echoing <code>@JacquesThibs</code> on flashy \"one-shots\" quietly backed by paid RL environments.</p></section><section><h2>05 / Long Tail</h2><ul><li><strong>ByteDance World Model &amp; DeepSeek Memo:</strong> <code>@zephyr_z9</code> flagged ByteDance launching its world model, while <code>@factorydoge69</code> circulated an English translation of a DeepSeek employee's <a href=\"https://x.com/i/article/2137681080148738048\">2026 reflection</a>.</li><li><strong>Defense, Geopolitics &amp; Singletons:</strong> The Pentagon released its <a href=\"https://media.defense.gov/2026/Dec/29/2004050646/-1/-1/1/2026-CHINA-MILITARY-POWER-REPORT.PDF\">2026 China Military Power Report</a> (<code>@LyleJMorris</code>); Beijing threatened Mongolia after an 11-year-old American twin was enthroned as Bogd Gegeen with the Dalai Lama's endorsement (<code>@KareemRifai</code>); <code>@teortaxesTex</code> sparred over US-China international-order polling, two-year economic escalation risks, Polish/Finnish airspace diplomacy, and an Amsterdam <a href=\"https://www.tweedekamer.nl/downloads/document?id=2026D26212\">network study</a>; and <code>@willcb</code> cited the US dollar and the Internet as durable centralized and decentralized global singletons.</li><li><strong>Photonics, Hardware &amp; Lab Notes:</strong> <code>@jwt0625</code> shared daily hill-climbing on an <a href=\"https://gdsjam.com/?example=geravand2025a-si-oband-mrm-iq-tx\">O-band silicon MRM IQ transmitter</a> (plus spiral waveguide terminations with thick isolation trenches), mocked \"compact size\" AWG claims with bloated free-propagation footprints, discussed InP-on-AlN CTE matching, IR contact-lens imaging, and slow-light band-edge risks in reflective AWGs, lamented missing a 128th power-of-two milestone, and tracked <a href=\"https://link.springer.com/article/10.1007/s40516-026-00373-5\">Springer Nature server outages</a>.</li><li><strong>Lab Chatter &amp; Market Scar Tissue:</strong> <code>@elonmusk</code> noted beta testing inside SpaceX, Tesla, and trusted partners; <code>@willcb</code> tagged <code>xAI</code> in lab-dynamics banter and noted Claude's lack of reluctance around edgy tweets; <code>@AndrewCurran_</code> joked about Wired writer \"Alessandra RAM\"; and <code>@jukan05</code> summed up year-end market discipline: \"The stronger the bull market, the closer you should keep the bears.\"</li></ul></section>",
+  "citedIds": [
+    "2137919339248472220",
+    "2138041141803241897",
+    "2138047886189347325",
+    "2137343062225670387",
+    "2138105654510547385",
+    "2138068481757397358",
+    "2138193275601473997",
+    "2137609078973083983",
+    "2138076686352576633",
+    "2137821855587397659",
+    "2138035713019101260",
+    "2138192164408500333"
+  ],
+  "tweets": {
+    "2137919339248472220": {
+      "id": "2137919339248472220",
+      "url": "https://x.com/synthwavedd/status/2137919339248472220",
+      "tracked_account": "synthwavedd",
+      "tracked_accounts": [
+        "synthwavedd"
+      ],
+      "text": "🚨 BREAKING: DeepMind was the victim of an attack in which a malicious actor obtained \"copies of code from [...] Gemini 4 Hydrogen and Gemini 4 Carbon\"\n\nhttps://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "created_at": "Tue Dec 29 14:31:05 +0000 2026",
+      "created_timestamp": 1798554665,
+      "activity_timestamp": 1798554665,
+      "fetched_at": "2026-12-30T10:55:54.493Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "synthwavedd",
+        "name": "leo 🐾",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2070520587659657216/novnWEZQ_normal.jpg",
+        "url": "https://x.com/synthwavedd",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2137919160239718400",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HatqJiiXAAAq7QG.png",
+          "thumbnail_url": "https://pbs.twimg.com/media/HatqJiiXAAAq7QG.png",
+          "width": 1160,
+          "height": 997,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 312,
+        "reposts": 375,
+        "likes": 5128,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2138041141803241897": {
+      "id": "2138041141803241897",
+      "url": "https://x.com/zephyr_z9/status/2138041141803241897",
+      "tracked_account": "zephyr_z9",
+      "tracked_accounts": [
+        "zephyr_z9"
+      ],
+      "text": "\"If weights were taken, rivals still lack Google's TPU economics and distribution.\"\n\nThat's not where the real alpha is\nThe hacker was inside Google's system for at least 2 days and likely exfiltrated far more than just the weights. \nGDM's internal chat history where potential future research objectives are discussed, GDM's algorithmic secrets, tokenizers, optimizers, etc etc.\n\nIf they also have the weights, they can distill it into a smaller model (logit distillation & full CoT are available). They can use it to generate synthetic data across different modalities. \n\nThey basically have a data generator and all the algorithms required to push them to the frontier without spending much on R&D or experiments, especially in an RSI regime where the model itself is contributing more and more to developing the next-gen model.\n\n Compared to an abliterated Carbon, this is far more risky. If the model weights and algo were hacked by China, then the AI capabilities gap between US-China could even reduce to 0-4 weeks from 6-9 months now",
+      "created_at": "Tue Dec 29 22:35:05 +0000 2026",
+      "created_timestamp": 1798583705,
+      "activity_timestamp": 1798583705,
+      "fetched_at": "2026-12-30T10:55:54.493Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "zephyr_z9",
+        "name": "Zephyr",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1837802996723597312/Jk4w7gjp_normal.jpg",
+        "url": "https://x.com/zephyr_z9",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2138033146121904128",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HavR0ZCbYAATtWG.png",
+          "thumbnail_url": "https://pbs.twimg.com/media/HavR0ZCbYAATtWG.png",
+          "width": 722,
+          "height": 192,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2138026406349263126",
+        "url": "https://x.com/ShanuMathew93/status/2138026406349263126",
+        "tracked_account": "zephyr_z9",
+        "tracked_accounts": [
+          "zephyr_z9"
+        ],
+        "text": "Seeking technical views on commercial vs. proliferation risk. If weights were taken, rivals still lack Google's TPU economics and distribution. For Carbon, removing safeguards on a frontier cyber model looks like the sharper risk. \n\nHow practical is that off Google's stack?",
+        "created_at": "Tue Dec 29 21:36:32 +0000 2026",
+        "created_timestamp": 1798580192,
+        "activity_timestamp": 1798580192,
+        "fetched_at": "2026-12-30T10:55:54.493Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "ShanuMathew93",
+          "name": "Shanu Mathew",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1907906737488719872/8hpjyBoH_normal.jpg",
+          "url": "https://x.com/ShanuMathew93",
+          "verified": false
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 2,
+          "reposts": 2,
+          "likes": 31,
+          "bookmarks": 0,
+          "views": 0
+        }
+      },
+      "metrics": {
+        "replies": 41,
+        "reposts": 60,
+        "likes": 969,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2138047886189347325": {
+      "id": "2138047886189347325",
+      "url": "https://x.com/teortaxesTex/status/2138047886189347325",
+      "tracked_account": "teortaxesTex",
+      "tracked_accounts": [
+        "teortaxesTex"
+      ],
+      "text": "Good coverage of the worst possible case for Google and American competitiveness: it's China and they took ≈everything smaller than the training data. That's AI-2027 scenario in detail.\n\nDue to the compute disparity it may still play out similarly. But AI-2027, I think, heavily underrated organic Chinese progress. They are about where they were predicted to be, they're just getting started with the compute buildup, their algorithms are already accelerating their own chip design and lithography, and this all happened without any «Tianwan Power Plant CDZ», still with a bunch of uncoordinated commercial shops running on mere thousands of GPUs and hyping themselves on X. Of course, Americans can also freak out and rip out the brakes, especially Anthropic, both in terms of offensive and RSI efforts.\n\nOn the other hand, 2027 talked about stealing the best *unreleased* model, which today would mean Model 8 or something similar. Carbon isn't even remotely the best model on the market. But we are also not in the regime where model strength is all that matters. \n\nsomewhat comically, DeepSeek Flash is already around Carbon on some of the best evals known relevant to compute manufacturing. Their Pro should be comfortably ahead, and likewise for internal models of other labs, like Step 5 Pro, Minimax Internal Model, GLM 5.5, and whatever it is I am missing. So, Carbon by itself won't change much here.\n\nI am still skeptical of this maximalist scenario, and assume the leak wasn't THAT extensive. But I may be too conservative.",
+      "created_at": "Tue Dec 29 23:01:53 +0000 2026",
+      "created_timestamp": 1798585313,
+      "activity_timestamp": 1798585313,
+      "fetched_at": "2026-12-30T10:55:54.493Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "teortaxesTex",
+        "name": "Teortaxes▶️ (DeepSeek 推特🐋铁粉 2023 – ∞)",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2136070898398515200/c_ujuddF_normal.png",
+        "url": "https://x.com/teortaxesTex",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2138047594819399680",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/Have9aoWsAAf64s.jpg",
+          "thumbnail_url": "https://pbs.twimg.com/media/Have9aoWsAAf64s.jpg",
+          "width": 1342,
+          "height": 1688,
+          "duration": 0
+        },
+        {
+          "id": "2138047668580413440",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HavfBtaWcAAwlm1.jpg",
+          "thumbnail_url": "https://pbs.twimg.com/media/HavfBtaWcAAwlm1.jpg",
+          "width": 1356,
+          "height": 1686,
+          "duration": 0
+        }
+      ],
+      "quote": {
+        "id": "2138041141803241897",
+        "url": "https://x.com/zephyr_z9/status/2138041141803241897",
+        "tracked_account": "teortaxesTex",
+        "tracked_accounts": [
+          "teortaxesTex"
+        ],
+        "text": "\"If weights were taken, rivals still lack Google's TPU economics and distribution.\"\n\nThat's not where the real alpha is\nThe hacker was inside Google's system for at least 2 days and likely exfiltrated far more than just the weights. \nGDM's internal chat history where potential future research objectives are discussed, GDM's algorithmic secrets, tokenizers, optimizers, etc etc.\n\nIf they also have the weights, they can distill it into a smaller model (logit distillation & full CoT are available). They can use it to generate synthetic data across different modalities. \n\nThey basically have a data generator and all the algorithms required to push them to the frontier without spending much on R&D or experiments, especially in an RSI regime where the model itself is contributing more and more to developing the next-gen model.\n\n Compared to an abliterated Carbon, this is far more risky. If the model weights and algo were hacked by China, then the AI capabilities gap between US-China could even reduce to 0-4 weeks from 6-9 months now",
+        "created_at": "Tue Dec 29 22:35:05 +0000 2026",
+        "created_timestamp": 1798583705,
+        "activity_timestamp": 1798583705,
+        "fetched_at": "2026-12-30T10:55:54.493Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "zephyr_z9",
+          "name": "Zephyr",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1837802996723597312/Jk4w7gjp_normal.jpg",
+          "url": "https://x.com/zephyr_z9",
+          "verified": false
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2138033146121904128",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HavR0ZCbYAATtWG.png",
+            "thumbnail_url": "https://pbs.twimg.com/media/HavR0ZCbYAATtWG.png",
+            "width": 722,
+            "height": 192,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 0,
+          "reposts": 0,
+          "likes": 0,
+          "bookmarks": 0,
+          "views": 0
+        }
+      },
+      "metrics": {
+        "replies": 11,
+        "reposts": 10,
+        "likes": 234,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137343062225670387": {
+      "id": "2137343062225670387",
+      "url": "https://x.com/willcb/status/2137343062225670387",
+      "tracked_account": "willcb",
+      "tracked_accounts": [
+        "willcb"
+      ],
+      "text": "the way we're handling cryptography now is a foreshadowing of what it'll be like as the world figures out more of the secrets of optimal ai training\n\nyou can buy time, but hoping that the world never learns fundamental facts about mathematical reality is a losing battle",
+      "created_at": "Mon Dec 28 00:21:10 +0000 2026",
+      "created_timestamp": 1798417270,
+      "activity_timestamp": 1798417270,
+      "fetched_at": "2026-12-30T10:55:54.493Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "willcb",
+        "name": "will brown",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1851112754439974912/CeTvIgQ4_normal.jpg",
+        "url": "https://x.com/willcb",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2137202105882460290",
+        "url": "https://x.com/LuminaBench/status/2137202105882460290",
+        "tracked_account": "willcb",
+        "tracked_accounts": [
+          "willcb"
+        ],
+        "text": "🚨 BREAKING: Google DeepMind is rolling out new blocks on Gemini Carbon and Neon to stop them from breaking internet encryption\n\nAfter talks with the U.S. government, Google is putting encryption breaking in the same restricted category as bioweapons and nuclear weapons\n\n• The guardrails also block maths and complexity research that could weaken encryption\n\n• Google says normal maths will still work, though they admit it will cause false refusals 💀\n\nI pray to god they don't take this as far as Anthropic where you can't even do normal open research anymore without it treating you as a criminal",
+        "created_at": "Sun Dec 27 15:01:03 +0000 2026",
+        "created_timestamp": 1798383663,
+        "activity_timestamp": 1798383663,
+        "fetched_at": "2026-12-30T10:55:54.493Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "LuminaBench",
+          "name": "Lumina",
+          "avatar_url": "https://pbs.twimg.com/profile_images/2062955151820787712/m39pUS7O_normal.jpg",
+          "url": "https://x.com/LuminaBench",
+          "verified": false
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "2137201771768430592",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/HajdsCOXwAAjCiH.jpg",
+            "thumbnail_url": "https://pbs.twimg.com/media/HajdsCOXwAAjCiH.jpg",
+            "width": 1688,
+            "height": 1651,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 88,
+          "reposts": 66,
+          "likes": 938,
+          "bookmarks": 0,
+          "views": 0
+        }
+      },
+      "metrics": {
+        "replies": 21,
+        "reposts": 64,
+        "likes": 632,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2138105654510547385": {
+      "id": "2138105654510547385",
+      "url": "https://x.com/jukan05/status/2138105654510547385",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "The information: Oracle to Borrow $16B From Broadcom to Buy OpenAI’s Jalapeño Chips\n\nUnder the deal, Oracle could own the chips outright, with OpenAI leasing them from Oracle.\n\nOver the past few months, Oracle and Nvidia have been in separate talks to finance additional purchases of Nvidia chips for OpenAI to use, but the two sides have been at odds over how to structure the financing.\n\nOracle wanted Nvidia to provide stronger financial support through direct vendor financing, similar to the deal it struck with Broadcom.\n\nNvidia, meanwhile, was pushing for Oracle to borrow from outside investors with a credit guarantee from Nvidia, a structure that wouldn’t directly impact Nvidia’s balance sheet.\n\nAt one point during the negotiations, Oracle told Nvidia executives that if Nvidia wouldn’t provide the financing, Broadcom would.",
+      "created_at": "Wed Dec 30 02:51:26 +0000 2026",
+      "created_timestamp": 1798599086,
+      "activity_timestamp": 1798599086,
+      "fetched_at": "2026-12-30T10:55:54.493Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_normal.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": null,
+          "type": "photo",
+          "url": "https://pbs.twimg.com/card_img/2138103527943892993/RPS0GkxV?format=jpg&name=800x419",
+          "thumbnail_url": null,
+          "width": 800,
+          "height": 419,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 45,
+        "reposts": 43,
+        "likes": 420,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2138068481757397358": {
+      "id": "2138068481757397358",
+      "url": "https://x.com/dnystedt/status/2138068481757397358",
+      "tracked_account": "dnystedt",
+      "tracked_accounts": [
+        "dnystedt"
+      ],
+      "text": "Google expects its 2027 TPU chip production at TSMC to roughly match Nvidia's as buyers seek alternatives, Reuters reports, citing unnamed sources. Even major Nvidia client Meta has agreed to lease most of the 2027 TPU capacity from Crux AI, a Google and Blackstone backed venture. $NVDA $GOOGL $TSM $META",
+      "created_at": "Wed Dec 30 00:23:44 +0000 2026",
+      "created_timestamp": 1798590224,
+      "activity_timestamp": 1798590224,
+      "fetched_at": "2026-12-30T10:55:54.493Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "dnystedt",
+        "name": "Dan Nystedt",
+        "avatar_url": "https://pbs.twimg.com/profile_images/534296422481289217/4qn4a9oA_normal.jpeg",
+        "url": "https://x.com/dnystedt",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": null,
+          "type": "photo",
+          "url": "https://pbs.twimg.com/card_img/2137979273822740481/PjYrhJjA?format=jpg&name=800x419",
+          "thumbnail_url": null,
+          "width": 800,
+          "height": 419,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 10,
+        "reposts": 3,
+        "likes": 50,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2138193275601473997": {
+      "id": "2138193275601473997",
+      "url": "https://x.com/jukan05/status/2138193275601473997",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "APPLE ACCEPTS 30% INCREASE IN MOBILE DRAM PRICES\n\nAccording to Chinese market research firm Sigmaintell, contract prices for 4GB LPDDR4X and 12GB LPDDR5X, both low-power DRAM products for mobile devices, are expected to rise 21% and 13% QoQ, respectively, in the first quarter of next year.\n\nOne reason cited for the projected increases is that Samsung requested a 30% increase in mobile DRAM prices from Apple, and Apple agreed.\n\nSK hynix’s customers are also reportedly showing a willingness to accept its proposed price hikes in negotiations over mobile DRAM supply contracts.\n\nThe picture is different for NAND, however. UFS prices are expected to fall 8% starting in the first quarter of next year, as smartphone makers cut back on new purchases and focus on drawing down their existing inventories.",
+      "created_at": "Wed Dec 30 08:39:37 +0000 2026",
+      "created_timestamp": 1798619977,
+      "activity_timestamp": 1798619977,
+      "fetched_at": "2026-12-30T10:55:54.493Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_normal.jpg",
+        "url": "https://x.com/jukan05",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2138192398023090176",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HaxiqEmbYAAcWee.png",
+          "thumbnail_url": "https://pbs.twimg.com/media/HaxiqEmbYAAcWee.png",
+          "width": 817,
+          "height": 458,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 18,
+        "reposts": 35,
+        "likes": 253,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137609078973083983": {
+      "id": "2137609078973083983",
+      "url": "https://x.com/choblin29/status/2137609078973083983",
+      "tracked_account": "jukan05",
+      "tracked_accounts": [
+        "jukan05"
+      ],
+      "text": "🚨BREAKING: WTF. Anthropic used a biologist's free open-source tool to file a patent, while locking that same biologist out of Claude for asking basic biology questions.   \n\nSeoul National University professor Martin Steinegger built Foldseek. Anthropic used Foldseek to discover FRIDGE, a new family of DNA-cutting enzymes, and filed a provisional patent. Meanwhile, Claude pauses Steinegger's own vaccine design prompts, and his lab applied for Anthropic's vetted researcher access in September and is still waiting.   \n\nHis exact words: \"Yet while Anthropic can freely use our tools to study viral proteins, we frequently cannot use theirs to do the same\"",
+      "created_at": "Mon Dec 28 17:58:13 +0000 2026",
+      "created_timestamp": 1798480693,
+      "activity_timestamp": 1798480693,
+      "fetched_at": "2026-12-30T10:55:54.493Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "choblin29",
+        "name": "Choblin",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2085656969873149952/dDMt4puX_normal.jpg",
+        "url": "https://x.com/choblin29",
+        "verified": false
+      },
+      "reposted_by": {
+        "screen_name": "jukan05",
+        "name": "Jukan",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2113208994739433472/RG71j-sh_normal.jpg",
+        "url": "https://x.com/jukan05"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2137608131584589824",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HapPRSgWAAAzV7y.png",
+          "thumbnail_url": "https://pbs.twimg.com/media/HapPRSgWAAAzV7y.png",
+          "width": 616,
+          "height": 552,
+          "duration": 0
+        },
+        {
+          "id": "2137608152208068608",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HapPSfVXUAABoLA.png",
+          "thumbnail_url": "https://pbs.twimg.com/media/HapPSfVXUAABoLA.png",
+          "width": 649,
+          "height": 702,
+          "duration": 0
+        },
+        {
+          "id": "2137608379312857088",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HapPftXXYAAoL5V.png",
+          "thumbnail_url": "https://pbs.twimg.com/media/HapPftXXYAAoL5V.png",
+          "width": 943,
+          "height": 420,
+          "duration": 0
+        },
+        {
+          "id": "2137608486150119424",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HapPl7XWoAAk07C.png",
+          "thumbnail_url": "https://pbs.twimg.com/media/HapPl7XWoAAk07C.png",
+          "width": 882,
+          "height": 132,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 157,
+        "reposts": 1610,
+        "likes": 7676,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2138076686352576633": {
+      "id": "2138076686352576633",
+      "url": "https://x.com/ns123abc/status/2138076686352576633",
+      "tracked_account": "ns123abc",
+      "tracked_accounts": [
+        "ns123abc"
+      ],
+      "text": "This is a robbery in full day light @DarioAmodei",
+      "created_at": "Wed Dec 30 00:56:20 +0000 2026",
+      "created_timestamp": 1798592180,
+      "activity_timestamp": 1798592180,
+      "fetched_at": "2026-12-30T10:55:54.493Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "ns123abc",
+        "name": "NIK",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2048822563821035520/7nxCFEnk_normal.jpg",
+        "url": "https://x.com/ns123abc",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [],
+      "quote": {
+        "id": "2138069426578805175",
+        "url": "https://x.com/VictorTaelin/status/2138069426578805175",
+        "tracked_account": "ns123abc",
+        "tracked_accounts": [
+          "ns123abc"
+        ],
+        "text": "So, Anthropic just refused to refund the $100k I paid to use Claude for my AI research. They decided to ban AI prompts *after* I subscribed. All my research prompts are refused now. So I paid $100k for a service they simply stopped providing, and they keep the money. WTF?",
+        "created_at": "Wed Dec 30 00:27:29 +0000 2026",
+        "created_timestamp": 1798590449,
+        "activity_timestamp": 1798590449,
+        "fetched_at": "2026-12-30T10:55:54.493Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "VictorTaelin",
+          "name": "Taelin",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1757844208591704065/HOiAtIbv_normal.jpg",
+          "url": "https://x.com/VictorTaelin",
+          "verified": false
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 59,
+          "reposts": 38,
+          "likes": 521,
+          "bookmarks": 0,
+          "views": 0
+        }
+      },
+      "metrics": {
+        "replies": 17,
+        "reposts": 57,
+        "likes": 1166,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2137821855587397659": {
+      "id": "2137821855587397659",
+      "url": "https://x.com/jwt0625/status/2137821855587397659",
+      "tracked_account": "jwt0625",
+      "tracked_accounts": [
+        "jwt0625"
+      ],
+      "text": "loss curves used to mean convergence of simulations to me, and RL was only with a dozen ish parameters.\n\nI asked your take on various sim software 1.35 years ago, and now this question is almost obsolete. The bottleneck is compute, how accurate your assumptions are (including material properties), how fast you can make it, and how many and how good your characterization equipments are. These are the same bottlenecks as before, just the simulation step itself is no longer one.\n\nI converted the thread later to include a bunch of simulations I've posted before, and now you can play with the rebuilt versions and a bunch more in browser (no backend). Did not even cost a week of ultra plan albeit with the holiday double usage.\n\n[applied-multiphysics](https://t.co/m5PH6hfT46)\n\nmaybe next is be ambitious and ask the unreasonable like make it 10x faster and cost 10x less memory lol.\n\ntheres also very minimum descriptions, I guess you can just ask your favorite LLM, they shall explain it better than your favorite sim software's official documentation.",
+      "created_at": "Tue Dec 29 08:03:43 +0000 2026",
+      "created_timestamp": 1798531423,
+      "activity_timestamp": 1798531423,
+      "fetched_at": "2026-12-30T10:55:54.493Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "jwt0625",
+        "name": "outside five sigma",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1696056954832175104/lp6zzK9w_normal.jpg",
+        "url": "https://x.com/jwt0625",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2137818918110814208",
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2137818918110814208/vid/avc1/2160x2160/Y0FT0y1YoVLSIZbR.mp4",
+          "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2137818918110814208/img/zS_sjPaWxGCBEPiL.jpg",
+          "width": 2160,
+          "height": 2160,
+          "duration": 115.866
+        }
+      ],
+      "quote": {
+        "id": "1958735119805817215",
+        "url": "https://x.com/jwt0625/status/1958735119805817215",
+        "tracked_account": "jwt0625",
+        "tracked_accounts": [
+          "jwt0625"
+        ],
+        "text": "dear FEM/FDTD/CFD twitter, id like your opinion on your most/least favorite simulation softwares, and why you like or hate it.\nboth commercial and open source ones welcome. I'd like to try out more open source ones.",
+        "created_at": "Fri Aug 22 03:36:58 +0000 2025",
+        "created_timestamp": 1755833818,
+        "activity_timestamp": 1755833818,
+        "fetched_at": "2026-12-30T10:55:54.493Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "jwt0625",
+          "name": "outside five sigma",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1696056954832175104/lp6zzK9w_normal.jpg",
+          "url": "https://x.com/jwt0625",
+          "verified": false
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [
+          {
+            "id": "1958734228029689856",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/Gy7SZw8b0AAa464.png",
+            "thumbnail_url": "https://pbs.twimg.com/media/Gy7SZw8b0AAa464.png",
+            "width": 233,
+            "height": 216,
+            "duration": 0
+          },
+          {
+            "id": "1958734379590811648",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/Gy7SiljbAAAF8BV.jpg",
+            "thumbnail_url": "https://pbs.twimg.com/media/Gy7SiljbAAAF8BV.jpg",
+            "width": 984,
+            "height": 812,
+            "duration": 0
+          },
+          {
+            "id": "1958734472104615967",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/Gy7Sn-MboB8f8tj.png",
+            "thumbnail_url": "https://pbs.twimg.com/media/Gy7Sn-MboB8f8tj.png",
+            "width": 426,
+            "height": 388,
+            "duration": 0
+          },
+          {
+            "id": "1958734582200836096",
+            "type": "photo",
+            "url": "https://pbs.twimg.com/media/Gy7SuYVaoAA5uKh.jpg",
+            "thumbnail_url": "https://pbs.twimg.com/media/Gy7SuYVaoAA5uKh.jpg",
+            "width": 1082,
+            "height": 888,
+            "duration": 0
+          }
+        ],
+        "quote": null,
+        "metrics": {
+          "replies": 28,
+          "reposts": 19,
+          "likes": 346,
+          "bookmarks": 0,
+          "views": 0
+        }
+      },
+      "metrics": {
+        "replies": 8,
+        "reposts": 36,
+        "likes": 357,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2138035713019101260": {
+      "id": "2138035713019101260",
+      "url": "https://x.com/lightseekorg/status/2138035713019101260",
+      "tracked_account": "SemiAnalysis_",
+      "tracked_accounts": [
+        "SemiAnalysis_"
+      ],
+      "text": "We killed Safetensors 🪦\n\nIntroducing FutureTensor, a successor to Safetensors written from scratch in C++23.\n\nIt loads Kimi K3.1 Pro weights up to 25× faster, dramatically accelerating our inference RSI loop.\n\nHere’s how we did it and our best practices. 👇\n\n📖",
+      "created_at": "Tue Dec 29 22:13:31 +0000 2026",
+      "created_timestamp": 1798582411,
+      "activity_timestamp": 1798582411,
+      "fetched_at": "2026-12-30T10:55:54.493Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "lightseekorg",
+        "name": "LightSeek Foundation",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1988150856152477703/KDjkKvgk_normal.jpg",
+        "url": "https://x.com/lightseekorg",
+        "verified": false
+      },
+      "reposted_by": {
+        "screen_name": "SemiAnalysis_",
+        "name": "SemiAnalysis",
+        "avatar_url": "https://pbs.twimg.com/profile_images/2062973370157694976/CdplNoi1_normal.jpg",
+        "url": "https://x.com/SemiAnalysis_"
+      },
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2138035423960346624",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HavT4-pbsAAXvs3.jpg",
+          "thumbnail_url": "https://pbs.twimg.com/media/HavT4-pbsAAXvs3.jpg",
+          "width": 2000,
+          "height": 1160,
+          "duration": 0
+        },
+        {
+          "id": "2138035527232430080",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/HavT-_XaoAAVS-_.jpg",
+          "thumbnail_url": "https://pbs.twimg.com/media/HavT-_XaoAAVS-_.jpg",
+          "width": 2000,
+          "height": 846,
+          "duration": 0
+        }
+      ],
+      "quote": null,
+      "metrics": {
+        "replies": 19,
+        "reposts": 40,
+        "likes": 494,
+        "bookmarks": 0,
+        "views": 0
+      }
+    },
+    "2138192164408500333": {
+      "id": "2138192164408500333",
+      "url": "https://x.com/badlogicgames/status/2138192164408500333",
+      "tracked_account": "badlogicgames",
+      "tracked_accounts": [
+        "badlogicgames"
+      ],
+      "text": "speaking of apps. introducing pi-roam-desktop-apps. a silly little plugin that lets you install anything of your pi roam as a \"native\" Windows of Mac app. Prototype.\n\nhttps://github.com/badlogic/pi-roam-desktop-apps",
+      "created_at": "Wed Dec 30 08:35:12 +0000 2026",
+      "created_timestamp": 1798619712,
+      "activity_timestamp": 1798619712,
+      "fetched_at": "2026-12-30T10:55:54.493Z",
+      "lang": "en",
+      "is_note_tweet": false,
+      "author": {
+        "screen_name": "badlogicgames",
+        "name": "Mario Zechner",
+        "avatar_url": "https://pbs.twimg.com/profile_images/1553485821767991296/87k3l720_normal.jpg",
+        "url": "https://x.com/badlogicgames",
+        "verified": false
+      },
+      "reposted_by": null,
+      "replying_to": null,
+      "media": [
+        {
+          "id": "2138192007893856257",
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2138192007893856257/vid/avc1/1080x2410/AauZQhBvLjddcXl1.mp4",
+          "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2138192007893856257/img/e7vkG5vMrh9DSEa9.jpg",
+          "width": 1080,
+          "height": 2410,
+          "duration": 84.693
+        },
+        {
+          "id": "2138192007902179328",
+          "type": "video",
+          "url": "https://video.twimg.com/amplify_video/2138192007902179328/vid/avc1/1080x2410/qhy5E-Oj1wBWIjmz.mp4",
+          "thumbnail_url": "https://pbs.twimg.com/amplify_video_thumb/2138192007902179328/img/W28EBAP6d3a98afZ.jpg",
+          "width": 1080,
+          "height": 2410,
+          "duration": 44.189
+        }
+      ],
+      "quote": {
+        "id": "2138034602619064677",
+        "url": "https://x.com/mitsuhiko/status/2138034602619064677",
+        "tracked_account": "badlogicgames",
+        "tracked_accounts": [
+          "badlogicgames"
+        ],
+        "text": "Ad Pi Roam Apps: We like the web stack, we don't quite like the idea of shipping Chromium. So far we have targeted the webkit/blink versions that are shipped on macOS and Windows but it's not overly amazing. Definitely open to alternatives :) I did try ladybird for fun!",
+        "created_at": "Tue Dec 29 22:09:06 +0000 2026",
+        "created_timestamp": 1798582146,
+        "activity_timestamp": 1798582146,
+        "fetched_at": "2026-12-30T10:55:54.493Z",
+        "lang": "en",
+        "is_note_tweet": false,
+        "author": {
+          "screen_name": "mitsuhiko",
+          "name": "Armin Ronacher ⇌",
+          "avatar_url": "https://pbs.twimg.com/profile_images/1905698833084174336/jcHMkWFA_normal.jpg",
+          "url": "https://x.com/mitsuhiko",
+          "verified": false
+        },
+        "reposted_by": null,
+        "replying_to": null,
+        "media": [],
+        "quote": null,
+        "metrics": {
+          "replies": 9,
+          "reposts": 0,
+          "likes": 47,
+          "bookmarks": 0,
+          "views": 0
+        }
+      },
+      "metrics": {
+        "replies": 14,
+        "reposts": 3,
+        "likes": 81,
+        "bookmarks": 0,
+        "views": 0
+      }
+    }
+  },
+  "stats": {
+    "source_tweets": 203,
+    "source_posts_supplied": 203,
+    "accounts_ok": 19,
+    "accounts_total": 19,
+    "is_cold_start": false,
+    "is_upgrade": true
+  }
+}
