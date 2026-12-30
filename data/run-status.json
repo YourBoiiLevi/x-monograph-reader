@@ -1,20 +1,52 @@
 {
-  "updated_at": "2026-12-29T12:35:59.090Z",
+  "updated_at": "2026-12-30T11:01:11.606Z",
   "latest": {
-    "at": "2026-12-29T12:35:59.090Z",
+    "at": "2026-12-30T11:01:11.606Z",
     "stage": "brief",
-    "status": "ok",
+    "status": "degraded",
     "model": "gemini-4-hydrogen",
     "fallback_model": "gemini-3.8-flash",
     "accounts_total": 19,
-    "accounts_ok": 19,
-    "source_posts": 141,
-    "source_posts_supplied": 141,
-    "cited_posts": 5,
-    "is_upgrade": true,
-    "slug": "2026-12-29-2"
+    "accounts_ok": 18,
+    "source_posts": 203,
+    "source_posts_supplied": 203,
+    "cited_posts": 12,
+    "is_upgrade": false,
+    "slug": "2026-12-30"
   },
   "history": [
+    {
+      "at": "2026-12-30T11:01:11.606Z",
+      "stage": "brief",
+      "status": "degraded",
+      "model": "gemini-4-hydrogen",
+      "fallback_model": "gemini-3.8-flash",
+      "accounts_total": 19,
+      "accounts_ok": 18,
+      "source_posts": 203,
+      "source_posts_supplied": 203,
+      "cited_posts": 12,
+      "is_upgrade": false,
+      "slug": "2026-12-30"
+    },
+    {
+      "at": "2026-12-30T10:57:37.169Z",
+      "stage": "fetch",
+      "status": "degraded",
+      "accounts_total": 19,
+      "accounts_ok": 18,
+      "accounts_fetched_this_run": 18,
+      "accounts_carried": 0,
+      "accounts_failed": [
+        "kalomaze"
+      ],
+      "providers": {
+        "vxtwitter": 18
+      },
+      "vx_backup_triggered": true,
+      "source_posts": 203,
+      "fetched_at": "2026-12-30T10:55:54.493Z"
+    },
     {
       "at": "2026-12-29T12:35:59.090Z",
       "stage": "brief",
@@ -444,34 +476,6 @@
       ],
       "source_posts": 216,
       "fetched_at": "2026-12-24T11:28:31.487Z"
-    },
-    {
-      "at": "2026-12-24T11:01:12.127Z",
-      "stage": "error",
-      "status": "failed",
-      "command": "brief",
-      "error": "Only 9/19 accounts fetched; waiting for a complete source window (minimum 19)."
-    },
-    {
-      "at": "2026-12-24T11:01:11.870Z",
-      "stage": "fetch",
-      "status": "degraded",
-      "accounts_total": 19,
-      "accounts_ok": 9,
-      "accounts_failed": [
-        "teortaxesTex",
-        "SemiAnalysis_",
-        "lithos_graphein",
-        "Presidentlin",
-        "AndrewCurran_",
-        "tphuang",
-        "jukan05",
-        "zephyr_z9",
-        "ns123abc",
-        "doomslide"
-      ],
-      "source_posts": 116,
-      "fetched_at": "2026-12-24T10:55:55.113Z"
     }
   ]
 }
